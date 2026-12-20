@@ -1,0 +1,250 @@
+import 'package:flutter/material.dart';
+import 'package:zona_off/catalogo/jogo_info.dart';
+import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/tema/cores_jogo.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_2048_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_velha_widget.dart';
+import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_page.dart';
+import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
+
+String _formatarRecordeDesliza(RecordeRepositorio repositorio) {
+  final RecordeDesliza? recorde = repositorio.lerRecordeDesliza(4);
+
+  if (recorde == null) {
+    return 'Sem recorde (4×4)';
+  }
+
+  return '4×4: ${recorde.qtMovimento} mov · ${DeslizaNumerosRegras.formatarTempo(recorde.qtSegundo)}';
+}
+
+String _formatarRecorde2048(RecordeRepositorio repositorio) {
+  final Recorde2048 recorde = repositorio.lerRecorde2048();
+
+  return 'Recorde: ${recorde.vlPontuacao} pts';
+}
+
+String _formatarRecordeSudoku(RecordeRepositorio repositorio) {
+  final RecordeSudoku recorde = repositorio.lerRecordeSudoku();
+  final int qtTotal = recorde.qtResolvidoFacil + recorde.qtResolvidoMedio + recorde.qtResolvidoDificil;
+
+  return '$qtTotal resolvidos';
+}
+
+String _formatarRecordeVelha(RecordeRepositorio repositorio) {
+  final RecordeJogoDaVelha recorde = repositorio.lerRecordeJogoDaVelha();
+
+  return '${recorde.qtVitoria} vitórias';
+}
+
+String _formatarRecordeMemoria(RecordeRepositorio repositorio) {
+  final RecordeMemoria? recorde = repositorio.lerRecordeMemoria();
+
+  if (recorde == null) {
+    return 'Sem recorde';
+  }
+
+  return 'Melhor: ${recorde.qtJogadaMinima} jogadas';
+}
+
+String _formatarEmBreve(RecordeRepositorio repositorio) {
+  return 'Em breve';
+}
+
+List<Color> _buscarCoresEmBreve(CoresJogo cores) {
+  return <Color>[cores.corCartaoEmBreve, cores.corCartaoEmBreve];
+}
+
+final List<JogoInfo> listaJogo = <JogoInfo>[
+  JogoInfo(
+    idJogo: 'desliza_numeros',
+    nmJogo: 'Desliza Números',
+    dsResumo: 'Resolva o 4×4 no menor número de movimentos',
+    dsEmoji: '🔢',
+    categoria: CategoriaJogo.numeros,
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const DeslizaNumerosPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaDeslizaWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoDeslizaInicio, cores.corCartaoDeslizaFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeDesliza(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'jogo_2048',
+    nmJogo: '2048',
+    dsResumo: 'Combine peças até chegar em 2048',
+    dsEmoji: '🧩',
+    categoria: CategoriaJogo.numeros,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const Miniatura2048Widget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartao2048Inicio, cores.corCartao2048Fim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecorde2048(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'sudoku',
+    nmJogo: 'Sudoku',
+    dsResumo: 'Três dificuldades com solução única',
+    dsEmoji: '📐',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaSudokuWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoSudokuInicio, cores.corCartaoSudokuFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeSudoku(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'jogo_da_velha',
+    nmJogo: 'Jogo da Velha',
+    dsResumo: 'Desafie a CPU ou jogue em 2 pessoas',
+    dsEmoji: '❌',
+    categoria: CategoriaJogo.classicos,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaVelhaWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoVelhaInicio, cores.corCartaoVelhaFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeVelha(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'memoria',
+    nmJogo: 'Memória',
+    dsResumo: 'Encontre os 8 pares com menos jogadas',
+    dsEmoji: '🧠',
+    categoria: CategoriaJogo.classicos,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaMemoriaWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoMemoriaInicio, cores.corCartaoMemoriaFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeMemoria(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'tubos_de_cor',
+    nmJogo: 'Tubos de Cor',
+    dsResumo: 'Separe as cores em cada tubo',
+    dsEmoji: '🧪',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🧪'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'blocos',
+    nmJogo: 'Blocos',
+    dsResumo: 'Encaixe peças para limpar linhas',
+    dsEmoji: '🧱',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🧱'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'liga_cores',
+    nmJogo: 'Liga Cores',
+    dsResumo: 'Ligue pontos iguais sem cruzar',
+    dsEmoji: '🌈',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🌈'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'cobrinha',
+    nmJogo: 'Cobrinha',
+    dsResumo: 'Cresça sem bater nas paredes',
+    dsEmoji: '🐍',
+    categoria: CategoriaJogo.acao,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🐍'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'estacionamento',
+    nmJogo: 'Estacionamento',
+    dsResumo: 'Libere a saída no trânsito',
+    dsEmoji: '🚗',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🚗'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'parafusos',
+    nmJogo: 'Parafusos',
+    dsResumo: 'Solte as peças na ordem certa',
+    dsEmoji: '🔩',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🔩'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'labirinto_veloz',
+    nmJogo: 'Labirinto Veloz',
+    dsResumo: 'Encontre a saída antes do tempo',
+    dsEmoji: '🌀',
+    categoria: CategoriaJogo.acao,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🌀'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'hexagonos',
+    nmJogo: 'Hexágonos',
+    dsResumo: 'Combine peças em grade hexagonal',
+    dsEmoji: '🔷',
+    categoria: CategoriaJogo.logica,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🔷'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'quebra_tijolos',
+    nmJogo: 'Quebra-Tijolos',
+    dsResumo: 'Rebata a bola e limpe a parede',
+    dsEmoji: '🏓',
+    categoria: CategoriaJogo.acao,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🏓'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+  JogoInfo(
+    idJogo: 'pula_degraus',
+    nmJogo: 'Pula-Degraus',
+    dsResumo: 'Suba o máximo sem cair',
+    dsEmoji: '🦊',
+    categoria: CategoriaJogo.acao,
+    disponivel: false,
+    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🦊'),
+    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+  ),
+];
+
+JogoInfo? buscarJogoPorId(String idJogo) {
+  for (final JogoInfo jogo in listaJogo) {
+    if (jogo.idJogo == idJogo) {
+      return jogo;
+    }
+  }
+
+  return null;
+}
+
+List<JogoInfo> listarJogosDisponiveis() {
+  final List<JogoInfo> listaDisponivel = <JogoInfo>[];
+
+  for (final JogoInfo jogo in listaJogo) {
+    if (jogo.disponivel) {
+      listaDisponivel.add(jogo);
+    }
+  }
+
+  return listaDisponivel;
+}

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zona_off/ajustes/ajustes_page.dart';
+import 'package:zona_off/catalogo/catalogo_jogos.dart';
+import 'package:zona_off/catalogo/jogo_info.dart';
 import 'package:zona_off/core/tema/fundo_app.dart';
 import 'package:zona_off/hub/hub_page.dart';
 import 'package:zona_off/hub/widgets/navegacao_inferior_widget.dart';
@@ -89,7 +91,15 @@ GoRouter _criarRoteador() {
       GoRoute(
         path: RotasApp.jogo,
         builder: (BuildContext context, GoRouterState state) {
-          return const HubPage();
+          final String idJogo = state.pathParameters['id'] ?? '';
+          final JogoInfo? jogo = buscarJogoPorId(idJogo);
+          final WidgetBuilder? construtor = jogo?.construtorPagina;
+
+          if (jogo == null || !jogo.disponivel || construtor == null) {
+            return const HubPage();
+          }
+
+          return construtor(context);
         },
       ),
     ],

@@ -1,55 +1,137 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:zona_off/core/componentes/botao_jogo.dart';
-import 'package:zona_off/core/componentes/cartao_tabuleiro.dart';
+import 'package:go_router/go_router.dart';
+import 'package:zona_off/catalogo/catalogo_jogos.dart';
+import 'package:zona_off/catalogo/jogo_info.dart';
 import 'package:zona_off/core/componentes/pilula_info.dart';
-import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/componentes/seletor_opcao.dart';
+import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/rotas/rotas.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
+import 'package:zona_off/hub/hub_notifier.dart';
+import 'package:zona_off/hub/hub_regras.dart';
+import 'package:zona_off/hub/widgets/cartao_desafio_widget.dart';
+import 'package:zona_off/hub/widgets/cartao_jogo_widget.dart';
 
 class HubPage extends ConsumerWidget {
   const HubPage({super.key});
 
-  void _testarBotao(WidgetRef ref) {
-    ref.read(vibracaoProvider).vibrarLeve();
+  static const List<OpcaoSeletor<CategoriaJogo>> _listaCategoria = <OpcaoSeletor<CategoriaJogo>>[
+    OpcaoSeletor<CategoriaJogo>(valor: CategoriaJogo.todos, dsRotulo: 'Todos'),
+    OpcaoSeletor<CategoriaJogo>(valor: CategoriaJogo.numeros, dsRotulo: 'Números'),
+    OpcaoSeletor<CategoriaJogo>(valor: CategoriaJogo.logica, dsRotulo: 'Lógica'),
+    OpcaoSeletor<CategoriaJogo>(valor: CategoriaJogo.classicos, dsRotulo: 'Clássicos'),
+    OpcaoSeletor<CategoriaJogo>(valor: CategoriaJogo.acao, dsRotulo: 'Ação'),
+  ];
+
+  void _selecionarCategoria(WidgetRef ref, CategoriaJogo categoria) {
+    ref.read(hubProvider.notifier).selecionarCategoria(categoria);
+  }
+
+  void _abrirJogo(BuildContext context, JogoInfo jogo) {
+    if (!jogo.disponivel) {
+      return;
+    }
+
+    context.push(RotasApp.montarRotaJogo(jogo.idJogo));
+  }
+
+  List<JogoInfo> _filtrarJogos(CategoriaJogo categoria) {
+    if (categoria == CategoriaJogo.todos) {
+      return listaJogo;
+    }
+
+    final List<JogoInfo> listaFiltrada = <JogoInfo>[];
+
+    for (final JogoInfo jogo in listaJogo) {
+      if (jogo.categoria == categoria) {
+        listaFiltrada.add(jogo);
+      }
+    }
+
+    return listaFiltrada;
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeData tema = Theme.of(context);
     final CoresJogo cores = tema.extension<CoresJogo>()!;
-    final String dsTitulo = cores.usaNeon ? 'Zona Off'.toUpperCase() : 'Zona Off';
+    final HubEstado estado = ref.watch(hubProvider);
+    final RecordeRepositorio repositorio = ref.watch(recordeRepositorioProvider);
+    final DateTime dtAgora = DateTime.now();
+    final List<JogoInfo> listaDisponivel = listarJogosDisponiveis();
+    final int indiceDesafio = HubRegras.escolherIndiceDesafioDoDia(dtAgora, listaDisponivel.length);
+    final JogoInfo jogoDesafio = listaDisponivel[indiceDesafio];
+    final List<JogoInfo> listaFiltrada = _filtrarJogos(estado.categoriaSelecionada);
+    final String dsSaudacao = HubRegras.saudarPorHorario(dtAgora.hour);
 
     return SafeArea(
       bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18.0, 12.0, 18.0, 24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(child: Text(dsTitulo, style: tema.textTheme.headlineMedium)),
-                const PilulaInfo(dsTexto: 'Offline', icone: Icons.airplanemode_active_rounded),
-              ],
+      child: CustomScrollView(
+        slivers: <Widget>[
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18.0, 12.0, 18.0, 12.0),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate(<Widget>[
+                Row(
+                  children: <Widget>[
+                    Container(
+                      width: 44.0,
+                      height: 44.0,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        gradient: cores.usaNeon ? null : LinearGradient(colors: <Color>[cores.corSol, cores.corCoral]),
+                        color: cores.usaNeon ? cores.corFundo : null,
+                        borderRadius: BorderRadius.circular(16.0),
+                        border: cores.usaNeon ? Border.all(color: cores.corMagenta, width: 1.5) : null,
+                        boxShadow: cores.usaNeon
+                            ? <BoxShadow>[BoxShadow(color: cores.corMagenta.withValues(alpha: 0.65), blurRadius: 14.0)]
+                            : <BoxShadow>[BoxShadow(color: cores.corCoralEscuro, offset: const Offset(0.0, 4.0))],
+                      ),
+                      child: const Text('😺', style: TextStyle(fontSize: 22.0)),
+                    ),
+                    const SizedBox(width: 12.0),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(dsSaudacao, style: tema.textTheme.bodySmall),
+                          Text(cores.usaNeon ? 'BORA JOGAR?' : 'Bora jogar?', style: tema.textTheme.headlineMedium?.copyWith(fontSize: 22.0)),
+                        ],
+                      ),
+                    ),
+                    PilulaInfo(dsTexto: '🔥 ${estado.qtDiaSequencia}'),
+                  ],
+                ),
+                const SizedBox(height: 16.0),
+                CartaoDesafioWidget(onJogar: () => _abrirJogo(context, jogoDesafio), jogo: jogoDesafio),
+                const SizedBox(height: 16.0),
+                SeletorOpcao<CategoriaJogo>(
+                  onSelecionar: (CategoriaJogo categoria) => _selecionarCategoria(ref, categoria),
+                  listaOpcao: _listaCategoria,
+                  valorSelecionado: estado.categoriaSelecionada,
+                ),
+                const SizedBox(height: 8.0),
+              ]),
             ),
-            const SizedBox(height: 6.0),
-            Text('Fundação pronta — jogos entram na Fase 2', style: tema.textTheme.bodySmall),
-            const SizedBox(height: 20.0),
-            CartaoTabuleiro(
-              padding: const EdgeInsets.all(18.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Text(cores.usaNeon ? 'ESTILO NEON ATIVO' : 'Estilo Brinquedo ativo', style: tema.textTheme.titleMedium, textAlign: TextAlign.center),
-                  const SizedBox(height: 14.0),
-                  BotaoJogo(onTap: () => _testarBotao(ref), dsRotulo: 'Testar toque', icone: Icons.play_arrow_rounded, expandido: true),
-                  const SizedBox(height: 10.0),
-                  BotaoJogo(onTap: () => _testarBotao(ref), dsRotulo: 'Secundário', estilo: EstiloBotaoJogo.secundario, expandido: true),
-                ],
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(18.0, 0.0, 18.0, 24.0),
+            sliver: SliverGrid(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 14.0,
+                crossAxisSpacing: 14.0,
+                childAspectRatio: 0.96,
               ),
+              delegate: SliverChildBuilderDelegate((BuildContext context, int indice) {
+                final JogoInfo jogo = listaFiltrada[indice];
+
+                return CartaoJogoWidget(onTap: () => _abrirJogo(context, jogo), jogo: jogo, dsRecorde: jogo.formatarRecorde(repositorio));
+              }, childCount: listaFiltrada.length),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

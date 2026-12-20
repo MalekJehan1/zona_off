@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
 
-enum EstiloBotaoJogo { primario, secundario, destaque }
+enum EstiloBotaoJogo { primario, secundario, destaque, hero }
 
 class BotaoJogo extends StatefulWidget {
   final VoidCallback? onTap;
@@ -54,6 +54,8 @@ class _BotaoJogoState extends State<BotaoJogo> {
         return cores.usaNeon ? Colors.transparent : cores.corSuperficie;
       case EstiloBotaoJogo.destaque:
         return cores.usaNeon ? cores.corLima : cores.corVioleta;
+      case EstiloBotaoJogo.hero:
+        return cores.usaNeon ? cores.corLima : cores.corTextoSobreDestaque;
     }
   }
 
@@ -65,6 +67,8 @@ class _BotaoJogoState extends State<BotaoJogo> {
         return cores.usaNeon ? cores.corCiano : cores.corLinha;
       case EstiloBotaoJogo.destaque:
         return cores.usaNeon ? cores.corLima : cores.corVioletaEscuro;
+      case EstiloBotaoJogo.hero:
+        return cores.usaNeon ? cores.corLima : cores.corLinha;
     }
   }
 
@@ -76,6 +80,8 @@ class _BotaoJogoState extends State<BotaoJogo> {
         return cores.usaNeon ? cores.corCiano : cores.corTinta;
       case EstiloBotaoJogo.destaque:
         return cores.usaNeon ? cores.corFundo : cores.corTextoSobreDestaque;
+      case EstiloBotaoJogo.hero:
+        return cores.usaNeon ? cores.corFundo : cores.corVioleta;
     }
   }
 
