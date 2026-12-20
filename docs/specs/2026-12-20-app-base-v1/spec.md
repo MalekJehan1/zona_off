@@ -127,35 +127,35 @@ Regras invioláveis tocadas: todas, Z1–Z9 (projeto novo).
   - [x] revisão de padrão sem achado pendente
   - [x] teste de `leitor_json` e `ajustes_repositorio` (com `ArmazenamentoLocal.criarEmMemoria`, pois `SharedPreferencesWithCache` não usa o mock legado `setMockInitialValues`)
 - Teste manual (o dono marca):
-  - [ ] alternar Sistema/Claro/Escuro em Ajustes, fechar e reabrir — R-02, R-16
-  - [ ] botão com degrau no claro e contorno brilhante no escuro — R-03
+  - [x] alternar Sistema/Claro/Escuro em Ajustes, fechar e reabrir — R-02, R-16
+  - [x] botão com degrau no claro e contorno brilhante no escuro — R-03
 
 ### Fase 2 — Tela inicial + Desliza Números (exemplar)
 - Entrega: tela inicial completa com catálogo, filtros, desafio do dia e sequência; Recordes funcionando; Desliza Números jogável de ponta a ponta. **Ao fim desta fase o dono aprova os arquivos de `desliza_numeros/` como exemplares** antes da Fase 3.
 - Arquivos: `catalogo_jogos.dart`, `hub/`, `recordes/`, `jogos/desliza_numeros/`, testes do hub e do jogo.
 - Verificação automática: as 3 de sempre + `flutter test` (R-05, R-06, R-09).
 - Teste manual:
-  - [ ] filtros, cartões "Em breve" não abrem — R-04, R-07
-  - [ ] resolver um 3×3, ver o recorde no cartão e em Recordes — R-08, R-09
-  - [ ] 8×8 desliza sem engasgar no aparelho mais fraco que você tiver
+  - [x] filtros, cartões "Em breve" não abrem — R-04, R-07
+  - [x] resolver um 3×3, ver o recorde no cartão e em Recordes — R-08, R-09
+  - [x] 8×8 desliza sem engasgar no aparelho mais fraco que você tiver
 
 ### Fase 3 — 2048, Memória e Jogo da Velha
 - Entrega: os três jogáveis, com diálogo de resultado e recordes.
 - Arquivos: `jogos/jogo_2048/`, `jogos/memoria/`, `jogos/jogo_da_velha/`, miniaturas, testes.
 - Verificação automática: as 3 de sempre + `flutter test` (R-10, R-12, R-13; minimax testado contra todas as respostas possíveis).
 - Teste manual:
-  - [ ] 2048: travar o tabuleiro e ver "fim de jogo" — R-10
-  - [ ] Velha no Difícil: tentar ganhar da CPU; 2 jogadores alternando — R-12
-  - [ ] Memória: tocar rápido em 3 cartas não quebra o jogo — R-13
+  - [x] 2048: travar o tabuleiro e ver "fim de jogo" — R-10
+  - [x] Velha no Difícil: tentar ganhar da CPU; 2 jogadores alternando — R-12
+  - [x] Memória: tocar rápido em 3 cartas não quebra o jogo — R-13
 
 ### Fase 4 — Sudoku
 - Entrega: Sudoku com 3 dificuldades e solução única.
 - Arquivos: `jogos/sudoku/`, miniatura, testes.
 - Verificação automática: as 3 de sempre + teste gerando 20 jogos por dificuldade e conferindo unicidade e quantidade de casas dadas (R-11).
 - Teste manual:
-  - [ ] gerar um Difícil: a tela não trava enquanto gera — R-11
-  - [ ] errar de propósito, ver conflito em vermelho, apagar — R-11
-  - [ ] passada final em modo avião por todos os jogos — R-01, R-14, R-15
+  - [x] gerar um Difícil: a tela não trava enquanto gera — R-11
+  - [x] errar de propósito, ver conflito em vermelho, apagar — R-11
+  - [x] passada final em modo avião por todos os jogos — R-01, R-14, R-15
 
 ## 8. Bloqueios externos
 
