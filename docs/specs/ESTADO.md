@@ -4,7 +4,7 @@ Uma linha por evento, mais recente em cima.
 
 ## Ativo
 
-- `2026-12-20-app-base-v1` (G) — spec em **rascunho**, aguardando aprovação. Próximo: aprovar → Fase 1 (Fundação).
+- `2026-12-20-app-base-v1` (G) — spec **aprovada**, Fase 1 (Fundação) concluída e aguardando revisão manual. Próximo: decidir fontes/R2/R13 e validar no aparelho → Fase 2 (Hub + Desliza Números).
 
 ## Histórico
 

@@ -1,0 +1,50 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zona_off/core/persistencia/armazenamento_local.dart';
+import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+
+void main() {
+  group('RecordeRepositorio', () {
+    test('salva apenas melhor recorde do Desliza Números', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeDesliza(4), isNull);
+
+      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 120, qtSegundo: 90));
+      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 130, qtSegundo: 50));
+      expect(repositorio.lerRecordeDesliza(4)?.qtMovimento, 120);
+
+      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 120, qtSegundo: 70));
+      expect(repositorio.lerRecordeDesliza(4)?.qtSegundo, 70);
+
+      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 95, qtSegundo: 110));
+      expect(repositorio.lerRecordeDesliza(4)?.qtMovimento, 95);
+      expect(repositorio.lerRecordeDesliza(4)?.qtSegundo, 110);
+    });
+
+    test('mantém maior pontuação e maior peça no 2048', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      await repositorio.salvarRecorde2048(const Recorde2048(vlPontuacao: 1000, vlMaiorPeca: 256));
+      await repositorio.salvarRecorde2048(const Recorde2048(vlPontuacao: 800, vlMaiorPeca: 512));
+
+      final Recorde2048 lido = repositorio.lerRecorde2048();
+
+      expect(lido.vlPontuacao, 1000);
+      expect(lido.vlMaiorPeca, 512);
+    });
+
+    test('salva menor quantidade de jogadas na Memória', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 16));
+      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 20));
+      expect(repositorio.lerRecordeMemoria()?.qtJogadaMinima, 16);
+
+      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 11));
+      expect(repositorio.lerRecordeMemoria()?.qtJogadaMinima, 11);
+    });
+  });
+}

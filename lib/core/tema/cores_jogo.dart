@@ -1,0 +1,296 @@
+import 'package:flutter/material.dart';
+
+class CoresJogo extends ThemeExtension<CoresJogo> {
+  final Color corFundo;
+  final Color corManchaUm;
+  final Color corManchaDois;
+  final Color corManchaTres;
+  final Color corGrade;
+  final Color corSuperficie;
+  final Color corSuperficieSecundaria;
+  final Color corLinha;
+  final Color corTinta;
+  final Color corTintaSuave;
+  final Color corCoral;
+  final Color corCoralEscuro;
+  final Color corVioleta;
+  final Color corVioletaEscuro;
+  final Color corMenta;
+  final Color corMentaEscuro;
+  final Color corSol;
+  final Color corSolEscuro;
+  final Color corCeu;
+  final Color corCeuEscuro;
+  final Color corRosa;
+  final Color corRosaEscuro;
+  final Color corCiano;
+  final Color corMagenta;
+  final Color corLima;
+  final Color corSombraEscura;
+  final Color corDestaqueTexto;
+  final Color corHeroInicio;
+  final Color corHeroFim;
+  final Color corNavAtivoFundo;
+  final Color corNavAtivoTexto;
+  final Color corTextoSobreDestaque;
+  final double vlDegrau;
+  final double vlBordaNeon;
+  final double vlBrilho;
+  final double vlRaioCartao;
+  final double vlRaioBotao;
+  final bool usaNeon;
+
+  const CoresJogo({
+    required this.corFundo,
+    required this.corManchaUm,
+    required this.corManchaDois,
+    required this.corManchaTres,
+    required this.corGrade,
+    required this.corSuperficie,
+    required this.corSuperficieSecundaria,
+    required this.corLinha,
+    required this.corTinta,
+    required this.corTintaSuave,
+    required this.corCoral,
+    required this.corCoralEscuro,
+    required this.corVioleta,
+    required this.corVioletaEscuro,
+    required this.corMenta,
+    required this.corMentaEscuro,
+    required this.corSol,
+    required this.corSolEscuro,
+    required this.corCeu,
+    required this.corCeuEscuro,
+    required this.corRosa,
+    required this.corRosaEscuro,
+    required this.corCiano,
+    required this.corMagenta,
+    required this.corLima,
+    required this.corSombraEscura,
+    required this.corDestaqueTexto,
+    required this.corHeroInicio,
+    required this.corHeroFim,
+    required this.corNavAtivoFundo,
+    required this.corNavAtivoTexto,
+    required this.corTextoSobreDestaque,
+    required this.vlDegrau,
+    required this.vlBordaNeon,
+    required this.vlBrilho,
+    required this.vlRaioCartao,
+    required this.vlRaioBotao,
+    required this.usaNeon,
+  });
+
+  static const CoresJogo claro = CoresJogo(
+    corFundo: Color(0xFFFFF8F1),
+    corManchaUm: Color(0xFFFFE0EC),
+    corManchaDois: Color(0xFFE3DCFF),
+    corManchaTres: Color(0xFFD8F6EC),
+    corGrade: Color(0x00000000),
+    corSuperficie: Color(0xFFFFFFFF),
+    corSuperficieSecundaria: Color(0xFFF6F2FF),
+    corLinha: Color(0xFFECE6F7),
+    corTinta: Color(0xFF2B2140),
+    corTintaSuave: Color(0xFF6F6690),
+    corCoral: Color(0xFFFF6B5B),
+    corCoralEscuro: Color(0xFFE04A3A),
+    corVioleta: Color(0xFF7B5CFF),
+    corVioletaEscuro: Color(0xFF5A3DE0),
+    corMenta: Color(0xFF22C993),
+    corMentaEscuro: Color(0xFF12A477),
+    corSol: Color(0xFFFFBF2E),
+    corSolEscuro: Color(0xFFE09A00),
+    corCeu: Color(0xFF34AAFF),
+    corCeuEscuro: Color(0xFF1585D8),
+    corRosa: Color(0xFFFF5FA8),
+    corRosaEscuro: Color(0xFFDB3A86),
+    corCiano: Color(0xFF34AAFF),
+    corMagenta: Color(0xFFFF5FA8),
+    corLima: Color(0xFF22C993),
+    corSombraEscura: Color(0xFF120C20),
+    corDestaqueTexto: Color(0xFF7B5CFF),
+    corHeroInicio: Color(0xFF8B6BFF),
+    corHeroFim: Color(0xFF6A4CF5),
+    corNavAtivoFundo: Color(0xFFF0EBFF),
+    corNavAtivoTexto: Color(0xFF7B5CFF),
+    corTextoSobreDestaque: Color(0xFFFFFFFF),
+    vlDegrau: 5.0,
+    vlBordaNeon: 0.0,
+    vlBrilho: 0.0,
+    vlRaioCartao: 22.0,
+    vlRaioBotao: 16.0,
+    usaNeon: false,
+  );
+
+  static const CoresJogo escuro = CoresJogo(
+    corFundo: Color(0xFF0B0920),
+    corManchaUm: Color(0x47FF3CAC),
+    corManchaDois: Color(0x3822E6FF),
+    corManchaTres: Color(0x28A855FF),
+    corGrade: Color(0x0D22E6FF),
+    corSuperficie: Color(0xFF15122F),
+    corSuperficieSecundaria: Color(0xFF120F2A),
+    corLinha: Color(0xFF2E2862),
+    corTinta: Color(0xFFEEF0FF),
+    corTintaSuave: Color(0xFF8B88B8),
+    corCoral: Color(0xFFFF3CAC),
+    corCoralEscuro: Color(0xFFCC2888),
+    corVioleta: Color(0xFFA855FF),
+    corVioletaEscuro: Color(0xFF7A2ED0),
+    corMenta: Color(0xFFB6FF3C),
+    corMentaEscuro: Color(0xFF82C419),
+    corSol: Color(0xFF22E6FF),
+    corSolEscuro: Color(0xFF13A8BC),
+    corCeu: Color(0xFF22E6FF),
+    corCeuEscuro: Color(0xFF13A8BC),
+    corRosa: Color(0xFFFF3CAC),
+    corRosaEscuro: Color(0xFFCC2888),
+    corCiano: Color(0xFF22E6FF),
+    corMagenta: Color(0xFFFF3CAC),
+    corLima: Color(0xFFB6FF3C),
+    corSombraEscura: Color(0xFF050409),
+    corDestaqueTexto: Color(0xFF22E6FF),
+    corHeroInicio: Color(0xFF2B0F5E),
+    corHeroFim: Color(0xFF12082E),
+    corNavAtivoFundo: Color(0x00000000),
+    corNavAtivoTexto: Color(0xFF22E6FF),
+    corTextoSobreDestaque: Color(0xFFFFFFFF),
+    vlDegrau: 0.0,
+    vlBordaNeon: 1.5,
+    vlBrilho: 18.0,
+    vlRaioCartao: 22.0,
+    vlRaioBotao: 16.0,
+    usaNeon: true,
+  );
+
+  @override
+  CoresJogo copyWith({
+    Color? corFundo,
+    Color? corManchaUm,
+    Color? corManchaDois,
+    Color? corManchaTres,
+    Color? corGrade,
+    Color? corSuperficie,
+    Color? corSuperficieSecundaria,
+    Color? corLinha,
+    Color? corTinta,
+    Color? corTintaSuave,
+    Color? corCoral,
+    Color? corCoralEscuro,
+    Color? corVioleta,
+    Color? corVioletaEscuro,
+    Color? corMenta,
+    Color? corMentaEscuro,
+    Color? corSol,
+    Color? corSolEscuro,
+    Color? corCeu,
+    Color? corCeuEscuro,
+    Color? corRosa,
+    Color? corRosaEscuro,
+    Color? corCiano,
+    Color? corMagenta,
+    Color? corLima,
+    Color? corSombraEscura,
+    Color? corDestaqueTexto,
+    Color? corHeroInicio,
+    Color? corHeroFim,
+    Color? corNavAtivoFundo,
+    Color? corNavAtivoTexto,
+    Color? corTextoSobreDestaque,
+    double? vlDegrau,
+    double? vlBordaNeon,
+    double? vlBrilho,
+    double? vlRaioCartao,
+    double? vlRaioBotao,
+    bool? usaNeon,
+  }) {
+    return CoresJogo(
+      corFundo: corFundo ?? this.corFundo,
+      corManchaUm: corManchaUm ?? this.corManchaUm,
+      corManchaDois: corManchaDois ?? this.corManchaDois,
+      corManchaTres: corManchaTres ?? this.corManchaTres,
+      corGrade: corGrade ?? this.corGrade,
+      corSuperficie: corSuperficie ?? this.corSuperficie,
+      corSuperficieSecundaria: corSuperficieSecundaria ?? this.corSuperficieSecundaria,
+      corLinha: corLinha ?? this.corLinha,
+      corTinta: corTinta ?? this.corTinta,
+      corTintaSuave: corTintaSuave ?? this.corTintaSuave,
+      corCoral: corCoral ?? this.corCoral,
+      corCoralEscuro: corCoralEscuro ?? this.corCoralEscuro,
+      corVioleta: corVioleta ?? this.corVioleta,
+      corVioletaEscuro: corVioletaEscuro ?? this.corVioletaEscuro,
+      corMenta: corMenta ?? this.corMenta,
+      corMentaEscuro: corMentaEscuro ?? this.corMentaEscuro,
+      corSol: corSol ?? this.corSol,
+      corSolEscuro: corSolEscuro ?? this.corSolEscuro,
+      corCeu: corCeu ?? this.corCeu,
+      corCeuEscuro: corCeuEscuro ?? this.corCeuEscuro,
+      corRosa: corRosa ?? this.corRosa,
+      corRosaEscuro: corRosaEscuro ?? this.corRosaEscuro,
+      corCiano: corCiano ?? this.corCiano,
+      corMagenta: corMagenta ?? this.corMagenta,
+      corLima: corLima ?? this.corLima,
+      corSombraEscura: corSombraEscura ?? this.corSombraEscura,
+      corDestaqueTexto: corDestaqueTexto ?? this.corDestaqueTexto,
+      corHeroInicio: corHeroInicio ?? this.corHeroInicio,
+      corHeroFim: corHeroFim ?? this.corHeroFim,
+      corNavAtivoFundo: corNavAtivoFundo ?? this.corNavAtivoFundo,
+      corNavAtivoTexto: corNavAtivoTexto ?? this.corNavAtivoTexto,
+      corTextoSobreDestaque: corTextoSobreDestaque ?? this.corTextoSobreDestaque,
+      vlDegrau: vlDegrau ?? this.vlDegrau,
+      vlBordaNeon: vlBordaNeon ?? this.vlBordaNeon,
+      vlBrilho: vlBrilho ?? this.vlBrilho,
+      vlRaioCartao: vlRaioCartao ?? this.vlRaioCartao,
+      vlRaioBotao: vlRaioBotao ?? this.vlRaioBotao,
+      usaNeon: usaNeon ?? this.usaNeon,
+    );
+  }
+
+  @override
+  CoresJogo lerp(ThemeExtension<CoresJogo>? other, double t) {
+    if (other is! CoresJogo) {
+      return this;
+    }
+
+    return CoresJogo(
+      corFundo: Color.lerp(corFundo, other.corFundo, t) ?? corFundo,
+      corManchaUm: Color.lerp(corManchaUm, other.corManchaUm, t) ?? corManchaUm,
+      corManchaDois: Color.lerp(corManchaDois, other.corManchaDois, t) ?? corManchaDois,
+      corManchaTres: Color.lerp(corManchaTres, other.corManchaTres, t) ?? corManchaTres,
+      corGrade: Color.lerp(corGrade, other.corGrade, t) ?? corGrade,
+      corSuperficie: Color.lerp(corSuperficie, other.corSuperficie, t) ?? corSuperficie,
+      corSuperficieSecundaria: Color.lerp(corSuperficieSecundaria, other.corSuperficieSecundaria, t) ?? corSuperficieSecundaria,
+      corLinha: Color.lerp(corLinha, other.corLinha, t) ?? corLinha,
+      corTinta: Color.lerp(corTinta, other.corTinta, t) ?? corTinta,
+      corTintaSuave: Color.lerp(corTintaSuave, other.corTintaSuave, t) ?? corTintaSuave,
+      corCoral: Color.lerp(corCoral, other.corCoral, t) ?? corCoral,
+      corCoralEscuro: Color.lerp(corCoralEscuro, other.corCoralEscuro, t) ?? corCoralEscuro,
+      corVioleta: Color.lerp(corVioleta, other.corVioleta, t) ?? corVioleta,
+      corVioletaEscuro: Color.lerp(corVioletaEscuro, other.corVioletaEscuro, t) ?? corVioletaEscuro,
+      corMenta: Color.lerp(corMenta, other.corMenta, t) ?? corMenta,
+      corMentaEscuro: Color.lerp(corMentaEscuro, other.corMentaEscuro, t) ?? corMentaEscuro,
+      corSol: Color.lerp(corSol, other.corSol, t) ?? corSol,
+      corSolEscuro: Color.lerp(corSolEscuro, other.corSolEscuro, t) ?? corSolEscuro,
+      corCeu: Color.lerp(corCeu, other.corCeu, t) ?? corCeu,
+      corCeuEscuro: Color.lerp(corCeuEscuro, other.corCeuEscuro, t) ?? corCeuEscuro,
+      corRosa: Color.lerp(corRosa, other.corRosa, t) ?? corRosa,
+      corRosaEscuro: Color.lerp(corRosaEscuro, other.corRosaEscuro, t) ?? corRosaEscuro,
+      corCiano: Color.lerp(corCiano, other.corCiano, t) ?? corCiano,
+      corMagenta: Color.lerp(corMagenta, other.corMagenta, t) ?? corMagenta,
+      corLima: Color.lerp(corLima, other.corLima, t) ?? corLima,
+      corSombraEscura: Color.lerp(corSombraEscura, other.corSombraEscura, t) ?? corSombraEscura,
+      corDestaqueTexto: Color.lerp(corDestaqueTexto, other.corDestaqueTexto, t) ?? corDestaqueTexto,
+      corHeroInicio: Color.lerp(corHeroInicio, other.corHeroInicio, t) ?? corHeroInicio,
+      corHeroFim: Color.lerp(corHeroFim, other.corHeroFim, t) ?? corHeroFim,
+      corNavAtivoFundo: Color.lerp(corNavAtivoFundo, other.corNavAtivoFundo, t) ?? corNavAtivoFundo,
+      corNavAtivoTexto: Color.lerp(corNavAtivoTexto, other.corNavAtivoTexto, t) ?? corNavAtivoTexto,
+      corTextoSobreDestaque: Color.lerp(corTextoSobreDestaque, other.corTextoSobreDestaque, t) ?? corTextoSobreDestaque,
+      vlDegrau: vlDegrau + (other.vlDegrau - vlDegrau) * t,
+      vlBordaNeon: vlBordaNeon + (other.vlBordaNeon - vlBordaNeon) * t,
+      vlBrilho: vlBrilho + (other.vlBrilho - vlBrilho) * t,
+      vlRaioCartao: vlRaioCartao + (other.vlRaioCartao - vlRaioCartao) * t,
+      vlRaioBotao: vlRaioBotao + (other.vlRaioBotao - vlRaioBotao) * t,
+      usaNeon: t < 0.5 ? usaNeon : other.usaNeon,
+    );
+  }
+}

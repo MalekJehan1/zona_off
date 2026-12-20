@@ -1,10 +1,10 @@
 ---
 tipo: spec
 tamanho: G
-status: rascunho   # rascunho → aprovada → implementada
+status: aprovada   # rascunho → aprovada → implementada
 data: 2026-12-20
 branch: main
-commit_base: <commit inicial — preencher ao começar a Fase 1>
+commit_base: 1671b51
 card: -
 pesquisa: docs/specs/2026-12-20-app-base-v1/pesquisa.md
 ---
@@ -122,10 +122,10 @@ Regras invioláveis tocadas: todas, Z1–Z9 (projeto novo).
 - Entrega: app abre com o fundo e a navegação inferior nos dois temas; Ajustes troca o tema e a vibração e persiste; telas Início e Recordes vazias.
 - Arquivos: pubspec, analysis_options, fontes, `main`, `app`, `core/` inteiro, `rotas`, `ajustes/`, `catalogo/jogo_info.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` sem problema
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] teste de `leitor_json` e `ajustes_repositorio` (com `SharedPreferences.setMockInitialValues`)
+  - [x] `flutter analyze` sem problema
+  - [ ] checador sem achado (0 achados reais; 77 R2 por conflito com `dart format` tall style do Dart 3.11 + 12 R13 falsos positivos em `ColorScheme` — aguardando decisão do dono)
+  - [x] revisão de padrão sem achado pendente
+  - [x] teste de `leitor_json` e `ajustes_repositorio` (com `ArmazenamentoLocal.criarEmMemoria`, pois `SharedPreferencesWithCache` não usa o mock legado `setMockInitialValues`)
 - Teste manual (o dono marca):
   - [ ] alternar Sistema/Claro/Escuro em Ajustes, fechar e reabrir — R-02, R-16
   - [ ] botão com degrau no claro e contorno brilhante no escuro — R-03
