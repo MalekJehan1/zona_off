@@ -1,0 +1,11 @@
+{
+  "r2_min_argumentos": 1,
+  "extras": [
+    {"id": "Z1", "regex": "\\bColor\\(0x[0-9a-fA-F]{8}\\)", "msg": "cor fixa fora do tema; use colorScheme ou CoresJogo", "arquivos": "lib/(?!core/tema/)"},
+    {"id": "Z2", "regex": "^import\\s+'\\.{1,2}/", "msg": "import relativo; use package:zona_off/…", "linha_crua": true},
+    {"id": "Z3", "regex": "\\bSharedPreferences(WithCache|Async)?\\b", "msg": "SharedPreferences só em armazenamento_local.dart", "arquivos": "lib/(?!core/persistencia/armazenamento_local\\.dart)"},
+    {"id": "Z4", "regex": "^import\\s+'package:(google_fonts|http|dio|get|provider|bloc|flutter_bloc|hive|sqflite|riverpod_annotation)/", "msg": "pacote fora da lista permitida (zona_off)", "linha_crua": true},
+    {"id": "Z5", "regex": "\\['[a-z_.]+'\\]\\s+as\\s+(int|double|String|bool|num|Map|List)\\b", "msg": "cast direto de JSON; use leitor_json.dart", "linha_crua": true},
+    {"id": "Z6", "regex": "^import\\s+'package:(flutter|flutter_riverpod)/", "msg": "regras de jogo são Dart puro: sem Flutter nem Riverpod", "arquivos": "_regras\\.dart$", "linha_crua": true}
+  ]
+}
