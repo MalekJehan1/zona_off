@@ -13,6 +13,7 @@ import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
+import 'package:zona_off/jogos/sudoku/sudoku_page.dart';
 
 String _formatarRecordeDesliza(RecordeRepositorio repositorio) {
   final RecordeDesliza? recorde = repositorio.lerRecordeDesliza(4);
@@ -92,7 +93,8 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Três dificuldades com solução única',
     dsEmoji: '📐',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const SudokuPage(),
     construtorMiniatura: (BuildContext context) => const MiniaturaSudokuWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoSudokuInicio, cores.corCartaoSudokuFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeSudoku(repositorio),

@@ -493,4 +493,36 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
 
     return const Color(0xFFF3EEFC);
   }
+
+  Color buscarCorSudokuDestaque() {
+    if (usaNeon) {
+      return const Color(0xFF1A1640);
+    }
+
+    return const Color(0xFFF1ECFF);
+  }
+
+  Color buscarCorSudokuConflitoFundo() {
+    if (usaNeon) {
+      return const Color(0xFF3A0D26);
+    }
+
+    return const Color(0xFFFFE8E5);
+  }
+
+  Color buscarCorSudokuConflitoTexto() {
+    if (usaNeon) {
+      return corMagenta;
+    }
+
+    return corCoralEscuro;
+  }
+
+  Color buscarCorSudokuSelecionadoTexto() {
+    if (usaNeon) {
+      return corFundo;
+    }
+
+    return corTextoSobreDestaque;
+  }
 }
