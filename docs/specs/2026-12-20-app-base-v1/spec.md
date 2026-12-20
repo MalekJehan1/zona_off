@@ -160,7 +160,7 @@ Regras invioláveis tocadas: todas, Z1–Z9 (projeto novo).
 ## 8. Bloqueios externos
 
 - [ ] `flutter doctor --android-licenses` — quem: o dono, antes de rodar no Android.
-- [ ] Baixar os `.ttf` das 4 fontes (Google Fonts, licença OFL) — eu baixo na Fase 1 se você autorizar o acesso à internet nesse passo; senão, o dono coloca em `assets/fonts/`.
+- [x] Baixar os `.ttf` das 4 fontes (Google Fonts, licença OFL) — baixadas em `assets/fonts/` com os respectivos `OFL.txt` e registradas no `pubspec.yaml`.
 
 ## 9. Riscos
 
