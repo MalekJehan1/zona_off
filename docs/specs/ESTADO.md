@@ -4,7 +4,7 @@ Uma linha por evento, mais recente em cima.
 
 ## Ativo
 
-- `2026-12-20-app-base-v1` (G) — spec **aprovada**. Fases 1 e 2 commitadas. Em andamento: Fase 3 (2048, Memória e Jogo da Velha).
+- `2026-12-20-app-base-v1` (G) — spec **aprovada**. Fases 1, 2 e 3 commitadas. Em andamento: Fase 4 (Sudoku).
 
 ## Histórico
 

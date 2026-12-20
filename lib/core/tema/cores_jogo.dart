@@ -419,4 +419,78 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       usaNeon: t < 0.5 ? usaNeon : other.usaNeon,
     );
   }
+
+  Color buscarCorPeca2048(int vlPeca) {
+    if (usaNeon) {
+      switch (vlPeca) {
+        case 2:
+          return const Color(0xFF22E6FF);
+        case 4:
+          return const Color(0xFF7B5CFF);
+        case 8:
+          return const Color(0xFFA855FF);
+        case 16:
+          return const Color(0xFFFF5FA8);
+        case 32:
+          return const Color(0xFFFF3CAC);
+        case 64:
+          return const Color(0xFFFF6B5B);
+        case 128:
+          return const Color(0xFFFFBF2E);
+        case 256:
+          return const Color(0xFFB6FF3C);
+        case 512:
+          return const Color(0xFF22C993);
+        case 1024:
+          return const Color(0xFF34AAFF);
+        default:
+          return const Color(0xFFB6FF3C);
+      }
+    }
+
+    switch (vlPeca) {
+      case 2:
+        return const Color(0xFFFFE1A8);
+      case 4:
+        return const Color(0xFFFFC76B);
+      case 8:
+        return const Color(0xFFFFA53D);
+      case 16:
+        return const Color(0xFFFF8A5B);
+      case 32:
+        return const Color(0xFFFF6B5B);
+      case 64:
+        return const Color(0xFFFF5FA8);
+      case 128:
+        return const Color(0xFFB38CFF);
+      case 256:
+        return const Color(0xFF8B6BFF);
+      case 512:
+        return const Color(0xFF5FBFFF);
+      case 1024:
+        return const Color(0xFF34AAFF);
+      default:
+        return const Color(0xFF22C993);
+    }
+  }
+
+  Color buscarCorTextoPeca2048(int vlPeca) {
+    if (usaNeon) {
+      return buscarCorPeca2048(vlPeca);
+    }
+
+    if (vlPeca <= 4) {
+      return const Color(0xFF8A5A00);
+    }
+
+    return corTextoSobreDestaque;
+  }
+
+  Color buscarCorCelulaVazia() {
+    if (usaNeon) {
+      return corFundo;
+    }
+
+    return const Color(0xFFF3EEFC);
+  }
 }

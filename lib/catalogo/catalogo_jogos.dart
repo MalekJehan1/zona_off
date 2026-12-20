@@ -10,6 +10,9 @@ import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_velha_widget.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
+import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
+import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
+import 'package:zona_off/jogos/memoria/memoria_page.dart';
 
 String _formatarRecordeDesliza(RecordeRepositorio repositorio) {
   final RecordeDesliza? recorde = repositorio.lerRecordeDesliza(4);
@@ -77,7 +80,8 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Combine peças até chegar em 2048',
     dsEmoji: '🧩',
     categoria: CategoriaJogo.numeros,
-    disponivel: false,
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const Jogo2048Page(),
     construtorMiniatura: (BuildContext context) => const Miniatura2048Widget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartao2048Inicio, cores.corCartao2048Fim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecorde2048(repositorio),
@@ -99,7 +103,8 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Desafie a CPU ou jogue em 2 pessoas',
     dsEmoji: '❌',
     categoria: CategoriaJogo.classicos,
-    disponivel: false,
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const JogoDaVelhaPage(),
     construtorMiniatura: (BuildContext context) => const MiniaturaVelhaWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoVelhaInicio, cores.corCartaoVelhaFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeVelha(repositorio),
@@ -110,7 +115,8 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Encontre os 8 pares com menos jogadas',
     dsEmoji: '🧠',
     categoria: CategoriaJogo.classicos,
-    disponivel: false,
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const MemoriaPage(),
     construtorMiniatura: (BuildContext context) => const MiniaturaMemoriaWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoMemoriaInicio, cores.corCartaoMemoriaFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeMemoria(repositorio),
