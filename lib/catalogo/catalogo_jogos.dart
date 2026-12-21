@@ -3,17 +3,21 @@ import 'package:zona_off/catalogo/jogo_info.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_2048_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_blocos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_tubos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_velha_widget.dart';
+import 'package:zona_off/jogos/blocos/blocos_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_page.dart';
+import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_page.dart';
 
 String _formatarRecordeDesliza(RecordeRepositorio repositorio) {
   final RecordeDesliza? recorde = repositorio.lerRecordeDesliza(4);
@@ -52,6 +56,19 @@ String _formatarRecordeMemoria(RecordeRepositorio repositorio) {
   }
 
   return 'Melhor: ${recorde.qtJogadaMinima} jogadas';
+}
+
+String _formatarRecordeTubosDeCor(RecordeRepositorio repositorio) {
+  final RecordeTubosDeCor recorde = repositorio.lerRecordeTubosDeCor();
+  final int nrNivelAtual = recorde.qtNivelConcluido + 1;
+
+  return 'Nível $nrNivelAtual';
+}
+
+String _formatarRecordeBlocos(RecordeRepositorio repositorio) {
+  final RecordeBlocos recorde = repositorio.lerRecordeBlocos();
+
+  return 'Recorde: ${recorde.vlPontuacao} pts';
 }
 
 String _formatarEmBreve(RecordeRepositorio repositorio) {
@@ -129,10 +146,11 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Separe as cores em cada tubo',
     dsEmoji: '🧪',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🧪'),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const TubosDeCorPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaTubosWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoTubosInicio, cores.corCartaoTubosFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeTubosDeCor(repositorio),
   ),
   JogoInfo(
     idJogo: 'blocos',
@@ -140,10 +158,11 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Encaixe peças para limpar linhas',
     dsEmoji: '🧱',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🧱'),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const BlocosPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaBlocosWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoBlocosInicio, cores.corCartaoBlocosFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeBlocos(repositorio),
   ),
   JogoInfo(
     idJogo: 'liga_cores',

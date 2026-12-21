@@ -1,0 +1,46 @@
+import 'package:zona_off/jogos/blocos/blocos_regras.dart';
+
+class BlocosEstado {
+  final List<int> listaCelula;
+  final List<PecaBloco?> listaPeca;
+  final int? indiceSelecionado;
+  final int vlPontuacao;
+  final int vlRecorde;
+  final String dsMensagem;
+  final bool fimDeJogo;
+  final bool novoRecorde;
+
+  const BlocosEstado({
+    required this.listaCelula,
+    required this.listaPeca,
+    required this.indiceSelecionado,
+    required this.vlPontuacao,
+    required this.vlRecorde,
+    required this.dsMensagem,
+    required this.fimDeJogo,
+    required this.novoRecorde,
+  });
+
+  BlocosEstado copyWith({
+    List<int>? listaCelula,
+    List<PecaBloco?>? listaPeca,
+    int? indiceSelecionado,
+    bool limparSelecao = false,
+    int? vlPontuacao,
+    int? vlRecorde,
+    String? dsMensagem,
+    bool? fimDeJogo,
+    bool? novoRecorde,
+  }) {
+    return BlocosEstado(
+      listaCelula: listaCelula ?? this.listaCelula,
+      listaPeca: listaPeca ?? this.listaPeca,
+      indiceSelecionado: limparSelecao ? null : (indiceSelecionado ?? this.indiceSelecionado),
+      vlPontuacao: vlPontuacao ?? this.vlPontuacao,
+      vlRecorde: vlRecorde ?? this.vlRecorde,
+      dsMensagem: dsMensagem ?? this.dsMensagem,
+      fimDeJogo: fimDeJogo ?? this.fimDeJogo,
+      novoRecorde: novoRecorde ?? this.novoRecorde,
+    );
+  }
+}

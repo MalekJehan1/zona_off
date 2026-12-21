@@ -50,6 +50,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
   final Color corCartaoVelhaFim;
   final Color corCartaoMemoriaInicio;
   final Color corCartaoMemoriaFim;
+  final Color corCartaoTubosInicio;
+  final Color corCartaoTubosFim;
+  final Color corCartaoBlocosInicio;
+  final Color corCartaoBlocosFim;
   final Color corCartaoEmBreve;
   final double vlDegrau;
   final double vlBordaNeon;
@@ -108,6 +112,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     required this.corCartaoVelhaFim,
     required this.corCartaoMemoriaInicio,
     required this.corCartaoMemoriaFim,
+    required this.corCartaoTubosInicio,
+    required this.corCartaoTubosFim,
+    required this.corCartaoBlocosInicio,
+    required this.corCartaoBlocosFim,
     required this.corCartaoEmBreve,
     required this.vlDegrau,
     required this.vlBordaNeon,
@@ -167,6 +175,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoVelhaFim: Color(0xFFFF8A7A),
     corCartaoMemoriaInicio: Color(0xFFD6CCFF),
     corCartaoMemoriaFim: Color(0xFFB3A2FF),
+    corCartaoTubosInicio: Color(0xFF9FDCFF),
+    corCartaoTubosFim: Color(0xFF5FBFFF),
+    corCartaoBlocosInicio: Color(0xFFC7B8FF),
+    corCartaoBlocosFim: Color(0xFF9D85FF),
     corCartaoEmBreve: Color(0xFFEAE3F5),
     vlDegrau: 5.0,
     vlBordaNeon: 0.0,
@@ -226,6 +238,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoVelhaFim: Color(0xFF100D26),
     corCartaoMemoriaInicio: Color(0x8CA855FF),
     corCartaoMemoriaFim: Color(0xFF100D26),
+    corCartaoTubosInicio: Color(0x8CA855FF),
+    corCartaoTubosFim: Color(0xFF100D26),
+    corCartaoBlocosInicio: Color(0x8CA855FF),
+    corCartaoBlocosFim: Color(0xFF100D26),
     corCartaoEmBreve: Color(0xFF15122F),
     vlDegrau: 0.0,
     vlBordaNeon: 1.5,
@@ -286,6 +302,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     Color? corCartaoVelhaFim,
     Color? corCartaoMemoriaInicio,
     Color? corCartaoMemoriaFim,
+    Color? corCartaoTubosInicio,
+    Color? corCartaoTubosFim,
+    Color? corCartaoBlocosInicio,
+    Color? corCartaoBlocosFim,
     Color? corCartaoEmBreve,
     double? vlDegrau,
     double? vlBordaNeon,
@@ -344,6 +364,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoVelhaFim: corCartaoVelhaFim ?? this.corCartaoVelhaFim,
       corCartaoMemoriaInicio: corCartaoMemoriaInicio ?? this.corCartaoMemoriaInicio,
       corCartaoMemoriaFim: corCartaoMemoriaFim ?? this.corCartaoMemoriaFim,
+      corCartaoTubosInicio: corCartaoTubosInicio ?? this.corCartaoTubosInicio,
+      corCartaoTubosFim: corCartaoTubosFim ?? this.corCartaoTubosFim,
+      corCartaoBlocosInicio: corCartaoBlocosInicio ?? this.corCartaoBlocosInicio,
+      corCartaoBlocosFim: corCartaoBlocosFim ?? this.corCartaoBlocosFim,
       corCartaoEmBreve: corCartaoEmBreve ?? this.corCartaoEmBreve,
       vlDegrau: vlDegrau ?? this.vlDegrau,
       vlBordaNeon: vlBordaNeon ?? this.vlBordaNeon,
@@ -410,6 +434,10 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoVelhaFim: Color.lerp(corCartaoVelhaFim, other.corCartaoVelhaFim, t) ?? corCartaoVelhaFim,
       corCartaoMemoriaInicio: Color.lerp(corCartaoMemoriaInicio, other.corCartaoMemoriaInicio, t) ?? corCartaoMemoriaInicio,
       corCartaoMemoriaFim: Color.lerp(corCartaoMemoriaFim, other.corCartaoMemoriaFim, t) ?? corCartaoMemoriaFim,
+      corCartaoTubosInicio: Color.lerp(corCartaoTubosInicio, other.corCartaoTubosInicio, t) ?? corCartaoTubosInicio,
+      corCartaoTubosFim: Color.lerp(corCartaoTubosFim, other.corCartaoTubosFim, t) ?? corCartaoTubosFim,
+      corCartaoBlocosInicio: Color.lerp(corCartaoBlocosInicio, other.corCartaoBlocosInicio, t) ?? corCartaoBlocosInicio,
+      corCartaoBlocosFim: Color.lerp(corCartaoBlocosFim, other.corCartaoBlocosFim, t) ?? corCartaoBlocosFim,
       corCartaoEmBreve: Color.lerp(corCartaoEmBreve, other.corCartaoEmBreve, t) ?? corCartaoEmBreve,
       vlDegrau: vlDegrau + (other.vlDegrau - vlDegrau) * t,
       vlBordaNeon: vlBordaNeon + (other.vlBordaNeon - vlBordaNeon) * t,
@@ -524,5 +552,29 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     }
 
     return corTextoSobreDestaque;
+  }
+
+  Color buscarCorLiquidoTubos(int cdCor) {
+    const List<Color> listaCor = <Color>[
+      Color(0xFFFF5F6B),
+      Color(0xFF5CD3FF),
+      Color(0xFF3DDC97),
+      Color(0xFFFFD24D),
+      Color(0xFFB45CFF),
+      Color(0xFFFF9A4D),
+      Color(0xFFFF6BD6),
+    ];
+
+    final int indice = cdCor.clamp(0, listaCor.length - 1);
+
+    return listaCor[indice];
+  }
+
+  Color buscarCorPecaBlocos(int cdCor) {
+    const List<Color> listaCor = <Color>[Color(0xFFFFB36B), Color(0xFFFF7A59), Color(0xFF5CD3FF), Color(0xFF3DDC97), Color(0xFFB45CFF), Color(0xFFFFD24D)];
+
+    final int indice = cdCor.clamp(0, listaCor.length - 1);
+
+    return listaCor[indice];
   }
 }

@@ -48,6 +48,18 @@ class RecordeMemoria {
   const RecordeMemoria({required this.qtJogadaMinima});
 }
 
+class RecordeTubosDeCor {
+  final int qtNivelConcluido;
+
+  const RecordeTubosDeCor({required this.qtNivelConcluido});
+}
+
+class RecordeBlocos {
+  final int vlPontuacao;
+
+  const RecordeBlocos({required this.vlPontuacao});
+}
+
 class RecordeRepositorio {
   final ArmazenamentoLocal _armazenamento;
 
@@ -161,6 +173,40 @@ class RecordeRepositorio {
     }
 
     await _armazenamento.salvarJson(Chaves.recordeMemoria, <String, dynamic>{'qt_jogada_minima': recorde.qtJogadaMinima});
+  }
+
+  RecordeTubosDeCor lerRecordeTubosDeCor() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeTubosDeCor);
+    final int qtNivelConcluido = LeitorJson.lerInt(mapa, 'qt_nivel_concluido');
+
+    return RecordeTubosDeCor(qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido);
+  }
+
+  Future<void> salvarRecordeTubosDeCor(RecordeTubosDeCor recorde) async {
+    final RecordeTubosDeCor atual = lerRecordeTubosDeCor();
+
+    if (recorde.qtNivelConcluido <= atual.qtNivelConcluido) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(Chaves.recordeTubosDeCor, <String, dynamic>{'qt_nivel_concluido': recorde.qtNivelConcluido});
+  }
+
+  RecordeBlocos lerRecordeBlocos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeBlocos);
+    final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
+
+    return RecordeBlocos(vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao);
+  }
+
+  Future<void> salvarRecordeBlocos(RecordeBlocos recorde) async {
+    final RecordeBlocos atual = lerRecordeBlocos();
+
+    if (recorde.vlPontuacao <= atual.vlPontuacao) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(Chaves.recordeBlocos, <String, dynamic>{'vl_pontuacao': recorde.vlPontuacao});
   }
 }
 

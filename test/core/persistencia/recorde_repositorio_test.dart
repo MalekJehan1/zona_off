@@ -46,5 +46,33 @@ void main() {
       await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 11));
       expect(repositorio.lerRecordeMemoria()?.qtJogadaMinima, 11);
     });
+
+    test('salva apenas o maior nível concluído no Tubos de Cor', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 0);
+
+      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 3));
+      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 2));
+      expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 3);
+
+      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 4));
+      expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 4);
+    });
+
+    test('salva apenas a maior pontuação no Blocos', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeBlocos().vlPontuacao, 0);
+
+      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 150));
+      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 90));
+      expect(repositorio.lerRecordeBlocos().vlPontuacao, 150);
+
+      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 240));
+      expect(repositorio.lerRecordeBlocos().vlPontuacao, 240);
+    });
   });
 }

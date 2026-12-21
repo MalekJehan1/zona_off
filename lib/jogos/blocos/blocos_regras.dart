@@ -1,0 +1,273 @@
+import 'dart:math';
+
+class PosicaoBloco {
+  final int nrLinha;
+  final int nrColuna;
+
+  const PosicaoBloco({required this.nrLinha, required this.nrColuna});
+}
+
+class PecaBloco {
+  final List<PosicaoBloco> listaPosicao;
+  final int cdCor;
+  final int qtAltura;
+  final int qtLargura;
+
+  const PecaBloco({required this.listaPosicao, required this.cdCor, required this.qtAltura, required this.qtLargura});
+}
+
+class ResultadoEncaixeBlocos {
+  final List<int> listaCelula;
+  final int vlPontuacaoGanha;
+  final int qtLinhaLimpa;
+
+  const ResultadoEncaixeBlocos({required this.listaCelula, required this.vlPontuacaoGanha, required this.qtLinhaLimpa});
+}
+
+class BlocosRegras {
+  const BlocosRegras._();
+
+  static const int qtLado = 8;
+  static const int qtTotalCelula = qtLado * qtLado;
+  static const int qtPecaBandeja = 3;
+  static const int qtCor = 6;
+  static const int _qtCelulaQuadradoGrande = 9;
+
+  static const List<List<PosicaoBloco>> listaFormato = <List<PosicaoBloco>>[
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0)],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 0, nrColuna: 1)],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0)],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 0, nrColuna: 1), PosicaoBloco(nrLinha: 0, nrColuna: 2)],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 2, nrColuna: 0)],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 0, nrColuna: 1),
+      PosicaoBloco(nrLinha: 0, nrColuna: 2),
+      PosicaoBloco(nrLinha: 0, nrColuna: 3),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 1, nrColuna: 0),
+      PosicaoBloco(nrLinha: 2, nrColuna: 0),
+      PosicaoBloco(nrLinha: 3, nrColuna: 0),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 0, nrColuna: 1),
+      PosicaoBloco(nrLinha: 1, nrColuna: 0),
+      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 0, nrColuna: 1),
+      PosicaoBloco(nrLinha: 0, nrColuna: 2),
+      PosicaoBloco(nrLinha: 1, nrColuna: 0),
+      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+      PosicaoBloco(nrLinha: 1, nrColuna: 2),
+      PosicaoBloco(nrLinha: 2, nrColuna: 0),
+      PosicaoBloco(nrLinha: 2, nrColuna: 1),
+      PosicaoBloco(nrLinha: 2, nrColuna: 2),
+    ],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 1)],
+    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 1), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 1)],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 1, nrColuna: 0),
+      PosicaoBloco(nrLinha: 2, nrColuna: 0),
+      PosicaoBloco(nrLinha: 2, nrColuna: 1),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 0, nrColuna: 1),
+      PosicaoBloco(nrLinha: 0, nrColuna: 2),
+      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(nrLinha: 0, nrColuna: 0),
+      PosicaoBloco(nrLinha: 0, nrColuna: 1),
+      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+      PosicaoBloco(nrLinha: 1, nrColuna: 2),
+    ],
+  ];
+
+  static List<int> criarTabuleiroVazio() {
+    return List<int>.filled(qtTotalCelula, -1);
+  }
+
+  static PecaBloco criarPeca(List<PosicaoBloco> listaPosicao, int cdCor) {
+    int nrMaiorLinha = 0;
+    int nrMaiorColuna = 0;
+
+    for (final PosicaoBloco posicao in listaPosicao) {
+      if (posicao.nrLinha > nrMaiorLinha) {
+        nrMaiorLinha = posicao.nrLinha;
+      }
+
+      if (posicao.nrColuna > nrMaiorColuna) {
+        nrMaiorColuna = posicao.nrColuna;
+      }
+    }
+
+    return PecaBloco(listaPosicao: listaPosicao, cdCor: cdCor, qtAltura: nrMaiorLinha + 1, qtLargura: nrMaiorColuna + 1);
+  }
+
+  static List<PecaBloco?> sortearBandeja({Random? aleatorio}) {
+    final Random gerador = aleatorio ?? Random();
+    final List<PecaBloco?> listaPeca = <PecaBloco?>[];
+    bool possuiQuadradoGrande = false;
+
+    for (int indice = 0; indice < qtPecaBandeja; indice++) {
+      List<PosicaoBloco> listaEscolhida = listaFormato[gerador.nextInt(listaFormato.length)];
+
+      // Evita mais de um quadrado 3x3 na mesma rodada para reduzir travamentos injustos
+      while (possuiQuadradoGrande && listaEscolhida.length == _qtCelulaQuadradoGrande) {
+        listaEscolhida = listaFormato[gerador.nextInt(listaFormato.length)];
+      }
+
+      if (listaEscolhida.length == _qtCelulaQuadradoGrande) {
+        possuiQuadradoGrande = true;
+      }
+
+      final int cdCor = gerador.nextInt(qtCor);
+
+      listaPeca.add(criarPeca(listaEscolhida, cdCor));
+    }
+
+    return listaPeca;
+  }
+
+  static bool verificarPecaCabe(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
+    if (listaCelula.length != qtTotalCelula) {
+      return false;
+    }
+
+    for (final PosicaoBloco deslocamento in peca.listaPosicao) {
+      final int nrLinha = nrLinhaOrigem + deslocamento.nrLinha;
+      final int nrColuna = nrColunaOrigem + deslocamento.nrColuna;
+
+      if (nrLinha < 0 || nrLinha >= qtLado || nrColuna < 0 || nrColuna >= qtLado) {
+        return false;
+      }
+
+      final int indice = nrLinha * qtLado + nrColuna;
+
+      if (listaCelula[indice] != -1) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  static Set<int> calcularIndicesPrevia(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
+    if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
+      return <int>{};
+    }
+
+    final Set<int> listaIndice = <int>{};
+
+    for (final PosicaoBloco deslocamento in peca.listaPosicao) {
+      final int nrLinha = nrLinhaOrigem + deslocamento.nrLinha;
+      final int nrColuna = nrColunaOrigem + deslocamento.nrColuna;
+
+      listaIndice.add(nrLinha * qtLado + nrColuna);
+    }
+
+    return listaIndice;
+  }
+
+  static ResultadoEncaixeBlocos encaixarPeca(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
+    if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
+      return ResultadoEncaixeBlocos(listaCelula: List<int>.from(listaCelula), vlPontuacaoGanha: 0, qtLinhaLimpa: 0);
+    }
+
+    final List<int> listaNova = List<int>.from(listaCelula);
+
+    for (final PosicaoBloco deslocamento in peca.listaPosicao) {
+      final int nrLinha = nrLinhaOrigem + deslocamento.nrLinha;
+      final int nrColuna = nrColunaOrigem + deslocamento.nrColuna;
+
+      listaNova[nrLinha * qtLado + nrColuna] = peca.cdCor;
+    }
+
+    final Set<int> listaIndiceLimpar = <int>{};
+    int qtLinhaLimpa = 0;
+
+    for (int nrFaixa = 0; nrFaixa < qtLado; nrFaixa++) {
+      final bool linhaCompleta = _verificarLinhaCompleta(listaNova, nrFaixa);
+      final bool colunaCompleta = _verificarColunaCompleta(listaNova, nrFaixa);
+
+      if (linhaCompleta) {
+        qtLinhaLimpa++;
+
+        for (int nrColuna = 0; nrColuna < qtLado; nrColuna++) {
+          listaIndiceLimpar.add(nrFaixa * qtLado + nrColuna);
+        }
+      }
+
+      if (colunaCompleta) {
+        qtLinhaLimpa++;
+
+        for (int nrLinha = 0; nrLinha < qtLado; nrLinha++) {
+          listaIndiceLimpar.add(nrLinha * qtLado + nrFaixa);
+        }
+      }
+    }
+
+    for (final int indice in listaIndiceLimpar) {
+      listaNova[indice] = -1;
+    }
+
+    final int vlPontuacaoGanha = peca.listaPosicao.length + (qtLinhaLimpa * qtLinhaLimpa * 10);
+
+    return ResultadoEncaixeBlocos(listaCelula: listaNova, vlPontuacaoGanha: vlPontuacaoGanha, qtLinhaLimpa: qtLinhaLimpa);
+  }
+
+  static bool _verificarLinhaCompleta(List<int> listaCelula, int nrLinha) {
+    for (int nrColuna = 0; nrColuna < qtLado; nrColuna++) {
+      if (listaCelula[nrLinha * qtLado + nrColuna] == -1) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  static bool _verificarColunaCompleta(List<int> listaCelula, int nrColuna) {
+    for (int nrLinha = 0; nrLinha < qtLado; nrLinha++) {
+      if (listaCelula[nrLinha * qtLado + nrColuna] == -1) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  static bool verificarBandejaVazia(List<PecaBloco?> listaPeca) {
+    for (final PecaBloco? peca in listaPeca) {
+      if (peca != null) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  static bool verificarFimDeJogo(List<int> listaCelula, List<PecaBloco?> listaPeca) {
+    for (final PecaBloco? peca in listaPeca) {
+      if (peca == null) {
+        continue;
+      }
+
+      for (int nrLinha = 0; nrLinha < qtLado; nrLinha++) {
+        for (int nrColuna = 0; nrColuna < qtLado; nrColuna++) {
+          if (verificarPecaCabe(listaCelula, peca, nrLinha, nrColuna)) {
+            return false;
+          }
+        }
+      }
+    }
+
+    return true;
+  }
+}
