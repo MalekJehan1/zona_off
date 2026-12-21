@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: 4293ee7
@@ -111,10 +111,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8, Z9.
 - Entrega: Labirinto Veloz jogável de ponta a ponta com D-pad compartilhado (Z9), swipe, teclado, rastro, cronômetro com pausa automática, sons, miniatura e recorde.
 - Arquivos: `controle_direcional.dart`, `controle_direcional_widget.dart`, `labirinto_veloz_estado.dart`, `labirinto_veloz_notifier.dart`, `labirinto_veloz_jogo.dart`, `labirinto_veloz_page.dart`, `miniatura_labirinto_veloz_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Ação) e conferir miniatura nos modos claro e escuro — R-12
   - [ ] deslizar e usar D-pad conferindo avanço rápido nos corredores, rastro visitado e bloqueio em parede (`erro`) — R-04, R-05, R-10, R-11

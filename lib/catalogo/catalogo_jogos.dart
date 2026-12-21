@@ -10,6 +10,7 @@ import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_estacionamento_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_hexagonos_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_labirinto_veloz_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_parafusos_widget.dart';
@@ -25,6 +26,7 @@ import 'package:zona_off/jogos/estacionamento/estacionamento_page.dart';
 import 'package:zona_off/jogos/hexagonos/hexagonos_page.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
+import 'package:zona_off/jogos/labirinto_veloz/labirinto_veloz_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
 import 'package:zona_off/jogos/parafusos/parafusos_page.dart';
@@ -121,6 +123,13 @@ String _formatarRecordeHexagonos(RecordeRepositorio repositorio) {
   final RecordeHexagonos recorde = repositorio.lerRecordeHexagonos();
 
   return 'Recorde: ${recorde.vlPontuacao} pts';
+}
+
+String _formatarRecordeLabirintoVeloz(RecordeRepositorio repositorio) {
+  final RecordeLabirintoVeloz recorde = repositorio.lerRecordeLabirintoVeloz();
+  final int nrNivelAtual = recorde.qtNivelConcluido + 1;
+
+  return 'Nível $nrNivelAtual';
 }
 
 String _formatarEmBreve(RecordeRepositorio repositorio) {
@@ -277,12 +286,12 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Encontre a saída antes do tempo',
     dsEmoji: '🌀',
     categoria: CategoriaJogo.acao,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(
-      dsEmoji: '🌀',
-    ),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const LabirintoVelozPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaLabirintoVelozWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoLabirintoVelozInicio, cores.corCartaoLabirintoVelozFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeLabirintoVeloz(repositorio),
+    dsChavePartida: Chaves.partidaLabirintoVeloz,
   ),
   JogoInfo(
     idJogo: 'hexagonos',
