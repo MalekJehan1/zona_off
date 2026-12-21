@@ -1,0 +1,7 @@
+Efeitos sonoros originais do Zona Off
+===================================
+
+Arquivos: toque.wav, acerto.wav, erro.wav, vitoria.wav, derrota.wav
+Formato: PCM 16-bit mono, 22050 Hz
+Origem: sintetizados localmente para o projeto Zona Off (uso proprio e offline, sem audio de terceiros).
+Data: 2026-12-21

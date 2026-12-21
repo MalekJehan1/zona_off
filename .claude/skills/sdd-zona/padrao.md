@@ -30,7 +30,7 @@ test/                 espelha lib/
 
 - **Riverpod 3 sem geração de código.** Estado em `Notifier` + `NotifierProvider` (`.autoDispose` nas partidas). Estado imutável com `copyWith`. Tela é `ConsumerWidget`; `ConsumerStatefulWidget` só com `AnimationController`/`Timer`.
 - **Regras em Dart puro** (`<jogo>_regras.dart`, métodos estáticos, sem Flutter/Riverpod). O Notifier só orquestra: chama a regra, troca o estado, grava recorde, vibra.
-- **Pacotes permitidos:** `flutter_riverpod`, `go_router`, `shared_preferences` (`flame` a partir da v3). Outro pacote: perguntar e registrar na spec.
+- **Pacotes permitidos:** `flutter_riverpod`, `go_router`, `shared_preferences` (`flame` a partir da v3; `flame_audio` a partir da v4). Outro pacote: perguntar e registrar na spec.
 
 ## Regras de código
 
