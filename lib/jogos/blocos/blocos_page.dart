@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zona_off/core/componentes/botao_jogo.dart';
 import 'package:zona_off/core/componentes/cabecalho_jogo.dart';
-import 'package:zona_off/core/componentes/cartao_tabuleiro.dart';
 import 'package:zona_off/core/componentes/dialogo_resultado.dart';
 import 'package:zona_off/core/componentes/pilula_info.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
@@ -11,8 +10,7 @@ import 'package:zona_off/core/tema/fundo_app.dart';
 import 'package:zona_off/jogos/blocos/blocos_estado.dart';
 import 'package:zona_off/jogos/blocos/blocos_notifier.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
-import 'package:zona_off/jogos/blocos/widgets/bandeja_pecas_widget.dart';
-import 'package:zona_off/jogos/blocos/widgets/tabuleiro_blocos_widget.dart';
+import 'package:zona_off/jogos/blocos/widgets/area_jogo_blocos_widget.dart';
 
 class BlocosPage extends ConsumerWidget {
   const BlocosPage({super.key});
@@ -27,6 +25,10 @@ class BlocosPage extends ConsumerWidget {
 
   void _encaixarPeca(WidgetRef ref, PosicaoBloco origem) {
     ref.read(blocosProvider.notifier).encaixarPeca(origem);
+  }
+
+  void _encaixarPecaPorIndice(WidgetRef ref, int indicePeca, PosicaoBloco origem) {
+    ref.read(blocosProvider.notifier).encaixarPecaPorIndice(indicePeca, origem);
   }
 
   void _reiniciar(WidgetRef ref) {
@@ -81,8 +83,6 @@ class BlocosPage extends ConsumerWidget {
     final ThemeData tema = Theme.of(context);
     final CoresJogo cores = tema.extension<CoresJogo>()!;
     final BlocosEstado estado = ref.watch(blocosProvider);
-    final int? indiceSelecionado = estado.indiceSelecionado;
-    final PecaBloco? pecaSelecionada = indiceSelecionado == null ? null : estado.listaPeca[indiceSelecionado];
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -112,20 +112,16 @@ class BlocosPage extends ConsumerWidget {
                   style: tema.textTheme.bodySmall?.copyWith(color: estado.fimDeJogo ? cores.corCoral : cores.corTintaSuave),
                 ),
                 const SizedBox(height: 12.0),
-                CartaoTabuleiro(
-                  child: TabuleiroBlocosWidget(
-                    onEncaixar: (PosicaoBloco origem) => _encaixarPeca(ref, origem),
-                    listaCelula: estado.listaCelula,
-                    listaIndiceLimpando: estado.listaIndiceLimpando,
-                    animandoSaida: estado.animandoSaida,
-                    pecaSelecionada: pecaSelecionada,
-                  ),
-                ),
-                const SizedBox(height: 16.0),
-                BandejaPecasWidget(
+                AreaJogoBlocosWidget(
                   onSelecionarPeca: (int indice) => _selecionarPeca(ref, indice),
+                  onEncaixarPeca: (PosicaoBloco origem) => _encaixarPeca(ref, origem),
+                  onEncaixarPecaPorIndice: (int indicePeca, PosicaoBloco origem) => _encaixarPecaPorIndice(ref, indicePeca, origem),
+                  listaCelula: estado.listaCelula,
                   listaPeca: estado.listaPeca,
+                  listaIndiceLimpando: estado.listaIndiceLimpando,
                   indiceSelecionado: estado.indiceSelecionado,
+                  animandoSaida: estado.animandoSaida,
+                  fimDeJogo: estado.fimDeJogo,
                 ),
                 const SizedBox(height: 16.0),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Novo jogo', icone: Icons.refresh_rounded, expandido: true),

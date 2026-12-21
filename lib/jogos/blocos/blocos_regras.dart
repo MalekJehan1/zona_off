@@ -218,6 +218,51 @@ class BlocosRegras {
     return melhorOrigem;
   }
 
+  static _ResultadoFaixasLimpas _encontrarFaixasLimpas(List<int> listaCelula) {
+    final Set<int> listaIndiceLimpo = <int>{};
+    int qtLinhaLimpa = 0;
+
+    for (int nrFaixa = 0; nrFaixa < qtLado; nrFaixa++) {
+      final bool linhaCompleta = _verificarLinhaCompleta(listaCelula, nrFaixa);
+      final bool colunaCompleta = _verificarColunaCompleta(listaCelula, nrFaixa);
+
+      if (linhaCompleta) {
+        qtLinhaLimpa++;
+
+        for (int nrColuna = 0; nrColuna < qtLado; nrColuna++) {
+          listaIndiceLimpo.add(nrFaixa * qtLado + nrColuna);
+        }
+      }
+
+      if (colunaCompleta) {
+        qtLinhaLimpa++;
+
+        for (int nrLinha = 0; nrLinha < qtLado; nrLinha++) {
+          listaIndiceLimpo.add(nrLinha * qtLado + nrFaixa);
+        }
+      }
+    }
+
+    return _ResultadoFaixasLimpas(listaIndiceLimpo: listaIndiceLimpo, qtLinhaLimpa: qtLinhaLimpa);
+  }
+
+  static Set<int> calcularIndicesLimpezaPrevia(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
+    if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
+      return const <int>{};
+    }
+
+    final List<int> listaComPeca = List<int>.from(listaCelula);
+
+    for (final PosicaoBloco deslocamento in peca.listaPosicao) {
+      final int nrLinha = nrLinhaOrigem + deslocamento.nrLinha;
+      final int nrColuna = nrColunaOrigem + deslocamento.nrColuna;
+
+      listaComPeca[nrLinha * qtLado + nrColuna] = peca.cdCor;
+    }
+
+    return _encontrarFaixasLimpas(listaComPeca).listaIndiceLimpo;
+  }
+
   static ResultadoEncaixeBlocos encaixarPeca(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
     if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
       final List<int> listaCopia = List<int>.from(listaCelula);
@@ -240,44 +285,21 @@ class BlocosRegras {
       listaComPeca[nrLinha * qtLado + nrColuna] = peca.cdCor;
     }
 
-    final Set<int> listaIndiceLimpo = <int>{};
-    int qtLinhaLimpa = 0;
-
-    for (int nrFaixa = 0; nrFaixa < qtLado; nrFaixa++) {
-      final bool linhaCompleta = _verificarLinhaCompleta(listaComPeca, nrFaixa);
-      final bool colunaCompleta = _verificarColunaCompleta(listaComPeca, nrFaixa);
-
-      if (linhaCompleta) {
-        qtLinhaLimpa++;
-
-        for (int nrColuna = 0; nrColuna < qtLado; nrColuna++) {
-          listaIndiceLimpo.add(nrFaixa * qtLado + nrColuna);
-        }
-      }
-
-      if (colunaCompleta) {
-        qtLinhaLimpa++;
-
-        for (int nrLinha = 0; nrLinha < qtLado; nrLinha++) {
-          listaIndiceLimpo.add(nrLinha * qtLado + nrFaixa);
-        }
-      }
-    }
-
+    final _ResultadoFaixasLimpas faixas = _encontrarFaixasLimpas(listaComPeca);
     final List<int> listaNova = List<int>.from(listaComPeca);
 
-    for (final int indice in listaIndiceLimpo) {
+    for (final int indice in faixas.listaIndiceLimpo) {
       listaNova[indice] = -1;
     }
 
-    final int vlPontuacaoGanha = peca.listaPosicao.length + (qtLinhaLimpa * qtLinhaLimpa * 10);
+    final int vlPontuacaoGanha = peca.listaPosicao.length + (faixas.qtLinhaLimpa * faixas.qtLinhaLimpa * 10);
 
     return ResultadoEncaixeBlocos(
       listaCelulaComPeca: listaComPeca,
       listaCelula: listaNova,
-      listaIndiceLimpo: listaIndiceLimpo,
+      listaIndiceLimpo: faixas.listaIndiceLimpo,
       vlPontuacaoGanha: vlPontuacaoGanha,
-      qtLinhaLimpa: qtLinhaLimpa,
+      qtLinhaLimpa: faixas.qtLinhaLimpa,
     );
   }
 
@@ -328,4 +350,11 @@ class BlocosRegras {
 
     return true;
   }
+}
+
+class _ResultadoFaixasLimpas {
+  final Set<int> listaIndiceLimpo;
+  final int qtLinhaLimpa;
+
+  const _ResultadoFaixasLimpas({required this.listaIndiceLimpo, required this.qtLinhaLimpa});
 }

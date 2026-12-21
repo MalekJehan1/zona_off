@@ -81,6 +81,13 @@ void main() {
       }
 
       final PecaBloco pecaUnitaria = BlocosRegras.criarPeca(BlocosRegras.listaFormato[0], 3);
+      final Set<int> listaPreviaLimpeza = BlocosRegras.calcularIndicesLimpezaPrevia(listaCelula, pecaUnitaria, 0, 0);
+
+      expect(listaPreviaLimpeza.length, 15);
+      expect(listaPreviaLimpeza.contains(0), isTrue);
+      expect(listaPreviaLimpeza.contains(7), isTrue);
+      expect(listaPreviaLimpeza.contains(56), isTrue);
+
       final ResultadoEncaixeBlocos resultado = BlocosRegras.encaixarPeca(listaCelula, pecaUnitaria, 0, 0);
 
       expect(resultado.qtLinhaLimpa, 2);

@@ -6,7 +6,7 @@ import 'package:zona_off/jogos/blocos/blocos_estado.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 
 class BlocosNotifier extends Notifier<BlocosEstado> {
-  static const String _dsMensagemSelecionar = 'Selecione uma peça abaixo';
+  static const String _dsMensagemSelecionar = 'Arraste ou toque em uma peça abaixo';
   static const String _dsMensagemEncaixar = 'Toque ou arraste no tabuleiro para encaixar';
   static const Duration _tempoDestaqueLimpeza = Duration(milliseconds: 280);
   static const Duration _tempoSaidaLimpeza = Duration(milliseconds: 240);
@@ -71,18 +71,29 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
   }
 
   Future<void> encaixarPeca(PosicaoBloco origem) async {
+    final int? indiceSelecionado = state.indiceSelecionado;
+
+    if (indiceSelecionado == null) {
+      if (!state.fimDeJogo && state.listaIndiceLimpando.isEmpty) {
+        state = state.copyWith(dsMensagem: _dsMensagemSelecionar);
+      }
+
+      return;
+    }
+
+    await encaixarPecaPorIndice(indiceSelecionado, origem);
+  }
+
+  Future<void> encaixarPecaPorIndice(int indicePeca, PosicaoBloco origem) async {
     if (state.fimDeJogo || state.listaIndiceLimpando.isNotEmpty) {
       return;
     }
 
-    final int? indiceSelecionado = state.indiceSelecionado;
-
-    if (indiceSelecionado == null) {
-      state = state.copyWith(dsMensagem: _dsMensagemSelecionar);
+    if (indicePeca < 0 || indicePeca >= state.listaPeca.length) {
       return;
     }
 
-    final PecaBloco? peca = state.listaPeca[indiceSelecionado];
+    final PecaBloco? peca = state.listaPeca[indicePeca];
 
     if (peca == null) {
       return;
@@ -98,7 +109,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
 
     final ResultadoEncaixeBlocos resultado = BlocosRegras.encaixarPeca(state.listaCelula, peca, origemAjustada.nrLinha, origemAjustada.nrColuna);
     List<PecaBloco?> listaPecaNova = List<PecaBloco?>.from(state.listaPeca);
-    listaPecaNova[indiceSelecionado] = null;
+    listaPecaNova[indicePeca] = null;
 
     if (BlocosRegras.verificarBandejaVazia(listaPecaNova)) {
       listaPecaNova = BlocosRegras.sortearBandeja();

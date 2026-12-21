@@ -10,6 +10,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | M | blocos | arraste direto da bandeja com peça flutuante e prévia ao vivo das linhas/colunas que vão limpar; 55 testes passando |
 | 2026-12-21 | P | blocos | destaque (280 ms) e animação de saída (240 ms) ao completar linhas/colunas; 55 testes passando |
 | 2026-12-20 | P | blocos | ajuste de encaixe inteligente (centraliza, prende nas bordas e cobre célula tocada); 55 testes passando |
 | 2026-12-20 | G | quebra-tijolos | Fases 1 e 2 implementadas (`flame 1.38.2`); 54 testes passando (pendente validação manual no aparelho) |

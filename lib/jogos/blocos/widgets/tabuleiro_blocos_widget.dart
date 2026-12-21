@@ -8,6 +8,8 @@ class TabuleiroBlocosWidget extends StatefulWidget {
   final Set<int> listaIndiceLimpando;
   final bool animandoSaida;
   final PecaBloco? pecaSelecionada;
+  final PecaBloco? pecaPreviaExterna;
+  final PosicaoBloco? origemPreviaExterna;
 
   const TabuleiroBlocosWidget({
     super.key,
@@ -16,6 +18,8 @@ class TabuleiroBlocosWidget extends StatefulWidget {
     required this.listaIndiceLimpando,
     required this.animandoSaida,
     required this.pecaSelecionada,
+    this.pecaPreviaExterna,
+    this.origemPreviaExterna,
   });
 
   @override
@@ -99,28 +103,47 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
     _limparPrevia();
   }
 
-  Widget _montarCelula(BuildContext context, int cdCor, bool emPrevia, bool emLimpeza) {
+  Widget _montarCelula(BuildContext context, int cdCor, PecaBloco? pecaPrevia, bool emPrevia, bool emPreviaLimpeza, bool emLimpeza) {
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
     final bool preenchida = cdCor >= 0;
-    final PecaBloco? pecaSelecionada = widget.pecaSelecionada;
     final Color corBase = preenchida ? cores.buscarCorPecaBlocos(cdCor) : cores.buscarCorCelulaVazia();
-    final Color corFundo = preenchida
-        ? (emLimpeza ? (Color.lerp(corBase, cores.corTextoSobreDestaque, 0.35) ?? corBase) : corBase)
-        : (emPrevia && pecaSelecionada != null ? cores.buscarCorPecaBlocos(pecaSelecionada.cdCor).withValues(alpha: 0.42) : corBase);
+    final Color? corPecaPrevia = pecaPrevia == null ? null : cores.buscarCorPecaBlocos(pecaPrevia.cdCor);
 
-    final Border? borda = emLimpeza
-        ? Border.all(color: cores.usaNeon ? cores.corLima : cores.corTextoSobreDestaque, width: 2.0)
-        : (emPrevia && pecaSelecionada != null
-              ? Border.all(color: cores.buscarCorPecaBlocos(pecaSelecionada.cdCor), width: 1.5)
-              : (cores.usaNeon && !preenchida ? Border.all(color: cores.corLinha.withValues(alpha: 0.55), width: 0.8) : null));
+    Color corFundo = corBase;
 
-    final List<BoxShadow>? listaSombra = preenchida
-        ? (emLimpeza
-              ? <BoxShadow>[BoxShadow(color: corBase.withValues(alpha: 0.65), blurRadius: 10.0)]
-              : (cores.usaNeon
-                    ? <BoxShadow>[BoxShadow(color: corFundo.withValues(alpha: 0.32), blurRadius: 6.0)]
-                    : <BoxShadow>[BoxShadow(color: cores.corTinta.withValues(alpha: 0.16), offset: const Offset(0.0, 2.0))]))
-        : null;
+    if (emLimpeza && preenchida) {
+      corFundo = Color.lerp(corBase, cores.corTextoSobreDestaque, 0.35) ?? corBase;
+    } else if (emPreviaLimpeza && preenchida) {
+      corFundo = Color.lerp(corBase, cores.corTextoSobreDestaque, 0.32) ?? corBase;
+    } else if (emPreviaLimpeza && emPrevia && corPecaPrevia != null) {
+      corFundo = corPecaPrevia.withValues(alpha: 0.78);
+    } else if (emPrevia && corPecaPrevia != null) {
+      corFundo = corPecaPrevia.withValues(alpha: 0.45);
+    }
+
+    Border? borda;
+
+    if (emLimpeza || emPreviaLimpeza) {
+      borda = Border.all(color: cores.usaNeon ? cores.corLima : cores.corTextoSobreDestaque, width: 2.0);
+    } else if (emPrevia && corPecaPrevia != null) {
+      borda = Border.all(color: corPecaPrevia, width: 1.5);
+    } else if (cores.usaNeon && !preenchida) {
+      borda = Border.all(color: cores.corLinha.withValues(alpha: 0.55), width: 0.8);
+    }
+
+    List<BoxShadow>? listaSombra;
+
+    if (emLimpeza && preenchida) {
+      listaSombra = <BoxShadow>[BoxShadow(color: corBase.withValues(alpha: 0.65), blurRadius: 10.0)];
+    } else if (emPreviaLimpeza) {
+      final Color corBrilho = (preenchida ? corBase : (corPecaPrevia ?? corBase)).withValues(alpha: 0.55);
+
+      listaSombra = <BoxShadow>[BoxShadow(color: corBrilho, blurRadius: 9.0)];
+    } else if (preenchida) {
+      listaSombra = cores.usaNeon
+          ? <BoxShadow>[BoxShadow(color: corFundo.withValues(alpha: 0.32), blurRadius: 6.0)]
+          : <BoxShadow>[BoxShadow(color: cores.corTinta.withValues(alpha: 0.16), offset: const Offset(0.0, 2.0))];
+    }
 
     final Widget celula = AnimatedContainer(
       duration: const Duration(milliseconds: 90),
@@ -158,15 +181,21 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
   }
 
   Widget _montarGrade(BuildContext context, double vlTamanhoTotal) {
-    final PecaBloco? peca = widget.pecaSelecionada;
-    final PosicaoBloco? origem = _origemPrevia;
-    final PosicaoBloco? origemAjustada = (peca != null && origem != null)
-        ? BlocosRegras.buscarMelhorOrigemEncaixe(widget.listaCelula, peca, origem.nrLinha, origem.nrColuna)
-        : null;
+    final bool usandoExterna = widget.pecaPreviaExterna != null;
+    final PecaBloco? peca = usandoExterna ? widget.pecaPreviaExterna : widget.pecaSelecionada;
+    final PosicaoBloco? origemAjustada = usandoExterna
+        ? widget.origemPreviaExterna
+        : ((peca != null && _origemPrevia != null)
+              ? BlocosRegras.buscarMelhorOrigemEncaixe(widget.listaCelula, peca, _origemPrevia!.nrLinha, _origemPrevia!.nrColuna)
+              : null);
 
     final Set<int> listaIndicePrevia = (peca != null && origemAjustada != null)
         ? BlocosRegras.calcularIndicesPrevia(widget.listaCelula, peca, origemAjustada.nrLinha, origemAjustada.nrColuna)
-        : <int>{};
+        : const <int>{};
+
+    final Set<int> listaIndicePreviaLimpeza = (peca != null && origemAjustada != null)
+        ? BlocosRegras.calcularIndicesLimpezaPrevia(widget.listaCelula, peca, origemAjustada.nrLinha, origemAjustada.nrColuna)
+        : const <int>{};
 
     return GestureDetector(
       onTapUp: (TapUpDetails detalhes) => _tratarToque(detalhes, vlTamanhoTotal),
@@ -186,9 +215,10 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
         itemBuilder: (BuildContext context, int indice) {
           final int cdCor = widget.listaCelula[indice];
           final bool emPrevia = listaIndicePrevia.contains(indice);
+          final bool emPreviaLimpeza = listaIndicePreviaLimpeza.contains(indice);
           final bool emLimpeza = widget.listaIndiceLimpando.contains(indice);
 
-          return _montarCelula(context, cdCor, emPrevia, emLimpeza);
+          return _montarCelula(context, cdCor, peca, emPrevia, emPreviaLimpeza, emLimpeza);
         },
       ),
     );

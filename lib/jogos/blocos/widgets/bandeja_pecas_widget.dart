@@ -4,13 +4,44 @@ import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 
 class BandejaPecasWidget extends StatelessWidget {
   final ValueChanged<int> onSelecionarPeca;
+  final void Function(int indice, Offset posicaoGlobal)? onIniciarArraste;
+  final ValueChanged<Offset>? onAtualizarArraste;
+  final VoidCallback? onFinalizarArraste;
+  final VoidCallback? onCancelarArraste;
   final List<PecaBloco?> listaPeca;
   final int? indiceSelecionado;
+  final int? indiceArrastando;
 
-  const BandejaPecasWidget({super.key, required this.onSelecionarPeca, required this.listaPeca, required this.indiceSelecionado});
+  const BandejaPecasWidget({
+    super.key,
+    required this.onSelecionarPeca,
+    required this.listaPeca,
+    required this.indiceSelecionado,
+    this.onIniciarArraste,
+    this.onAtualizarArraste,
+    this.onFinalizarArraste,
+    this.onCancelarArraste,
+    this.indiceArrastando,
+  });
 
   void _selecionar(int indice) {
     onSelecionarPeca(indice);
+  }
+
+  void _iniciarArraste(int indice, DragStartDetails detalhes) {
+    onIniciarArraste?.call(indice, detalhes.globalPosition);
+  }
+
+  void _atualizarArraste(DragUpdateDetails detalhes) {
+    onAtualizarArraste?.call(detalhes.globalPosition);
+  }
+
+  void _finalizarArraste() {
+    onFinalizarArraste?.call();
+  }
+
+  void _cancelarArraste() {
+    onCancelarArraste?.call();
   }
 
   Widget _montarDesenhoPeca(BuildContext context, PecaBloco peca) {
@@ -52,8 +83,8 @@ class BandejaPecasWidget extends StatelessWidget {
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
     final PecaBloco? peca = listaPeca[indice];
     final bool selecionada = peca != null && indiceSelecionado == indice;
+    final bool arrastando = peca != null && indiceArrastando == indice;
     final Color corBorda = selecionada ? (cores.usaNeon ? cores.corLima : cores.corVioleta) : cores.corLinha;
-
     final Color corFundo = selecionada ? (cores.usaNeon ? cores.corSuperficieSecundaria : cores.corNavAtivoFundo) : cores.corSuperficie;
     final List<BoxShadow> listaSombra = cores.usaNeon
         ? (selecionada ? <BoxShadow>[BoxShadow(color: cores.corLima.withValues(alpha: 0.35), blurRadius: 14.0)] : <BoxShadow>[])
@@ -62,6 +93,11 @@ class BandejaPecasWidget extends StatelessWidget {
     return Expanded(
       child: GestureDetector(
         onTap: peca == null ? null : () => _selecionar(indice),
+        onPanStart: peca == null ? null : (DragStartDetails detalhes) => _iniciarArraste(indice, detalhes),
+        onPanUpdate: peca == null ? null : (DragUpdateDetails detalhes) => _atualizarArraste(detalhes),
+        onPanEnd: peca == null ? null : (DragEndDetails detalhes) => _finalizarArraste(),
+        onPanCancel: peca == null ? null : () => _cancelarArraste(),
+        behavior: HitTestBehavior.opaque,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 120),
           curve: Curves.easeOutCubic,
@@ -73,7 +109,7 @@ class BandejaPecasWidget extends StatelessWidget {
             border: Border.all(color: peca == null ? cores.corLinha.withValues(alpha: 0.5) : corBorda, width: selecionada ? 2.5 : 1.2),
             boxShadow: peca == null ? null : listaSombra,
           ),
-          child: peca == null ? const SizedBox.shrink() : _montarDesenhoPeca(context, peca),
+          child: peca == null ? const SizedBox.shrink() : Opacity(opacity: arrastando ? 0.25 : 1.0, child: _montarDesenhoPeca(context, peca)),
         ),
       ),
     );
