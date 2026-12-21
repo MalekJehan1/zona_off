@@ -7,13 +7,13 @@ import 'package:zona_off/hub/miniaturas/miniatura_2048_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_blocos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_cobrinha_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
-import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_estacionamento_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_hexagonos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_labirinto_veloz_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_parafusos_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_pula_degraus_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_quebra_tijolos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_tubos_widget.dart';
@@ -30,6 +30,7 @@ import 'package:zona_off/jogos/labirinto_veloz/labirinto_veloz_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
 import 'package:zona_off/jogos/parafusos/parafusos_page.dart';
+import 'package:zona_off/jogos/pula_degraus/pula_degraus_page.dart';
 import 'package:zona_off/jogos/quebra_tijolos/quebra_tijolos_page.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_page.dart';
 import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_page.dart';
@@ -132,12 +133,10 @@ String _formatarRecordeLabirintoVeloz(RecordeRepositorio repositorio) {
   return 'Nível $nrNivelAtual';
 }
 
-String _formatarEmBreve(RecordeRepositorio repositorio) {
-  return 'Em breve';
-}
+String _formatarRecordePulaDegraus(RecordeRepositorio repositorio) {
+  final RecordePulaDegraus recorde = repositorio.lerRecordePulaDegraus();
 
-List<Color> _buscarCoresEmBreve(CoresJogo cores) {
-  return <Color>[cores.corCartaoEmBreve, cores.corCartaoEmBreve];
+  return 'Recorde: ${recorde.vlPontuacao} pts';
 }
 
 final List<JogoInfo> listaJogo = <JogoInfo>[
@@ -324,12 +323,11 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Suba o máximo sem cair',
     dsEmoji: '🦊',
     categoria: CategoriaJogo.acao,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(
-      dsEmoji: '🦊',
-    ),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const PulaDegrausPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaPulaDegrausWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoPulaDegrausInicio, cores.corCartaoPulaDegrausFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordePulaDegraus(repositorio),
   ),
 ];
 

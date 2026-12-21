@@ -5,8 +5,8 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-pula-degraus/spec.md` (`PulaDegrausJogo` em `flame`, estado/notifier com `SomServico`, tela, miniatura e catálogo).
-- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento`, `parafusos`, `hexagonos` e `labirinto-veloz` (+ smoke rápido pós-R2 em 2–3 jogos).
+- **Próxima ação:** pesquisar e especificar **Etapa 5 — Ícone e splash** (`docs/specs/2026-12-21-plano-v4/plano.md`) — todos os **15/15 jogos** da v4 já estão implementados — usando diálogo (`ask_question`) para todas as decisões (aprendido #3).
+- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento`, `parafusos`, `hexagonos`, `labirinto-veloz` e `pula-degraus` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
   - 1 achado R3 em `test/core/persistencia/ajustes_repositorio_test.dart:38` (linha vazia após atribuição multilinha).
@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | pula-degraus | Fase 2 implementada (`PulaDegrausJogo` em `flame` com raposinha, 4 tipos de degrau, partículas de quebra, *wrap-around*, estado/notifier com `SomServico`, tela, miniatura e catálogo — 15/15 jogos ativos!) — spec concluída; 103 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | pula-degraus | Fase 1 implementada (física normalizada, degraus fixo/móvel/frágil/mola, *wrap-around*, colisão contínua, tema e `recorde.pula_degraus`); 103 testes passando |
 | 2026-12-21 | G | pula-degraus | pesquisa + spec aprovadas via diálogo (`flame`, arraste + teclado, degraus fixo/móvel/frágil/mola, *wrap-around*, `recorde.pula_degraus`, sons); iniciando Fase 1 |
 | 2026-12-21 | G | labirinto-veloz | Fase 2 implementada (`ControleDirecional` compartilhado em `core/componentes/` por Z9 e reutilizado em Cobrinha, `LabirintoVelozJogo` em `flame` com deslize animado/portal/swipe, estado/notifier com `SomServico` e `PartidaRepositorio`, tela, miniatura e catálogo) — spec concluída; 98 testes passando (pendente validação manual no aparelho) |

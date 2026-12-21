@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: 093f818
@@ -96,10 +96,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
 - Entrega: Pula-Degraus jogável de ponta a ponta com raposinha estilizada nos dois temas, 4 tipos de degrau, arraste/teclado, pausa automática, sons, miniatura e recorde.
 - Arquivos: `pula_degraus_estado.dart`, `pula_degraus_notifier.dart`, `pula_degraus_jogo.dart`, `pula_degraus_page.dart`, `miniatura_pula_degraus_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Ação) e conferir miniatura nos modos claro e escuro — R-12
   - [ ] arrastar o dedo e testar bordas *wrap-around* — R-05, R-07
