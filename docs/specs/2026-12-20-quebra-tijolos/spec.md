@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-20
 branch: main
 commit_base: 0f57420
@@ -92,10 +92,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8.
 - Entrega: Quebra-Tijolos jogável de ponta a ponta com `FlameGame` + `GameWidget`, arraste, pausa, transição de fases, `DialogoResultado`, miniatura, recorde no Hub/Recordes, claro e escuro.
 - Arquivos: `quebra_tijolos_estado.dart`, `quebra_tijolos_notifier.dart`, `quebra_tijolos_jogo.dart`, `quebra_tijolos_page.dart`, `miniatura_quebra_tijolos_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado real novo
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado real novo (4 R5 corrigidos; restam somente 12 R2 do conflito conhecido tall style do Dart 3.11)
+  - [x] revisão de padrão sem achado pendente (7 achados corrigidos: R5 em `quebra_tijolos_jogo.dart` e `quebra_tijolos_page.dart`, e `calcularLancamentoPorRaquete` em `quebra_tijolos_regras.dart`)
+  - [x] `flutter test` (54/54 passando)
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Ação) e conferir miniatura nos modos claro e escuro — R-09
   - [ ] lançar a bola, mover a raquete por arraste, pausar e retomar — R-05

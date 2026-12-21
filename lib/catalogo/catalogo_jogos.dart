@@ -9,6 +9,7 @@ import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_quebra_tijolos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_tubos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_velha_widget.dart';
@@ -20,6 +21,7 @@ import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
+import 'package:zona_off/jogos/quebra_tijolos/quebra_tijolos_page.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_page.dart';
 import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_page.dart';
 
@@ -84,6 +86,12 @@ String _formatarRecordeLigaCores(RecordeRepositorio repositorio) {
 
 String _formatarRecordeCobrinha(RecordeRepositorio repositorio) {
   final RecordeCobrinha recorde = repositorio.lerRecordeCobrinha();
+
+  return 'Recorde: ${recorde.vlPontuacao} pts';
+}
+
+String _formatarRecordeQuebraTijolos(RecordeRepositorio repositorio) {
+  final RecordeQuebraTijolos recorde = repositorio.lerRecordeQuebraTijolos();
 
   return 'Recorde: ${recorde.vlPontuacao} pts';
 }
@@ -255,10 +263,11 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Rebata a bola e limpe a parede',
     dsEmoji: '🏓',
     categoria: CategoriaJogo.acao,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(dsEmoji: '🏓'),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const QuebraTijolosPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaQuebraTijolosWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoQuebraTijolosInicio, cores.corCartaoQuebraTijolosFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeQuebraTijolos(repositorio),
   ),
   JogoInfo(
     idJogo: 'pula_degraus',

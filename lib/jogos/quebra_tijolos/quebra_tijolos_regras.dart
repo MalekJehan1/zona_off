@@ -107,6 +107,10 @@ class QuebraTijolosRegras {
     return VelocidadeBolaQuebra(vlVelocidadeX: vlVelocidade * sin(_vlAnguloLancamento) * vlSinal, vlVelocidadeY: -vlVelocidade * cos(_vlAnguloLancamento));
   }
 
+  static VelocidadeBolaQuebra calcularLancamentoPorRaquete(int nrFase, double vlRaqueteX) {
+    return calcularVelocidadeLancamento(nrFase, paraDireita: vlRaqueteX <= vlLarguraArea * 0.5);
+  }
+
   static List<TijoloQuebra> gerarFase(int nrFase) {
     final int nrFaseSegura = nrFase < 1 ? 1 : nrFase;
     final int nrPadrao = (nrFaseSegura - 1) % 5;
