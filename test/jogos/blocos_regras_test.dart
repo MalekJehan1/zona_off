@@ -72,6 +72,25 @@ void main() {
       expect(BlocosRegras.buscarMelhorOrigemEncaixe(listaCelula, pecaLinha, 0, 3), isNull);
     });
 
+    test('calcula origem exata pelo centro visual da peça arrastada', () {
+      final List<int> listaCelula = BlocosRegras.criarTabuleiroVazio();
+      final PecaBloco pecaBarraQuatro = BlocosRegras.criarPeca(BlocosRegras.listaFormato[5], 1);
+      final PecaBloco pecaQuadradoTres = BlocosRegras.criarPeca(BlocosRegras.listaFormato[8], 2);
+      const double vlTamanhoCelula = 40.0;
+
+      final PosicaoBloco? origemBarra = BlocosRegras.calcularOrigemPorCentro(listaCelula, pecaBarraQuatro, 160.0, 20.0, vlTamanhoCelula);
+
+      expect(origemBarra?.nrLinha, 0);
+      expect(origemBarra?.nrColuna, 2);
+
+      final PosicaoBloco? origemQuadrado = BlocosRegras.calcularOrigemPorCentro(listaCelula, pecaQuadradoTres, 140.0, 140.0, vlTamanhoCelula);
+
+      expect(origemQuadrado?.nrLinha, 2);
+      expect(origemQuadrado?.nrColuna, 2);
+
+      expect(BlocosRegras.calcularOrigemPorCentro(listaCelula, pecaQuadradoTres, -120.0, 140.0, vlTamanhoCelula), isNull);
+    });
+
     test('limpa linha e coluna simultaneamente e aplica pontuação quadrática', () {
       final List<int> listaCelula = BlocosRegras.criarTabuleiroVazio();
 

@@ -218,6 +218,32 @@ class BlocosRegras {
     return melhorOrigem;
   }
 
+  static PosicaoBloco? calcularOrigemPorCentro(List<int> listaCelula, PecaBloco peca, double vlCentroX, double vlCentroY, double vlTamanhoCelula) {
+    if (vlTamanhoCelula <= 0.0) {
+      return null;
+    }
+
+    final double vlTopoEsquerdaX = vlCentroX - (peca.qtLargura * vlTamanhoCelula * 0.5);
+    final double vlTopoEsquerdaY = vlCentroY - (peca.qtAltura * vlTamanhoCelula * 0.5);
+    final int nrColunaBruta = (vlTopoEsquerdaX / vlTamanhoCelula).round();
+    final int nrLinhaBruta = (vlTopoEsquerdaY / vlTamanhoCelula).round();
+    final int nrLinhaMaxima = qtLado - peca.qtAltura;
+    final int nrColunaMaxima = qtLado - peca.qtLargura;
+
+    if (nrLinhaBruta < -1 || nrLinhaBruta > nrLinhaMaxima + 1 || nrColunaBruta < -1 || nrColunaBruta > nrColunaMaxima + 1) {
+      return null;
+    }
+
+    final int nrLinhaOrigem = nrLinhaBruta.clamp(0, nrLinhaMaxima);
+    final int nrColunaOrigem = nrColunaBruta.clamp(0, nrColunaMaxima);
+
+    if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
+      return null;
+    }
+
+    return PosicaoBloco(nrLinha: nrLinhaOrigem, nrColuna: nrColunaOrigem);
+  }
+
   static _ResultadoFaixasLimpas _encontrarFaixasLimpas(List<int> listaCelula) {
     final Set<int> listaIndiceLimpo = <int>{};
     int qtLinhaLimpa = 0;

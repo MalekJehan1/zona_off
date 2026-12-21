@@ -62,21 +62,7 @@ class _AreaJogoBlocosWidgetState extends State<AreaJogoBlocosWidget> {
     final double vlTamanhoCelula = vlTamanhoTotal / BlocosRegras.qtLado;
     final Offset centroGlobal = posicaoGlobal.translate(0.0, -_vlDeslocamentoVertical);
     final Offset posicaoLocal = caixaTabuleiro.globalToLocal(centroGlobal);
-    final double vlMargem = vlTamanhoCelula;
-    final bool dentroArea =
-        posicaoLocal.dx >= -vlMargem &&
-        posicaoLocal.dx <= vlTamanhoTotal + vlMargem &&
-        posicaoLocal.dy >= -vlMargem &&
-        posicaoLocal.dy <= vlTamanhoTotal + vlMargem;
-
-    PosicaoBloco? origemAlvo;
-
-    if (dentroArea) {
-      final int nrColuna = (posicaoLocal.dx / vlTamanhoCelula).floor().clamp(0, BlocosRegras.qtLado - 1);
-      final int nrLinha = (posicaoLocal.dy / vlTamanhoCelula).floor().clamp(0, BlocosRegras.qtLado - 1);
-
-      origemAlvo = BlocosRegras.buscarMelhorOrigemEncaixe(widget.listaCelula, peca, nrLinha, nrColuna);
-    }
+    final PosicaoBloco? origemAlvo = BlocosRegras.calcularOrigemPorCentro(widget.listaCelula, peca, posicaoLocal.dx, posicaoLocal.dy, vlTamanhoCelula);
 
     setState(() {
       _indiceArrastando = indicePeca;
@@ -148,7 +134,7 @@ class _AreaJogoBlocosWidgetState extends State<AreaJogoBlocosWidget> {
 
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
     final Color corPeca = cores.buscarCorPecaBlocos(peca.cdCor);
-    final double vlTamanhoCelula = _vlTamanhoCelulaTabuleiro * 0.92;
+    final double vlTamanhoCelula = _vlTamanhoCelulaTabuleiro;
     final double vlPasso = vlTamanhoCelula + _vlEspacoCelula;
     final double vlLargura = peca.qtLargura * vlTamanhoCelula + (peca.qtLargura - 1) * _vlEspacoCelula;
     final double vlAltura = peca.qtAltura * vlTamanhoCelula + (peca.qtAltura - 1) * _vlEspacoCelula;

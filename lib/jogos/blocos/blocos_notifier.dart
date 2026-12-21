@@ -81,10 +81,10 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
       return;
     }
 
-    await encaixarPecaPorIndice(indiceSelecionado, origem);
+    await encaixarPecaPorIndice(indiceSelecionado, origem, ajustarOrigem: true);
   }
 
-  Future<void> encaixarPecaPorIndice(int indicePeca, PosicaoBloco origem) async {
+  Future<void> encaixarPecaPorIndice(int indicePeca, PosicaoBloco origem, {bool ajustarOrigem = false}) async {
     if (state.fimDeJogo || state.listaIndiceLimpando.isNotEmpty) {
       return;
     }
@@ -99,7 +99,9 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
       return;
     }
 
-    final PosicaoBloco? origemAjustada = BlocosRegras.buscarMelhorOrigemEncaixe(state.listaCelula, peca, origem.nrLinha, origem.nrColuna);
+    final PosicaoBloco? origemAjustada = ajustarOrigem
+        ? BlocosRegras.buscarMelhorOrigemEncaixe(state.listaCelula, peca, origem.nrLinha, origem.nrColuna)
+        : (BlocosRegras.verificarPecaCabe(state.listaCelula, peca, origem.nrLinha, origem.nrColuna) ? origem : null);
 
     if (origemAjustada == null) {
       ref.read(vibracaoProvider).vibrarLeve();
