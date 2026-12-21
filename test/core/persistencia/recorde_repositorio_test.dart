@@ -102,5 +102,19 @@ void main() {
       await repositorio.salvarRecordeCobrinha(const RecordeCobrinha(vlPontuacao: 120));
       expect(repositorio.lerRecordeCobrinha().vlPontuacao, 120);
     });
+
+    test('salva apenas a maior pontuação no Quebra-Tijolos', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 0);
+
+      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 180));
+      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 110));
+      expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 180);
+
+      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 320));
+      expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 320);
+    });
   });
 }

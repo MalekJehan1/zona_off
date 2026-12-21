@@ -72,6 +72,12 @@ class RecordeCobrinha {
   const RecordeCobrinha({required this.vlPontuacao});
 }
 
+class RecordeQuebraTijolos {
+  final int vlPontuacao;
+
+  const RecordeQuebraTijolos({required this.vlPontuacao});
+}
+
 class RecordeRepositorio {
   final ArmazenamentoLocal _armazenamento;
 
@@ -253,6 +259,23 @@ class RecordeRepositorio {
     }
 
     await _armazenamento.salvarJson(Chaves.recordeCobrinha, <String, dynamic>{'vl_pontuacao': recorde.vlPontuacao});
+  }
+
+  RecordeQuebraTijolos lerRecordeQuebraTijolos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeQuebraTijolos);
+    final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
+
+    return RecordeQuebraTijolos(vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao);
+  }
+
+  Future<void> salvarRecordeQuebraTijolos(RecordeQuebraTijolos recorde) async {
+    final RecordeQuebraTijolos atual = lerRecordeQuebraTijolos();
+
+    if (recorde.vlPontuacao <= atual.vlPontuacao) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(Chaves.recordeQuebraTijolos, <String, dynamic>{'vl_pontuacao': recorde.vlPontuacao});
   }
 }
 

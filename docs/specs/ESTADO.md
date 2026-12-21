@@ -4,12 +4,14 @@ Uma linha por evento, mais recente em cima.
 
 ## Ativo
 
-- Nenhum — `liga-cores` (v2) e `cobrinha` (v3, jogo 1/2) implementadas e pendentes de validação manual no aparelho. Próximo jogo da v3: `quebra_tijolos`.
+- `2026-12-20-quebra-tijolos` (G) — Fase 1 concluída (`flame 1.38.2`, física pura e testes); pronta para Fase 2.
 
 ## Histórico
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-20 | G | quebra-tijolos | Fase 1 implementada (`flame 1.38.2`); 54 testes passando |
+| 2026-12-20 | G | quebra-tijolos | spec aprovada (Opção B: `flame`); iniciando Fase 1 |
 | 2026-12-20 | G | cobrinha | Fases 1 e 2 implementadas; 49 testes passando (pendente validação manual no aparelho) |
 | 2026-12-20 | G | cobrinha | Fase 1 implementada; 49 testes passando |
 | 2026-12-20 | G | cobrinha | spec aprovada (Opção A: Flutter puro); iniciando Fase 1 |
