@@ -9,7 +9,7 @@ App de minijogos offline. Pacote Dart `zona_off`. Flutter 3.41.9 global (sem fvm
 | O quê | Comando |
 |---|---|
 | Analyze | `flutter analyze` → **"No issues found!"** (baseline zero, sempre) |
-| Format | `dart format -l 160 <só os arquivos tocados>` |
+| Format | `dart format <só os arquivos tocados>` (largura 160 e `trailing_commas: preserve` vêm do `analysis_options.yaml`) |
 | Testes | `flutter test` — toda regra de jogo tem teste; tela é validada à mão |
 | Padrão | `python .claude/skills/sdd-zona/scripts/checar_padrao.py` (compara com HEAD; `--base <ref>` para várias fases) |
 
@@ -39,7 +39,7 @@ Coluna "Como pega": **auto** = o checador detecta; **revisão** = só o revisor 
 | # | Regra | Como pega |
 |---|---|---|
 | R1 | Padrão só no código da tarefa. Não reformate, não renomeie o que já existia | revisão |
-| R2 | Vírgula final em todo argumento **nomeado**, mesmo único. Exceção: um único posicional e `EdgeInsets.fromLTRB` | auto (parcial) |
+| R2 | Vírgula final em todo argumento **nomeado**, mesmo único. Exceção: um único posicional e `EdgeInsets.fromLTRB` (ver aprendido #2; `trailing_commas: preserve` no `analysis_options.yaml`) | auto (parcial) |
 | R3 | Linha vazia entre blocos lógicos, depois de guarda (`if … { return; }`) e depois de atribuição de várias linhas | auto (parcial) |
 | R4 | `if` sempre com `{}`. Exceção: `if` dentro da árvore de widgets ou de literal de coleção | auto |
 | R5 | Função/método começa com verbo em português terminado em **-ar** (`moverPeca`, `gerarTabuleiro`, `salvarRecorde`). Exceções: `get`/`set`, getters, `build…` que retorna Widget, métodos do framework | auto (parcial) |

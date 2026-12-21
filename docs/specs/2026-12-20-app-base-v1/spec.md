@@ -123,7 +123,7 @@ Regras invioláveis tocadas: todas, Z1–Z9 (projeto novo).
 - Arquivos: pubspec, analysis_options, fontes, `main`, `app`, `core/` inteiro, `rotas`, `ajustes/`, `catalogo/jogo_info.dart`.
 - Verificação automática:
   - [x] `flutter analyze` sem problema
-  - [ ] checador sem achado (0 achados reais; 77 R2 por conflito com `dart format` tall style do Dart 3.11 + 12 R13 falsos positivos em `ColorScheme` — aguardando decisão do dono)
+  - [x] checador sem achado (resolvido em `2026-12-21-ajustes-padrao`: R2 aplicada com `trailing_commas: preserve` e `r13_isentos` configurado para `ColorScheme` no `checar.json`)
   - [x] revisão de padrão sem achado pendente
   - [x] teste de `leitor_json` e `ajustes_repositorio` (com `ArmazenamentoLocal.criarEmMemoria`, pois `SharedPreferencesWithCache` não usa o mock legado `setMockInitialValues`)
 - Teste manual (o dono marca):
@@ -159,7 +159,7 @@ Regras invioláveis tocadas: todas, Z1–Z9 (projeto novo).
 
 ## 8. Bloqueios externos
 
-- [ ] `flutter doctor --android-licenses` — quem: o dono, antes de rodar no Android.
+- [x] `flutter doctor --android-licenses` — resolvido (o app já compila e roda no aparelho Android).
 - [x] Baixar os `.ttf` das 4 fontes (Google Fonts, licença OFL) — baixadas em `assets/fonts/` com os respectivos `OFL.txt` e registradas no `pubspec.yaml`.
 
 ## 9. Riscos

@@ -5,13 +5,17 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar `docs/specs/2026-12-21-ajustes-padrao/spec.md` (M, aprovada): checador no Windows, R2 com `trailing_commas: preserve` + passada mecânica, specs do Blocos e v1 atualizadas.
-- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos`.
+- **Próxima ação:** decidir com o dono se amplia o regex R2 do checador (ver dúvida abaixo) ou já inicia a **Etapa 2 — Retomar partida (G)** (pesquisa + spec).
+- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos` (+ smoke rápido pós-R2 em 2–3 jogos).
+- Dívidas pequenas anotadas para tarefa P:
+  - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
+  - 1 achado R3 em `test/core/persistencia/ajustes_repositorio_test.dart:38` (linha vazia após atribuição multilinha).
 
 ## Histórico
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | M | ajustes-padrao | implementada: checador corrigido no Windows + `r13_isentos` para `ColorScheme`, `trailing_commas: preserve`, 362 R2 aplicadas em 67 arquivos (`lib/` e `test/`), `padrao.md` e specs do Blocos/v1 atualizadas; analyze limpo, 56 testes passando |
 | 2026-12-21 | M | ajustes-padrao + plano-v4 | retomada: checador quebrava no Windows, 251 achados R2, spec do Blocos desatualizada; dono manteve R2 (aprendido #2) e escolheu v4 "base primeiro"; spec e plano escritos |
 | 2026-12-21 | P | blocos | ajusta sensibilidade do arraste (1.40× X / 1.58× Y, offset 96 px) |
 | 2026-12-21 | P | blocos | sensibilidade acelerada no arraste (1.25× X / 1.38× Y, offset 76 px) e prévia instantânea sem atraso; 56 testes passando |

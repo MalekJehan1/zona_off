@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: M
-status: aprovada   # decisões tomadas pelo dono em 2026-12-21 (R2 mantida + preserve)
+status: implementada   # decisões tomadas pelo dono em 2026-12-21 (R2 mantida + preserve)
 data: 2026-12-21
 branch: main
 commit_base: 32edaef
@@ -64,10 +64,10 @@ Regras invioláveis tocadas: nenhuma (só formatação e ferramenta).
 3. Aplicar vírgulas (R-03), `dart format lib test`, rodar o checador até 0 R2.
 4. R-04, R-05, R-06, R-07.
 5. Verificação:
-   - [ ] `flutter analyze` — No issues found!
-   - [ ] checador `--base 3eb3938~1` sem achado
-   - [ ] revisão de padrão por subagente limpo (amostra: exemplar Desliza Números + Blocos)
-   - [ ] `flutter test` — 56 passando
+   - [x] `flutter analyze` — No issues found!
+   - [x] checador `--base 3eb3938~1` sem achado
+   - [x] revisão de padrão por subagente limpo (amostra: exemplar Desliza Números + Blocos) — 0 achados nas linhas alteradas; 35 R2 pré-existentes anotados como pontos cegos do regex do checador
+   - [x] `flutter test` — 56 passando
 6. Commits sugeridos: `fix: checador de padrao roda no Windows`, `style: aplica R2 em todo o codigo`, `docs: atualiza specs do Blocos e da v1`. Push liberado pelo aprendido #1.
 
 - Teste manual (o dono marca):

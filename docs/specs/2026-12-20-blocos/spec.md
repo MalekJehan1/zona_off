@@ -22,7 +22,7 @@ Entregar o jogo **Blocos** como o segundo da v2, saindo de "Em breve" no catálo
 | R-02 | Bandeja gera no máximo uma peça 3×3 por rodada (reduz travamentos injustos) | teste de regras |
 | R-03 | Validação de encaixe: peça só cabe quando todas as células ficam dentro do 8×8 e desocupadas | teste de regras |
 | R-04 | Pontuação: `+qtCelula` ao colocar a peça; ao limpar linhas e/ou colunas completas simultaneamente, `+ qtLinha * qtLinha * 10`; mensagem de combo (`Combo xN!`) quando limpa 2+ | teste de regras + manual |
-| R-05 | Seleção na bandeja + toque ou arraste sobre o tabuleiro 8×8 com **pré-visualização translúcida** da área onde a peça vai encaixar (válido) antes de soltar/tocar | manual |
+| R-05 | Arraste direto da bandeja (ou seleção + toque/arraste no tabuleiro 8×8) com peça flutuante deslocada acima do dedo (`96.0` px), sensibilidade acelerada (`1.40×` X / `1.58×` Y), cálculo de encaixe pelo centro (`calcularOrigemPorCentro`), prévia ao vivo da área de encaixe e das linhas/colunas que vão limpar, e animação de destaque (`280 ms`) + saída (`240 ms`) ao limpar | manual |
 | R-06 | Fim de jogo detectado quando nenhuma peça restante na bandeja cabe em qualquer posição do 8×8; vibra, salva recorde, registra sequência diária e abre `DialogoResultado` | teste de regras + manual |
 | R-07 | Persistência: salva maior `vl_pontuacao` em `recorde.blocos`; cartão do Hub e tela Recordes exibem `Recorde: N pts` | teste de repositório + manual |
 | R-08 | Visual nos dois modos (claro Brinquedo e escuro Neon) usando apenas tokens de `CoresJogo`: 6 cores de bloco, destaque da peça selecionada na bandeja e células vazias do tema | manual (claro e escuro) |
@@ -67,7 +67,8 @@ Gravação via `RecordeRepositorio.salvarRecordeBlocos(RecordeBlocos recorde)`, 
 | `lib/jogos/blocos/blocos_regras.dart` | criar | regras puras (8×8, 14 formatos, sorteio de bandeja, encaixe, limpeza simultânea de linhas/colunas, combo, fim de jogo) | `desliza_numeros_regras.dart` |
 | `lib/jogos/blocos/blocos_estado.dart` | criar | estado imutável (`listaCelula`, `listaPeca`, `indiceSelecionado`, `vlPontuacao`, `vlRecorde`, `dsMensagem`, `fimDeJogo`, `novoRecorde`) | `tubos_de_cor_estado.dart` |
 | `lib/jogos/blocos/blocos_notifier.dart` | criar | Notifier `.autoDispose` orquestrando seleção, encaixe, reposição, recorde, vibração e sequência | `tubos_de_cor_notifier.dart` |
-| `lib/jogos/blocos/widgets/tabuleiro_blocos_widget.dart` | criar | grade 8×8 com toque/arraste e pré-visualização da área de encaixe | `tabuleiro_desliza_widget.dart` |
+| `lib/jogos/blocos/widgets/tabuleiro_blocos_widget.dart` | criar | grade 8×8 com pré-visualização da área de encaixe, das linhas/colunas a limpar e animação de destaque (`280 ms`) + saída (`240 ms`) | `tabuleiro_desliza_widget.dart` |
+| `lib/jogos/blocos/widgets/area_jogo_blocos_widget.dart` | criar | coordena o arraste direto da bandeja até o tabuleiro com peça flutuante (`96.0` px acima), sensibilidade acelerada (`1.40×` X / `1.58×` Y) e prévia ao vivo | — |
 | `lib/jogos/blocos/widgets/bandeja_pecas_widget.dart` | criar | bandeja com as 3 peças e destaque da selecionada | `tubo_widget.dart` |
 | `lib/jogos/blocos/blocos_page.dart` | criar | tela usando `CabecalhoJogo`, `PilulaInfo`, `CartaoTabuleiro`, `BotaoJogo` e `DialogoResultado` | `tubos_de_cor_page.dart` |
 | `lib/hub/miniaturas/miniatura_blocos_widget.dart` | criar | miniatura 4×4 colorida nos dois temas | `miniatura_desliza_widget.dart` |
@@ -99,8 +100,8 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
   - [x] `flutter test` (39/39 passando)
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Lógica) e conferir miniatura nos modos claro e escuro — R-09
-  - [ ] selecionar peça, arrastar/tocar no tabuleiro vendo a pré-visualização e encaixar — R-05
-  - [ ] limpar uma linha e/ou combo de 2+ linhas e conferir pontuação — R-04
+  - [ ] arrastar direto da bandeja (ou selecionar e tocar/arrastar) vendo a peça flutuante acima do dedo (`96 px`, sensibilidade `1.40× X / 1.58× Y`), a prévia ao vivo da área de encaixe e das linhas/colunas que vão limpar, e encaixar — R-05
+  - [ ] limpar uma linha e/ou combo de 2+ linhas, conferindo destaque (`280 ms`), animação de saída (`240 ms`) e pontuação — R-04, R-05
   - [ ] travar o tabuleiro para ver fim de jogo e conferir recorde salvo no Hub e em Recordes — R-06, R-07
   - [ ] conferir visual nos modos claro/escuro e modo avião — R-08, R-10
 
