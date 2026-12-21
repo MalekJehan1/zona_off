@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: 11ddf1d
@@ -113,10 +113,10 @@ Regras invioláveis tocadas: Z2, Z3, Z4, Z5, Z7.
 - Entrega: todos os 10 jogos tocam `toque`, `acerto`, `erro`, `vitoria` e `derrota` conforme a tabela da seção 6.
 - Arquivos: os 10 `*_notifier.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] testar áudio ligado e desligado em modo avião nos jogos de tabuleiro (Desliza, 2048, Sudoku, Blocos, Liga Cores, Tubos, Velha, Memória) — R-02, R-07, R-08
   - [ ] testar áudio em sequência rápida nos jogos de ação (Cobrinha e Quebra-Tijolos) sem engasgos — R-04, R-07

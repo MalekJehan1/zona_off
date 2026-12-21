@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/cobrinha/cobrinha_estado.dart';
 import 'package:zona_off/jogos/cobrinha/cobrinha_regras.dart';
@@ -98,6 +99,7 @@ class CobrinhaNotifier extends Notifier<CobrinhaEstado> {
       );
 
       ref.read(vibracaoProvider).vibrarSucesso();
+      ref.read(somServicoProvider).tocarDerrota();
       await ref
           .read(recordeRepositorioProvider)
           .salvarRecordeCobrinha(
@@ -116,6 +118,10 @@ class CobrinhaNotifier extends Notifier<CobrinhaEstado> {
 
     if (resultado.comeuComida) {
       ref.read(vibracaoProvider).vibrarLeve();
+
+      if (!resultado.venceu) {
+        ref.read(somServicoProvider).tocarAcerto();
+      }
     }
 
     state = state.copyWith(
@@ -147,6 +153,7 @@ class CobrinhaNotifier extends Notifier<CobrinhaEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     await ref.read(hubProvider.notifier).registrarPartidaJogada();
   }
 

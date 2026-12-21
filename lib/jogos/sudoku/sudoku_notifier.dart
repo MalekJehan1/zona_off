@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_estado.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_gerador.dart';
@@ -123,6 +124,14 @@ class SudokuNotifier extends Notifier<SudokuEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (!resolvido) {
+      final bool gerouConflito = nrDigito != 0 && listaConflito.contains(indice);
+
+      if (gerouConflito) {
+        ref.read(somServicoProvider).tocarErro();
+      } else {
+        ref.read(somServicoProvider).tocarToque();
+      }
+
       state = state.copyWith(
         listaAtual: listaNova,
         listaConflito: listaConflito,
@@ -152,6 +161,7 @@ class SudokuNotifier extends Notifier<SudokuEstado> {
     );
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     await ref.read(partidaRepositorioProvider).apagarPartidaSudoku();
     await ref.read(recordeRepositorioProvider).salvarRecordeSudoku(recordeNovo);
     await ref.read(hubProvider.notifier).registrarPartidaJogada();

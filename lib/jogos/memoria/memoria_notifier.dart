@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/memoria/memoria_estado.dart';
 import 'package:zona_off/jogos/memoria/memoria_regras.dart';
@@ -56,6 +57,7 @@ class MemoriaNotifier extends Notifier<MemoriaEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (listaAberta.length < 2) {
+      ref.read(somServicoProvider).tocarToque();
       state = state.copyWith(listaCarta: listaAtualizada, listaIndiceAberta: listaAberta);
       return;
     }
@@ -65,6 +67,7 @@ class MemoriaNotifier extends Notifier<MemoriaEstado> {
     final int qtJogada = state.qtJogada + 1;
 
     if (!MemoriaRegras.verificarParIgual(listaAtualizada, indiceUm, indiceDois)) {
+      ref.read(somServicoProvider).tocarErro();
       state = state.copyWith(listaCarta: listaAtualizada, listaIndiceAberta: const <int>[], qtJogada: qtJogada, bloqueado: true);
 
       _cancelarTemporizador();
@@ -92,10 +95,12 @@ class MemoriaNotifier extends Notifier<MemoriaEstado> {
     );
 
     if (!concluido) {
+      ref.read(somServicoProvider).tocarAcerto();
       return;
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
 
     if (melhorou) {
       await ref

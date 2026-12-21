@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_estado.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_regras.dart';
@@ -104,6 +105,7 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarToque();
     _atualizarProgresso(resultado.mapaCaminho, cdCorDesenhando: resultado.cdCor);
   }
 
@@ -130,6 +132,7 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
 
     if (qtParDepois > qtParAntes) {
       ref.read(vibracaoProvider).vibrarLeve();
+      ref.read(somServicoProvider).tocarAcerto();
     }
 
     _atualizarProgresso(mapaNovo, cdCorDesenhando: cdCor);
@@ -166,6 +169,7 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     await ref.read(partidaRepositorioProvider).apagarPartidaLigaCores();
     await ref
         .read(recordeRepositorioProvider)

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_estado.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
@@ -127,6 +128,8 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (!resolvido) {
+      ref.read(somServicoProvider).tocarToque();
+
       state = state.copyWith(
         listaPeca: listaNova,
         qtMovimento: qtMovimento,
@@ -170,6 +173,7 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     );
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     await ref.read(partidaRepositorioProvider).apagarPartidaDesliza();
 
     if (melhorou) {

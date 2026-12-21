@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/blocos/blocos_estado.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
@@ -130,6 +131,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarToque();
     state = state.copyWith(indiceSelecionado: indice, dsMensagem: _dsMensagemEncaixar);
   }
 
@@ -168,6 +170,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
 
     if (origemAjustada == null) {
       ref.read(vibracaoProvider).vibrarLeve();
+      ref.read(somServicoProvider).tocarErro();
       state = state.copyWith(dsMensagem: 'Essa peça não cabe nessa posição');
       return;
     }
@@ -189,6 +192,8 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (resultado.qtLinhaLimpa > 0) {
+      ref.read(somServicoProvider).tocarAcerto();
+
       final int nrPartidaAtual = _nrPartida;
       final String dsMensagemLimpeza = _montarMensagem(resultado, false);
 
@@ -234,6 +239,10 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
         fimDeJogo: fimDeJogo,
       );
     } else {
+      if (!fimDeJogo) {
+        ref.read(somServicoProvider).tocarToque();
+      }
+
       final String dsMensagem = _montarMensagem(resultado, fimDeJogo);
 
       state = state.copyWith(
@@ -271,6 +280,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarDerrota();
     await ref.read(hubProvider.notifier).registrarPartidaJogada();
   }
 

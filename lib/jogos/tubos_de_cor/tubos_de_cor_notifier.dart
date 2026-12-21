@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_estado.dart';
 import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_regras.dart';
@@ -38,6 +39,7 @@ class TubosDeCorNotifier extends Notifier<TubosDeCorEstado> {
       }
 
       ref.read(vibracaoProvider).vibrarLeve();
+      ref.read(somServicoProvider).tocarToque();
       state = state.copyWith(indiceSelecionado: indice);
       return;
     }
@@ -50,6 +52,7 @@ class TubosDeCorNotifier extends Notifier<TubosDeCorEstado> {
     if (!TubosDeCorRegras.verificarPodeDespejar(state.listaTubo, indiceOrigem, indice)) {
       if (state.listaTubo[indice].isNotEmpty) {
         ref.read(vibracaoProvider).vibrarLeve();
+        ref.read(somServicoProvider).tocarToque();
         state = state.copyWith(indiceSelecionado: indice);
         return;
       }
@@ -77,10 +80,12 @@ class TubosDeCorNotifier extends Notifier<TubosDeCorEstado> {
     );
 
     if (!resolvido) {
+      ref.read(somServicoProvider).tocarToque();
       return;
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     await ref
         .read(recordeRepositorioProvider)
         .salvarRecordeTubosDeCor(
@@ -102,6 +107,7 @@ class TubosDeCorNotifier extends Notifier<TubosDeCorEstado> {
     final bool travado = TubosDeCorRegras.verificarTravado(listaRestaurada);
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarToque();
 
     state = state.copyWith(listaTubo: listaRestaurada, limparSelecao: true, listaHistorico: listaHistoricoNova, qtMovimento: qtMovimento, travado: travado);
   }

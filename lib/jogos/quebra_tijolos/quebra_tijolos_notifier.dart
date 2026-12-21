@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/quebra_tijolos/quebra_tijolos_estado.dart';
 import 'package:zona_off/jogos/quebra_tijolos/quebra_tijolos_regras.dart';
@@ -34,6 +35,7 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarToque();
     state = state.copyWith(bolaPresa: false, dsMensagem: _dsMensagemJogando);
   }
 
@@ -69,6 +71,7 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     final int vlRecorde = bateuRecorde ? vlPontuacao : state.vlRecorde;
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarAcerto();
 
     state = state.copyWith(qtTijoloRestante: qtTijoloRestante, vlPontuacao: vlPontuacao, vlRecorde: vlRecorde, novoRecorde: state.novoRecorde || bateuRecorde);
 
@@ -93,6 +96,7 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     if (qtVidaRestante <= 0) {
       state = state.copyWith(qtVida: 0, bolaPresa: true, pausado: false, fimDeJogo: true, dsMensagem: 'Fim de jogo!');
       ref.read(vibracaoProvider).vibrarSucesso();
+      ref.read(somServicoProvider).tocarDerrota();
       await ref
           .read(recordeRepositorioProvider)
           .salvarRecordeQuebraTijolos(
@@ -105,6 +109,7 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarLeve();
+    ref.read(somServicoProvider).tocarErro();
     state = state.copyWith(qtVida: qtVidaRestante, bolaPresa: true, dsMensagem: _dsMensagemLancar);
   }
 
@@ -114,6 +119,7 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    ref.read(somServicoProvider).tocarVitoria();
     state = state.copyWith(nrFase: nrNovaFase, qtTijoloRestante: qtTijoloNovaFase, bolaPresa: true, dsMensagem: 'Fase $nrNovaFase! Toque para lançar');
   }
 

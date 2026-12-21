@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_estado.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_regras.dart';
@@ -90,6 +91,14 @@ class Jogo2048Notifier extends Notifier<Jogo2048Estado> {
 
     if (venceuAgora || fimDeJogo) {
       ref.read(vibracaoProvider).vibrarSucesso();
+
+      if (venceuAgora) {
+        ref.read(somServicoProvider).tocarVitoria();
+      } else {
+        ref.read(somServicoProvider).tocarDerrota();
+      }
+    } else {
+      ref.read(somServicoProvider).tocarToque();
     }
 
     if (fimDeJogo) {
