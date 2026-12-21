@@ -79,10 +79,11 @@ RE_COMENTARIO = re.compile(r"//.*$")
 
 
 def rodar_git(args, cwd):
-    resultado = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    resultado = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if resultado.returncode != 0:
-        raise RuntimeError(resultado.stderr.strip() or f"git {' '.join(args)} falhou")
-    return resultado.stdout
+        erro = (resultado.stderr or "").strip()
+        raise RuntimeError(erro or f"git {' '.join(args)} falhou")
+    return resultado.stdout or ""
 
 
 def limpar_linha(linha):
@@ -295,7 +296,8 @@ def checar_arquivo(caminho, linhas, adicionadas, config):
 
         # R13 — callback não é o primeiro argumento
         argumento = RE_ARG_NOMEADO.match(linha)
-        if argumento and argumento.group(1).startswith("on") and argumento.group(1)[2:3].isupper():
+        isentos_r13 = set(config.get("r13_isentos", []))
+        if argumento and argumento.group(1) not in isentos_r13 and argumento.group(1).startswith("on") and argumento.group(1)[2:3].isupper():
             indentacao = obter_indentacao(linha)
             for anterior in range(indice - 1, -1, -1):
                 texto_anterior = limpas[anterior]

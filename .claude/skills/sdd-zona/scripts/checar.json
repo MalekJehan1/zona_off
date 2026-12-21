@@ -1,5 +1,25 @@
 {
   "r2_min_argumentos": 1,
+  "r13_isentos": [
+    "onPrimary",
+    "onPrimaryContainer",
+    "onPrimaryFixed",
+    "onPrimaryFixedVariant",
+    "onSecondary",
+    "onSecondaryContainer",
+    "onSecondaryFixed",
+    "onSecondaryFixedVariant",
+    "onTertiary",
+    "onTertiaryContainer",
+    "onTertiaryFixed",
+    "onTertiaryFixedVariant",
+    "onSurface",
+    "onSurfaceVariant",
+    "onError",
+    "onErrorContainer",
+    "onBackground",
+    "onInverseSurface"
+  ],
   "extras": [
     {"id": "Z1", "regex": "\\bColor\\(0x[0-9a-fA-F]{8}\\)", "msg": "cor fixa fora do tema; use colorScheme ou CoresJogo", "arquivos": "lib/(?!core/tema/)"},
     {"id": "Z2", "regex": "^import\\s+'\\.{1,2}/", "msg": "import relativo; use package:zona_off/…", "linha_crua": true},
