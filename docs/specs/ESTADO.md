@@ -4,12 +4,15 @@ Uma linha por evento, mais recente em cima.
 
 ## Ativo
 
-- Nenhum — v2 (`tubos-de-cor`, `blocos`, `liga-cores`) e v3 (`cobrinha`, `quebra-tijolos`) implementadas e pendentes de validação manual no aparelho.
+- **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
+- **Próxima ação:** implementar `docs/specs/2026-12-21-ajustes-padrao/spec.md` (M, aprovada): checador no Windows, R2 com `trailing_commas: preserve` + passada mecânica, specs do Blocos e v1 atualizadas.
+- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos`.
 
 ## Histórico
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | M | ajustes-padrao + plano-v4 | retomada: checador quebrava no Windows, 251 achados R2, spec do Blocos desatualizada; dono manteve R2 (aprendido #2) e escolheu v4 "base primeiro"; spec e plano escritos |
 | 2026-12-21 | P | blocos | ajusta sensibilidade do arraste (1.40× X / 1.58× Y, offset 96 px) |
 | 2026-12-21 | P | blocos | sensibilidade acelerada no arraste (1.25× X / 1.38× Y, offset 76 px) e prévia instantânea sem atraso; 56 testes passando |
 | 2026-12-21 | P | blocos | corrige precisão de soltura no arraste (`calcularOrigemPorCentro` + sem reajustar origem já validada); 56 testes passando |
