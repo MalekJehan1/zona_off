@@ -110,6 +110,14 @@ class RecordeLabirintoVeloz {
   });
 }
 
+class RecordePulaDegraus {
+  final int vlPontuacao;
+
+  const RecordePulaDegraus({
+    required this.vlPontuacao,
+  });
+}
+
 class RecordeRepositorio {
   final ArmazenamentoLocal _armazenamento;
 
@@ -414,6 +422,30 @@ class RecordeRepositorio {
       Chaves.recordeLabirintoVeloz,
       <String, dynamic>{
         'qt_nivel_concluido': recorde.qtNivelConcluido,
+      },
+    );
+  }
+
+  RecordePulaDegraus lerRecordePulaDegraus() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordePulaDegraus);
+    final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
+
+    return RecordePulaDegraus(
+      vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao,
+    );
+  }
+
+  Future<void> salvarRecordePulaDegraus(RecordePulaDegraus recorde) async {
+    final RecordePulaDegraus atual = lerRecordePulaDegraus();
+
+    if (recorde.vlPontuacao <= atual.vlPontuacao) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(
+      Chaves.recordePulaDegraus,
+      <String, dynamic>{
+        'vl_pontuacao': recorde.vlPontuacao,
       },
     );
   }

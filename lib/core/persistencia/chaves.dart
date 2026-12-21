@@ -18,6 +18,7 @@ class Chaves {
   static const String recordeParafusos = 'recorde.parafusos';
   static const String recordeHexagonos = 'recorde.hexagonos';
   static const String recordeLabirintoVeloz = 'recorde.labirinto_veloz';
+  static const String recordePulaDegraus = 'recorde.pula_degraus';
   static const String partidaDesliza = 'partida.desliza_numeros';
   static const String partida2048 = 'partida.2048';
   static const String partidaSudoku = 'partida.sudoku';
@@ -52,6 +53,7 @@ class Chaves {
       recordeParafusos,
       recordeHexagonos,
       recordeLabirintoVeloz,
+      recordePulaDegraus,
       partidaDesliza,
       partida2048,
       partidaSudoku,

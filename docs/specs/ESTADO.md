@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** pesquisar e especificar **Etapa 4.5 — Pula-Degraus** (`docs/specs/2026-12-21-plano-v4/plano.md`), usando diálogo (`ask_question`) para todas as decisões (aprendido #3).
+- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-pula-degraus/spec.md` (`PulaDegrausJogo` em `flame`, estado/notifier com `SomServico`, tela, miniatura e catálogo).
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento`, `parafusos`, `hexagonos` e `labirinto-veloz` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,8 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | pula-degraus | Fase 1 implementada (física normalizada, degraus fixo/móvel/frágil/mola, *wrap-around*, colisão contínua, tema e `recorde.pula_degraus`); 103 testes passando |
+| 2026-12-21 | G | pula-degraus | pesquisa + spec aprovadas via diálogo (`flame`, arraste + teclado, degraus fixo/móvel/frágil/mola, *wrap-around*, `recorde.pula_degraus`, sons); iniciando Fase 1 |
 | 2026-12-21 | G | labirinto-veloz | Fase 2 implementada (`ControleDirecional` compartilhado em `core/componentes/` por Z9 e reutilizado em Cobrinha, `LabirintoVelozJogo` em `flame` com deslize animado/portal/swipe, estado/notifier com `SomServico` e `PartidaRepositorio`, tela, miniatura e catálogo) — spec concluída; 98 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | labirinto-veloz | Fase 1 implementada (gerador em profundidade iterativo + BFS níveis 1–60, *auto-corridor*, `verificarPartidaValida`, tema, `recorde.labirinto_veloz` e `partida.labirinto_veloz`) + aprendido #3 (diálogo `ask_question` para decisões); 98 testes passando |
 | 2026-12-21 | G | labirinto-veloz | pesquisa + spec aprovadas (Opção B: `flame`, *auto-corridor* + rastro, cronômetro imediato, `partida.labirinto_veloz`, D-pad compartilhado); iniciando Fase 1 |

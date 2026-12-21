@@ -326,5 +326,31 @@ void main() {
       );
       expect(repositorio.lerRecordeLabirintoVeloz().qtNivelConcluido, 9);
     });
+
+    test('salva apenas a maior pontuação no Pula-Degraus', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordePulaDegraus().vlPontuacao, 0);
+
+      await repositorio.salvarRecordePulaDegraus(
+        const RecordePulaDegraus(
+          vlPontuacao: 310,
+        ),
+      );
+      await repositorio.salvarRecordePulaDegraus(
+        const RecordePulaDegraus(
+          vlPontuacao: 180,
+        ),
+      );
+      expect(repositorio.lerRecordePulaDegraus().vlPontuacao, 310);
+
+      await repositorio.salvarRecordePulaDegraus(
+        const RecordePulaDegraus(
+          vlPontuacao: 540,
+        ),
+      );
+      expect(repositorio.lerRecordePulaDegraus().vlPontuacao, 540);
+    });
   });
 }
