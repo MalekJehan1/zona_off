@@ -5,6 +5,7 @@ import 'package:zona_off/core/persistencia/leitor_json.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 import 'package:zona_off/jogos/estacionamento/estacionamento_regras.dart';
 import 'package:zona_off/jogos/hexagonos/hexagonos_regras.dart';
+import 'package:zona_off/jogos/labirinto_veloz/labirinto_veloz_regras.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_regras.dart';
 
 class PartidaDesliza {
@@ -112,6 +113,24 @@ class PartidaHexagonos {
     required this.listaPeca,
     required this.vlPontuacao,
     required this.novoRecorde,
+  });
+}
+
+class PartidaLabirintoVeloz {
+  final int nrNivel;
+  final int nrLinha;
+  final int nrColuna;
+  final int qtPasso;
+  final int qtSegundoRestante;
+  final List<int> listaIndiceVisitado;
+
+  const PartidaLabirintoVeloz({
+    required this.nrNivel,
+    required this.nrLinha,
+    required this.nrColuna,
+    required this.qtPasso,
+    required this.qtSegundoRestante,
+    required this.listaIndiceVisitado,
   });
 }
 
@@ -767,6 +786,83 @@ class PartidaRepositorio {
 
   Future<void> apagarPartidaHexagonos() async {
     await _armazenamento.apagar(Chaves.partidaHexagonos);
+  }
+
+  PartidaLabirintoVeloz? lerPartidaLabirintoVeloz() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.partidaLabirintoVeloz);
+
+    if (!_validarVersao(mapa)) {
+      return null;
+    }
+
+    final int nrNivel = LeitorJson.lerInt(mapa, 'nr_nivel');
+    final int nrLinha = LeitorJson.lerInt(
+      mapa,
+      'nr_linha',
+      vlPadrao: -1,
+    );
+
+    final int nrColuna = LeitorJson.lerInt(
+      mapa,
+      'nr_coluna',
+      vlPadrao: -1,
+    );
+
+    final int qtPasso = LeitorJson.lerInt(
+      mapa,
+      'qt_passo',
+      vlPadrao: -1,
+    );
+
+    final int qtSegundoRestante = LeitorJson.lerInt(mapa, 'qt_segundo_restante');
+    final List<int> listaIndiceVisitado = LeitorJson.lerListaInt(mapa, 'lista_indice_visitado');
+
+    if (nrNivel <= 0 || nrLinha < 0 || nrColuna < 0 || qtPasso < 0 || qtSegundoRestante <= 0) {
+      return null;
+    }
+
+    final NivelLabirinto nivel = LabirintoVelozRegras.gerarNivel(nrNivel);
+
+    if (!LabirintoVelozRegras.verificarPartidaValida(
+      nivel,
+      PosicaoLabirinto(
+        nrLinha: nrLinha,
+        nrColuna: nrColuna,
+      ),
+      qtPasso,
+      qtSegundoRestante,
+      listaIndiceVisitado,
+    )) {
+      return null;
+    }
+
+    return PartidaLabirintoVeloz(
+      nrNivel: nrNivel,
+      nrLinha: nrLinha,
+      nrColuna: nrColuna,
+      qtPasso: qtPasso,
+      qtSegundoRestante: qtSegundoRestante,
+      listaIndiceVisitado: listaIndiceVisitado,
+    );
+  }
+
+  Future<void> salvarPartidaLabirintoVeloz(PartidaLabirintoVeloz partida) async {
+    await _armazenamento.salvarJson(
+      Chaves.partidaLabirintoVeloz,
+      <String, dynamic>{
+        'versao': _nrVersaoEsquema,
+        'nr_nivel': partida.nrNivel,
+        'nr_linha': partida.nrLinha,
+        'nr_coluna': partida.nrColuna,
+        'qt_passo': partida.qtPasso,
+        'qt_segundo_restante': partida.qtSegundoRestante,
+        'lista_indice_visitado': partida.listaIndiceVisitado,
+      },
+    );
+  }
+
+  Future<void> apagarPartidaLabirintoVeloz() async {
+    await _armazenamento.apagar(Chaves.partidaLabirintoVeloz);
   }
 }
 

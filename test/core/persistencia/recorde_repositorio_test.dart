@@ -300,5 +300,31 @@ void main() {
       );
       expect(repositorio.lerRecordeHexagonos().vlPontuacao, 340);
     });
+
+    test('salva apenas o maior nível concluído no Labirinto Veloz', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeLabirintoVeloz().qtNivelConcluido, 0);
+
+      await repositorio.salvarRecordeLabirintoVeloz(
+        const RecordeLabirintoVeloz(
+          qtNivelConcluido: 4,
+        ),
+      );
+      await repositorio.salvarRecordeLabirintoVeloz(
+        const RecordeLabirintoVeloz(
+          qtNivelConcluido: 2,
+        ),
+      );
+      expect(repositorio.lerRecordeLabirintoVeloz().qtNivelConcluido, 4);
+
+      await repositorio.salvarRecordeLabirintoVeloz(
+        const RecordeLabirintoVeloz(
+          qtNivelConcluido: 9,
+        ),
+      );
+      expect(repositorio.lerRecordeLabirintoVeloz().qtNivelConcluido, 9);
+    });
   });
 }

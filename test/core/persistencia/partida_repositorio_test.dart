@@ -302,6 +302,38 @@ void main() {
       expect(repositorio.verificarPartidaSalva(Chaves.partidaHexagonos), isFalse);
     });
 
+    test('salva, recupera e remove partida do Labirinto Veloz', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final PartidaRepositorio repositorio = PartidaRepositorio(armazenamento);
+
+      await repositorio.salvarPartidaLabirintoVeloz(
+        const PartidaLabirintoVeloz(
+          nrNivel: 2,
+          nrLinha: 1,
+          nrColuna: 2,
+          qtPasso: 3,
+          qtSegundoRestante: 19,
+          listaIndiceVisitado: <int>[0, 1, 8, 9],
+        ),
+      );
+
+      final PartidaLabirintoVeloz? lida = repositorio.lerPartidaLabirintoVeloz();
+
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaLabirintoVeloz), isTrue);
+      expect(lida, isNotNull);
+      expect(lida?.nrNivel, 2);
+      expect(lida?.nrLinha, 1);
+      expect(lida?.nrColuna, 2);
+      expect(lida?.qtPasso, 3);
+      expect(lida?.qtSegundoRestante, 19);
+      expect(lida?.listaIndiceVisitado, <int>[0, 1, 8, 9]);
+
+      await repositorio.apagarPartidaLabirintoVeloz();
+
+      expect(repositorio.lerPartidaLabirintoVeloz(), isNull);
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaLabirintoVeloz), isFalse);
+    });
+
     test('descarta JSON corrompido, versão antiga ou dimensões inválidas', () async {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria(
         <String, String>{
@@ -313,6 +345,7 @@ void main() {
           Chaves.partidaEstacionamento: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "qt_meta": 4, "lista_veiculo": []}',
           Chaves.partidaParafusos: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "lista_parafuso": [], "lista_id_placa_ativa": []}',
           Chaves.partidaHexagonos: '{"versao": 1, "lista_celula": [-1], "lista_peca": [], "vl_pontuacao": 0}',
+          Chaves.partidaLabirintoVeloz: '{"versao": 1, "nr_nivel": 1, "nr_linha": 0, "nr_coluna": 0, "qt_passo": 0, "qt_segundo_restante": 0}',
         },
       );
 
@@ -326,6 +359,7 @@ void main() {
       expect(repositorio.lerPartidaEstacionamento(), isNull);
       expect(repositorio.lerPartidaParafusos(), isNull);
       expect(repositorio.lerPartidaHexagonos(), isNull);
+      expect(repositorio.lerPartidaLabirintoVeloz(), isNull);
     });
   });
 }

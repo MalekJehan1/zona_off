@@ -64,6 +64,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
   final Color corCartaoParafusosFim;
   final Color corCartaoHexagonosInicio;
   final Color corCartaoHexagonosFim;
+  final Color corCartaoLabirintoVelozInicio;
+  final Color corCartaoLabirintoVelozFim;
   final Color corFundoCobrinha;
   final Color corGradeCobrinha;
   final Color corSombraCobrinha;
@@ -143,6 +145,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     required this.corCartaoParafusosFim,
     required this.corCartaoHexagonosInicio,
     required this.corCartaoHexagonosFim,
+    required this.corCartaoLabirintoVelozInicio,
+    required this.corCartaoLabirintoVelozFim,
     required this.corFundoCobrinha,
     required this.corGradeCobrinha,
     required this.corSombraCobrinha,
@@ -223,6 +227,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoParafusosFim: Color(0xFFC3B5E8),
     corCartaoHexagonosInicio: Color(0xFF9FDCFF),
     corCartaoHexagonosFim: Color(0xFF5BC2FF),
+    corCartaoLabirintoVelozInicio: Color(0xFFFFC2DD),
+    corCartaoLabirintoVelozFim: Color(0xFFFF8FC0),
     corFundoCobrinha: Color(0xFFEAFAF3),
     corGradeCobrinha: Color(0xFFDCF5EA),
     corSombraCobrinha: Color(0xFF12A477),
@@ -303,6 +309,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoParafusosFim: Color(0xFF100D26),
     corCartaoHexagonosInicio: Color(0x8C22E6FF),
     corCartaoHexagonosFim: Color(0xFF100D26),
+    corCartaoLabirintoVelozInicio: Color(0x8CFF3CAC),
+    corCartaoLabirintoVelozFim: Color(0xFF100D26),
     corFundoCobrinha: Color(0xFF0B0920),
     corGradeCobrinha: Color(0xFF110E2C),
     corSombraCobrinha: Color(0x00000000),
@@ -384,6 +392,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     Color? corCartaoParafusosFim,
     Color? corCartaoHexagonosInicio,
     Color? corCartaoHexagonosFim,
+    Color? corCartaoLabirintoVelozInicio,
+    Color? corCartaoLabirintoVelozFim,
     Color? corFundoCobrinha,
     Color? corGradeCobrinha,
     Color? corSombraCobrinha,
@@ -463,6 +473,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoParafusosFim: corCartaoParafusosFim ?? this.corCartaoParafusosFim,
       corCartaoHexagonosInicio: corCartaoHexagonosInicio ?? this.corCartaoHexagonosInicio,
       corCartaoHexagonosFim: corCartaoHexagonosFim ?? this.corCartaoHexagonosFim,
+      corCartaoLabirintoVelozInicio: corCartaoLabirintoVelozInicio ?? this.corCartaoLabirintoVelozInicio,
+      corCartaoLabirintoVelozFim: corCartaoLabirintoVelozFim ?? this.corCartaoLabirintoVelozFim,
       corFundoCobrinha: corFundoCobrinha ?? this.corFundoCobrinha,
       corGradeCobrinha: corGradeCobrinha ?? this.corGradeCobrinha,
       corSombraCobrinha: corSombraCobrinha ?? this.corSombraCobrinha,
@@ -550,6 +562,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoParafusosFim: Color.lerp(corCartaoParafusosFim, other.corCartaoParafusosFim, t) ?? corCartaoParafusosFim,
       corCartaoHexagonosInicio: Color.lerp(corCartaoHexagonosInicio, other.corCartaoHexagonosInicio, t) ?? corCartaoHexagonosInicio,
       corCartaoHexagonosFim: Color.lerp(corCartaoHexagonosFim, other.corCartaoHexagonosFim, t) ?? corCartaoHexagonosFim,
+      corCartaoLabirintoVelozInicio: Color.lerp(corCartaoLabirintoVelozInicio, other.corCartaoLabirintoVelozInicio, t) ?? corCartaoLabirintoVelozInicio,
+      corCartaoLabirintoVelozFim: Color.lerp(corCartaoLabirintoVelozFim, other.corCartaoLabirintoVelozFim, t) ?? corCartaoLabirintoVelozFim,
       corFundoCobrinha: Color.lerp(corFundoCobrinha, other.corFundoCobrinha, t) ?? corFundoCobrinha,
       corGradeCobrinha: Color.lerp(corGradeCobrinha, other.corGradeCobrinha, t) ?? corGradeCobrinha,
       corSombraCobrinha: Color.lerp(corSombraCobrinha, other.corSombraCobrinha, t) ?? corSombraCobrinha,

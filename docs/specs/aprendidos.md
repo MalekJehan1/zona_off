@@ -19,3 +19,7 @@ const SizedBox(
   height: 12.0,
 ),
 ```
+
+## #3 — Perguntar decisões em formato de diálogo (2026-12-21)
+
+Sempre que houver decisões de produto, arquitetura ou opções em aberto para o dono escolher, apresentar em formato de diálogo interativo de múltipla escolha (`ask_question`), e não apenas em texto solto no chat.
