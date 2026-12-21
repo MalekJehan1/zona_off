@@ -58,6 +58,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
   final Color corCartaoLigaCoresFim;
   final Color corCartaoCobrinhaInicio;
   final Color corCartaoCobrinhaFim;
+  final Color corCartaoEstacionamentoInicio;
+  final Color corCartaoEstacionamentoFim;
   final Color corFundoCobrinha;
   final Color corGradeCobrinha;
   final Color corSombraCobrinha;
@@ -131,6 +133,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     required this.corCartaoLigaCoresFim,
     required this.corCartaoCobrinhaInicio,
     required this.corCartaoCobrinhaFim,
+    required this.corCartaoEstacionamentoInicio,
+    required this.corCartaoEstacionamentoFim,
     required this.corFundoCobrinha,
     required this.corGradeCobrinha,
     required this.corSombraCobrinha,
@@ -205,6 +209,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoLigaCoresFim: Color(0xFFFF8FC0),
     corCartaoCobrinhaInicio: Color(0xFF7EE8C4),
     corCartaoCobrinhaFim: Color(0xFF22C993),
+    corCartaoEstacionamentoInicio: Color(0xFFFFE1A8),
+    corCartaoEstacionamentoFim: Color(0xFFFFB76B),
     corFundoCobrinha: Color(0xFFEAFAF3),
     corGradeCobrinha: Color(0xFFDCF5EA),
     corSombraCobrinha: Color(0xFF12A477),
@@ -279,6 +285,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoLigaCoresFim: Color(0xFF100D26),
     corCartaoCobrinhaInicio: Color(0x8CA855FF),
     corCartaoCobrinhaFim: Color(0xFF100D26),
+    corCartaoEstacionamentoInicio: Color(0x8CA855FF),
+    corCartaoEstacionamentoFim: Color(0xFF100D26),
     corFundoCobrinha: Color(0xFF0B0920),
     corGradeCobrinha: Color(0xFF110E2C),
     corSombraCobrinha: Color(0x00000000),
@@ -354,6 +362,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     Color? corCartaoLigaCoresFim,
     Color? corCartaoCobrinhaInicio,
     Color? corCartaoCobrinhaFim,
+    Color? corCartaoEstacionamentoInicio,
+    Color? corCartaoEstacionamentoFim,
     Color? corFundoCobrinha,
     Color? corGradeCobrinha,
     Color? corSombraCobrinha,
@@ -427,6 +437,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoLigaCoresFim: corCartaoLigaCoresFim ?? this.corCartaoLigaCoresFim,
       corCartaoCobrinhaInicio: corCartaoCobrinhaInicio ?? this.corCartaoCobrinhaInicio,
       corCartaoCobrinhaFim: corCartaoCobrinhaFim ?? this.corCartaoCobrinhaFim,
+      corCartaoEstacionamentoInicio: corCartaoEstacionamentoInicio ?? this.corCartaoEstacionamentoInicio,
+      corCartaoEstacionamentoFim: corCartaoEstacionamentoFim ?? this.corCartaoEstacionamentoFim,
       corFundoCobrinha: corFundoCobrinha ?? this.corFundoCobrinha,
       corGradeCobrinha: corGradeCobrinha ?? this.corGradeCobrinha,
       corSombraCobrinha: corSombraCobrinha ?? this.corSombraCobrinha,
@@ -508,6 +520,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoLigaCoresFim: Color.lerp(corCartaoLigaCoresFim, other.corCartaoLigaCoresFim, t) ?? corCartaoLigaCoresFim,
       corCartaoCobrinhaInicio: Color.lerp(corCartaoCobrinhaInicio, other.corCartaoCobrinhaInicio, t) ?? corCartaoCobrinhaInicio,
       corCartaoCobrinhaFim: Color.lerp(corCartaoCobrinhaFim, other.corCartaoCobrinhaFim, t) ?? corCartaoCobrinhaFim,
+      corCartaoEstacionamentoInicio: Color.lerp(corCartaoEstacionamentoInicio, other.corCartaoEstacionamentoInicio, t) ?? corCartaoEstacionamentoInicio,
+      corCartaoEstacionamentoFim: Color.lerp(corCartaoEstacionamentoFim, other.corCartaoEstacionamentoFim, t) ?? corCartaoEstacionamentoFim,
       corFundoCobrinha: Color.lerp(corFundoCobrinha, other.corFundoCobrinha, t) ?? corFundoCobrinha,
       corGradeCobrinha: Color.lerp(corGradeCobrinha, other.corGradeCobrinha, t) ?? corGradeCobrinha,
       corSombraCobrinha: Color.lerp(corSombraCobrinha, other.corSombraCobrinha, t) ?? corSombraCobrinha,
@@ -675,6 +689,25 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     const List<Color> listaCor = <Color>[Color(0xFFFF6B5B), Color(0xFFFFB36B), Color(0xFFFFD24D), Color(0xFF3DDC97), Color(0xFF5CD3FF), Color(0xFFB45CFF)];
 
     final int indice = cdCor.clamp(0, listaCor.length - 1);
+
+    return listaCor[indice];
+  }
+
+  Color buscarCorCarroEstacionamento(int cdCor) {
+    if (cdCor == 0) {
+      return corCoral;
+    }
+
+    const List<Color> listaCor = <Color>[
+      Color(0xFF5CD3FF),
+      Color(0xFFFFD24D),
+      Color(0xFF3DDC97),
+      Color(0xFFB45CFF),
+      Color(0xFFFF9A4D),
+      Color(0xFF6BA6FF),
+    ];
+
+    final int indice = (cdCor - 1).clamp(0, listaCor.length - 1);
 
     return listaCor[indice];
   }

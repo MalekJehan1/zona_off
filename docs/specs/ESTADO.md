@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** iniciar **Etapa 4.1 — Estacionamento** (jogo novo, G) de `docs/specs/2026-12-21-plano-v4/plano.md`.
+- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-estacionamento/spec.md` (estado, notifier com `SomServico` e `PartidaRepositorio`, tabuleiro interativo, tela, miniatura e catálogo).
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida` e `sons` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,8 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | estacionamento | Fase 1 implementada (regras BFS, gerador 1–60, tema, `recorde.estacionamento` e `partida.estacionamento`); 75 testes passando |
+| 2026-12-21 | G | estacionamento | pesquisa + spec aprovadas (6×6 BFS, `Desfazer`, meta visível, `partida.estacionamento`, `SomServico`); iniciando Fase 1 |
 | 2026-12-21 | G | sons | Fase 3 implementada (efeitos ligados nos 10 jogos) — spec concluída; 69 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | sons | Fase 2 implementada (campo `som` em `ajustes` com padrão `true`, `somServicoProvider` ligado ao ajuste, interruptor **Sons** em Ajustes e teste retrocompatível); 69 testes passando |
 | 2026-12-21 | G | sons | Fase 1 implementada (`flame_audio`, 5 `.wav` próprios ~74 KB, `SomServico` e testes); 68 testes passando |

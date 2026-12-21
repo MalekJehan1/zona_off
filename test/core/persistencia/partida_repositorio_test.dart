@@ -3,6 +3,7 @@ import 'package:zona_off/core/persistencia/armazenamento_local.dart';
 import 'package:zona_off/core/persistencia/chaves.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
+import 'package:zona_off/jogos/estacionamento/estacionamento_regras.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_regras.dart';
 
 void main() {
@@ -172,6 +173,54 @@ void main() {
       expect(repositorio.lerPartidaLigaCores(), isNull);
     });
 
+    test('salva, recupera e remove partida do Estacionamento', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final PartidaRepositorio repositorio = PartidaRepositorio(armazenamento);
+      const List<VeiculoEstacionamento> listaVeiculo = <VeiculoEstacionamento>[
+        VeiculoEstacionamento(
+          idVeiculo: 0,
+          nrLinha: 2,
+          nrColuna: 1,
+          qtTamanho: 2,
+          horizontal: true,
+          cdCor: 0,
+        ),
+        VeiculoEstacionamento(
+          idVeiculo: 1,
+          nrLinha: 0,
+          nrColuna: 3,
+          qtTamanho: 3,
+          horizontal: false,
+          cdCor: 1,
+        ),
+      ];
+
+      await repositorio.salvarPartidaEstacionamento(
+        const PartidaEstacionamento(
+          nrNivel: 3,
+          qtMovimento: 5,
+          qtMeta: 8,
+          listaVeiculo: listaVeiculo,
+        ),
+      );
+
+      final PartidaEstacionamento? lida = repositorio.lerPartidaEstacionamento();
+
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaEstacionamento), isTrue);
+      expect(lida, isNotNull);
+      expect(lida?.nrNivel, 3);
+      expect(lida?.qtMovimento, 5);
+      expect(lida?.qtMeta, 8);
+      expect(lida?.listaVeiculo.length, 2);
+      expect(lida?.listaVeiculo[0].nrColuna, 1);
+      expect(lida?.listaVeiculo[1].horizontal, isFalse);
+
+      await repositorio.apagarPartidaEstacionamento();
+
+      expect(repositorio.lerPartidaEstacionamento(), isNull);
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaEstacionamento), isFalse);
+    });
+
     test('descarta JSON corrompido, versão antiga ou dimensões inválidas', () async {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria(
         <String, String>{
@@ -180,6 +229,7 @@ void main() {
           Chaves.partidaSudoku: '{"versao": 1, "ds_dificuldade": "impossivel", "lista_dada": [], "lista_atual": []}',
           Chaves.partidaBlocos: '{"versao": 1, "lista_celula": [0], "lista_peca": [], "vl_pontuacao": 10}',
           Chaves.partidaLigaCores: '{"versao": 1, "nr_nivel": 0, "qt_lado": 5, "mapa_caminho": {}}',
+          Chaves.partidaEstacionamento: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "qt_meta": 4, "lista_veiculo": []}',
         },
       );
 
@@ -190,6 +240,7 @@ void main() {
       expect(repositorio.lerPartidaSudoku(), isNull);
       expect(repositorio.lerPartidaBlocos(), isNull);
       expect(repositorio.lerPartidaLigaCores(), isNull);
+      expect(repositorio.lerPartidaEstacionamento(), isNull);
     });
   });
 }

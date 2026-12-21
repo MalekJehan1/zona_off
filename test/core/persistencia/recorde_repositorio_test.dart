@@ -222,5 +222,31 @@ void main() {
       );
       expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 320);
     });
+
+    test('salva apenas o maior nível concluído no Estacionamento', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeEstacionamento().qtNivelConcluido, 0);
+
+      await repositorio.salvarRecordeEstacionamento(
+        const RecordeEstacionamento(
+          qtNivelConcluido: 4,
+        ),
+      );
+      await repositorio.salvarRecordeEstacionamento(
+        const RecordeEstacionamento(
+          qtNivelConcluido: 2,
+        ),
+      );
+      expect(repositorio.lerRecordeEstacionamento().qtNivelConcluido, 4);
+
+      await repositorio.salvarRecordeEstacionamento(
+        const RecordeEstacionamento(
+          qtNivelConcluido: 6,
+        ),
+      );
+      expect(repositorio.lerRecordeEstacionamento().qtNivelConcluido, 6);
+    });
   });
 }

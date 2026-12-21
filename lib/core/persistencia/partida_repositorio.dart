@@ -3,6 +3,7 @@ import 'package:zona_off/core/persistencia/armazenamento_local.dart';
 import 'package:zona_off/core/persistencia/chaves.dart';
 import 'package:zona_off/core/persistencia/leitor_json.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
+import 'package:zona_off/jogos/estacionamento/estacionamento_regras.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_regras.dart';
 
 class PartidaDesliza {
@@ -68,6 +69,20 @@ class PartidaLigaCores {
     required this.nrNivel,
     required this.qtLado,
     required this.mapaCaminho,
+  });
+}
+
+class PartidaEstacionamento {
+  final int nrNivel;
+  final int qtMovimento;
+  final int qtMeta;
+  final List<VeiculoEstacionamento> listaVeiculo;
+
+  const PartidaEstacionamento({
+    required this.nrNivel,
+    required this.qtMovimento,
+    required this.qtMeta,
+    required this.listaVeiculo,
   });
 }
 
@@ -178,6 +193,58 @@ class PartidaRepositorio {
       cdCor: cdCor,
       qtAltura: qtAltura,
       qtLargura: qtLargura,
+    );
+  }
+
+  Map<String, dynamic> _montarMapaVeiculoEstacionamento(VeiculoEstacionamento veiculo) {
+    return <String, dynamic>{
+      'id_veiculo': veiculo.idVeiculo,
+      'nr_linha': veiculo.nrLinha,
+      'nr_coluna': veiculo.nrColuna,
+      'qt_tamanho': veiculo.qtTamanho,
+      'horizontal': veiculo.horizontal,
+      'cd_cor': veiculo.cdCor,
+    };
+  }
+
+  VeiculoEstacionamento? _montarVeiculoEstacionamento(Map<String, dynamic> mapa) {
+    final int idVeiculo = LeitorJson.lerInt(
+      mapa,
+      'id_veiculo',
+      vlPadrao: -1,
+    );
+
+    final int nrLinha = LeitorJson.lerInt(
+      mapa,
+      'nr_linha',
+      vlPadrao: -1,
+    );
+
+    final int nrColuna = LeitorJson.lerInt(
+      mapa,
+      'nr_coluna',
+      vlPadrao: -1,
+    );
+
+    final int qtTamanho = LeitorJson.lerInt(mapa, 'qt_tamanho');
+    final bool horizontal = LeitorJson.lerBool(mapa, 'horizontal');
+    final int cdCor = LeitorJson.lerInt(
+      mapa,
+      'cd_cor',
+      vlPadrao: -1,
+    );
+
+    if (idVeiculo < 0 || nrLinha < 0 || nrColuna < 0 || cdCor < 0) {
+      return null;
+    }
+
+    return VeiculoEstacionamento(
+      idVeiculo: idVeiculo,
+      nrLinha: nrLinha,
+      nrColuna: nrColuna,
+      qtTamanho: qtTamanho,
+      horizontal: horizontal,
+      cdCor: cdCor,
     );
   }
 
@@ -411,6 +478,83 @@ class PartidaRepositorio {
 
   Future<void> apagarPartidaLigaCores() async {
     await _armazenamento.apagar(Chaves.partidaLigaCores);
+  }
+
+  PartidaEstacionamento? lerPartidaEstacionamento() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.partidaEstacionamento);
+
+    if (!_validarVersao(mapa)) {
+      return null;
+    }
+
+    final int nrNivel = LeitorJson.lerInt(mapa, 'nr_nivel');
+    final int qtMovimento = LeitorJson.lerInt(
+      mapa,
+      'qt_movimento',
+      vlPadrao: -1,
+    );
+
+    final int qtMeta = LeitorJson.lerInt(
+      mapa,
+      'qt_meta',
+      vlPadrao: -1,
+    );
+
+    final List<Map<String, dynamic>?> listaVeiculoMapa = LeitorJson.lerListaMapaOuNulo(mapa, 'lista_veiculo');
+
+    if (nrNivel <= 0 || qtMovimento < 0 || qtMeta < 0 || listaVeiculoMapa.isEmpty) {
+      return null;
+    }
+
+    final List<VeiculoEstacionamento> listaVeiculo = <VeiculoEstacionamento>[];
+
+    for (final Map<String, dynamic>? mapaVeiculo in listaVeiculoMapa) {
+      if (mapaVeiculo == null) {
+        return null;
+      }
+
+      final VeiculoEstacionamento? veiculo = _montarVeiculoEstacionamento(mapaVeiculo);
+
+      if (veiculo == null) {
+        return null;
+      }
+
+      listaVeiculo.add(veiculo);
+    }
+
+    if (!EstacionamentoRegras.validarConfiguracao(listaVeiculo)) {
+      return null;
+    }
+
+    return PartidaEstacionamento(
+      nrNivel: nrNivel,
+      qtMovimento: qtMovimento,
+      qtMeta: qtMeta,
+      listaVeiculo: listaVeiculo,
+    );
+  }
+
+  Future<void> salvarPartidaEstacionamento(PartidaEstacionamento partida) async {
+    final List<Map<String, dynamic>> listaVeiculoMapa = <Map<String, dynamic>>[];
+
+    for (final VeiculoEstacionamento veiculo in partida.listaVeiculo) {
+      listaVeiculoMapa.add(_montarMapaVeiculoEstacionamento(veiculo));
+    }
+
+    await _armazenamento.salvarJson(
+      Chaves.partidaEstacionamento,
+      <String, dynamic>{
+        'versao': _nrVersaoEsquema,
+        'nr_nivel': partida.nrNivel,
+        'qt_movimento': partida.qtMovimento,
+        'qt_meta': partida.qtMeta,
+        'lista_veiculo': listaVeiculoMapa,
+      },
+    );
+  }
+
+  Future<void> apagarPartidaEstacionamento() async {
+    await _armazenamento.apagar(Chaves.partidaEstacionamento);
   }
 }
 
