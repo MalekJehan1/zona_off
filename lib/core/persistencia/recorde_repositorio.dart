@@ -86,6 +86,14 @@ class RecordeEstacionamento {
   });
 }
 
+class RecordeParafusos {
+  final int qtNivelConcluido;
+
+  const RecordeParafusos({
+    required this.qtNivelConcluido,
+  });
+}
+
 class RecordeRepositorio {
   final ArmazenamentoLocal _armazenamento;
 
@@ -316,6 +324,30 @@ class RecordeRepositorio {
 
     await _armazenamento.salvarJson(
       Chaves.recordeEstacionamento,
+      <String, dynamic>{
+        'qt_nivel_concluido': recorde.qtNivelConcluido,
+      },
+    );
+  }
+
+  RecordeParafusos lerRecordeParafusos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeParafusos);
+    final int qtNivelConcluido = LeitorJson.lerInt(mapa, 'qt_nivel_concluido');
+
+    return RecordeParafusos(
+      qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido,
+    );
+  }
+
+  Future<void> salvarRecordeParafusos(RecordeParafusos recorde) async {
+    final RecordeParafusos atual = lerRecordeParafusos();
+
+    if (recorde.qtNivelConcluido <= atual.qtNivelConcluido) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(
+      Chaves.recordeParafusos,
       <String, dynamic>{
         'qt_nivel_concluido': recorde.qtNivelConcluido,
       },

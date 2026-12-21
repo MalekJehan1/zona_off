@@ -86,6 +86,20 @@ class PartidaEstacionamento {
   });
 }
 
+class PartidaParafusos {
+  final int nrNivel;
+  final int qtMovimento;
+  final List<int> listaParafuso;
+  final List<int> listaIdPlacaAtiva;
+
+  const PartidaParafusos({
+    required this.nrNivel,
+    required this.qtMovimento,
+    required this.listaParafuso,
+    required this.listaIdPlacaAtiva,
+  });
+}
+
 class PartidaRepositorio {
   static const int _nrVersaoEsquema = 1;
   static const int _qtCelula2048 = 16;
@@ -555,6 +569,52 @@ class PartidaRepositorio {
 
   Future<void> apagarPartidaEstacionamento() async {
     await _armazenamento.apagar(Chaves.partidaEstacionamento);
+  }
+
+  PartidaParafusos? lerPartidaParafusos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.partidaParafusos);
+
+    if (!_validarVersao(mapa)) {
+      return null;
+    }
+
+    final int nrNivel = LeitorJson.lerInt(mapa, 'nr_nivel');
+    final int qtMovimento = LeitorJson.lerInt(
+      mapa,
+      'qt_movimento',
+      vlPadrao: -1,
+    );
+
+    final List<int> listaParafuso = LeitorJson.lerListaInt(mapa, 'lista_parafuso');
+    final List<int> listaIdPlacaAtiva = LeitorJson.lerListaInt(mapa, 'lista_id_placa_ativa');
+
+    if (nrNivel <= 0 || qtMovimento < 0 || listaParafuso.isEmpty || listaIdPlacaAtiva.isEmpty) {
+      return null;
+    }
+
+    return PartidaParafusos(
+      nrNivel: nrNivel,
+      qtMovimento: qtMovimento,
+      listaParafuso: listaParafuso,
+      listaIdPlacaAtiva: listaIdPlacaAtiva,
+    );
+  }
+
+  Future<void> salvarPartidaParafusos(PartidaParafusos partida) async {
+    await _armazenamento.salvarJson(
+      Chaves.partidaParafusos,
+      <String, dynamic>{
+        'versao': _nrVersaoEsquema,
+        'nr_nivel': partida.nrNivel,
+        'qt_movimento': partida.qtMovimento,
+        'lista_parafuso': partida.listaParafuso,
+        'lista_id_placa_ativa': partida.listaIdPlacaAtiva,
+      },
+    );
+  }
+
+  Future<void> apagarPartidaParafusos() async {
+    await _armazenamento.apagar(Chaves.partidaParafusos);
   }
 }
 

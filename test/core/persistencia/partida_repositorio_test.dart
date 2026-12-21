@@ -221,6 +221,34 @@ void main() {
       expect(repositorio.verificarPartidaSalva(Chaves.partidaEstacionamento), isFalse);
     });
 
+    test('salva, recupera e remove partida do Parafusos', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final PartidaRepositorio repositorio = PartidaRepositorio(armazenamento);
+
+      await repositorio.salvarPartidaParafusos(
+        const PartidaParafusos(
+          nrNivel: 2,
+          qtMovimento: 4,
+          listaParafuso: <int>[0, 2, 5, 7],
+          listaIdPlacaAtiva: <int>[0, 1, 2],
+        ),
+      );
+
+      final PartidaParafusos? lida = repositorio.lerPartidaParafusos();
+
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaParafusos), isTrue);
+      expect(lida, isNotNull);
+      expect(lida?.nrNivel, 2);
+      expect(lida?.qtMovimento, 4);
+      expect(lida?.listaParafuso, <int>[0, 2, 5, 7]);
+      expect(lida?.listaIdPlacaAtiva, <int>[0, 1, 2]);
+
+      await repositorio.apagarPartidaParafusos();
+
+      expect(repositorio.lerPartidaParafusos(), isNull);
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaParafusos), isFalse);
+    });
+
     test('descarta JSON corrompido, versão antiga ou dimensões inválidas', () async {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria(
         <String, String>{
@@ -230,6 +258,7 @@ void main() {
           Chaves.partidaBlocos: '{"versao": 1, "lista_celula": [0], "lista_peca": [], "vl_pontuacao": 10}',
           Chaves.partidaLigaCores: '{"versao": 1, "nr_nivel": 0, "qt_lado": 5, "mapa_caminho": {}}',
           Chaves.partidaEstacionamento: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "qt_meta": 4, "lista_veiculo": []}',
+          Chaves.partidaParafusos: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "lista_parafuso": [], "lista_id_placa_ativa": []}',
         },
       );
 
@@ -241,6 +270,7 @@ void main() {
       expect(repositorio.lerPartidaBlocos(), isNull);
       expect(repositorio.lerPartidaLigaCores(), isNull);
       expect(repositorio.lerPartidaEstacionamento(), isNull);
+      expect(repositorio.lerPartidaParafusos(), isNull);
     });
   });
 }

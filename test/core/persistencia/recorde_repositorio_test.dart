@@ -248,5 +248,31 @@ void main() {
       );
       expect(repositorio.lerRecordeEstacionamento().qtNivelConcluido, 6);
     });
+
+    test('salva apenas o maior nível concluído no Parafusos', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeParafusos().qtNivelConcluido, 0);
+
+      await repositorio.salvarRecordeParafusos(
+        const RecordeParafusos(
+          qtNivelConcluido: 3,
+        ),
+      );
+      await repositorio.salvarRecordeParafusos(
+        const RecordeParafusos(
+          qtNivelConcluido: 1,
+        ),
+      );
+      expect(repositorio.lerRecordeParafusos().qtNivelConcluido, 3);
+
+      await repositorio.salvarRecordeParafusos(
+        const RecordeParafusos(
+          qtNivelConcluido: 7,
+        ),
+      );
+      expect(repositorio.lerRecordeParafusos().qtNivelConcluido, 7);
+    });
   });
 }
