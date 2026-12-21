@@ -44,6 +44,34 @@ void main() {
       expect(BlocosRegras.verificarPecaCabe(listaCelula, pecaLinha, 0, 5), isFalse);
     });
 
+    test('ajusta encaixe centralizando, respeitando bordas e cobrindo célula tocada', () {
+      final List<int> listaCelula = BlocosRegras.criarTabuleiroVazio();
+      final PecaBloco pecaQuadradoGrande = BlocosRegras.criarPeca(BlocosRegras.listaFormato[8], 0);
+      final PosicaoBloco? origemCentro = BlocosRegras.buscarMelhorOrigemEncaixe(listaCelula, pecaQuadradoGrande, 4, 4);
+
+      expect(origemCentro?.nrLinha, 3);
+      expect(origemCentro?.nrColuna, 3);
+
+      final PosicaoBloco? origemBorda = BlocosRegras.buscarMelhorOrigemEncaixe(listaCelula, pecaQuadradoGrande, 7, 7);
+
+      expect(origemBorda?.nrLinha, 5);
+      expect(origemBorda?.nrColuna, 5);
+
+      listaCelula[0] = 1;
+      listaCelula[1] = 1;
+      listaCelula[8] = 1;
+      final PecaBloco pecaLinha = BlocosRegras.criarPeca(BlocosRegras.listaFormato[3], 2);
+      final PosicaoBloco? origemAjustada = BlocosRegras.buscarMelhorOrigemEncaixe(listaCelula, pecaLinha, 0, 4);
+
+      expect(origemAjustada?.nrLinha, 0);
+      expect(origemAjustada?.nrColuna, 3);
+
+      listaCelula[2] = 1;
+      listaCelula[3] = 1;
+      listaCelula[4] = 1;
+      expect(BlocosRegras.buscarMelhorOrigemEncaixe(listaCelula, pecaLinha, 0, 3), isNull);
+    });
+
     test('limpa linha e coluna simultaneamente e aplica pontuação quadrática', () {
       final List<int> listaCelula = BlocosRegras.criarTabuleiroVazio();
 

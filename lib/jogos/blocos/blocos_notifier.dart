@@ -80,13 +80,15 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
       return;
     }
 
-    if (!BlocosRegras.verificarPecaCabe(state.listaCelula, peca, origem.nrLinha, origem.nrColuna)) {
+    final PosicaoBloco? origemAjustada = BlocosRegras.buscarMelhorOrigemEncaixe(state.listaCelula, peca, origem.nrLinha, origem.nrColuna);
+
+    if (origemAjustada == null) {
       ref.read(vibracaoProvider).vibrarLeve();
       state = state.copyWith(dsMensagem: 'Essa peça não cabe nessa posição');
       return;
     }
 
-    final ResultadoEncaixeBlocos resultado = BlocosRegras.encaixarPeca(state.listaCelula, peca, origem.nrLinha, origem.nrColuna);
+    final ResultadoEncaixeBlocos resultado = BlocosRegras.encaixarPeca(state.listaCelula, peca, origemAjustada.nrLinha, origemAjustada.nrColuna);
     List<PecaBloco?> listaPecaNova = List<PecaBloco?>.from(state.listaPeca);
     listaPecaNova[indiceSelecionado] = null;
 

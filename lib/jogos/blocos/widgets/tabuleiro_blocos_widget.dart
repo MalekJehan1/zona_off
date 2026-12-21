@@ -118,8 +118,12 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
   Widget _montarGrade(BuildContext context, double vlTamanhoTotal) {
     final PecaBloco? peca = widget.pecaSelecionada;
     final PosicaoBloco? origem = _origemPrevia;
-    final Set<int> listaIndicePrevia = (peca != null && origem != null)
-        ? BlocosRegras.calcularIndicesPrevia(widget.listaCelula, peca, origem.nrLinha, origem.nrColuna)
+    final PosicaoBloco? origemAjustada = (peca != null && origem != null)
+        ? BlocosRegras.buscarMelhorOrigemEncaixe(widget.listaCelula, peca, origem.nrLinha, origem.nrColuna)
+        : null;
+
+    final Set<int> listaIndicePrevia = (peca != null && origemAjustada != null)
+        ? BlocosRegras.calcularIndicesPrevia(widget.listaCelula, peca, origemAjustada.nrLinha, origemAjustada.nrColuna)
         : <int>{};
 
     return GestureDetector(

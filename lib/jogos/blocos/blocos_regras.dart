@@ -176,6 +176,40 @@ class BlocosRegras {
     return listaIndice;
   }
 
+  static PosicaoBloco? buscarMelhorOrigemEncaixe(List<int> listaCelula, PecaBloco peca, int nrLinhaAlvo, int nrColunaAlvo) {
+    final int nrLinhaCentral = (nrLinhaAlvo - (peca.qtAltura - 1) ~/ 2).clamp(0, qtLado - peca.qtAltura);
+    final int nrColunaCentral = (nrColunaAlvo - (peca.qtLargura - 1) ~/ 2).clamp(0, qtLado - peca.qtLargura);
+
+    if (verificarPecaCabe(listaCelula, peca, nrLinhaCentral, nrColunaCentral)) {
+      return PosicaoBloco(nrLinha: nrLinhaCentral, nrColuna: nrColunaCentral);
+    }
+
+    if (verificarPecaCabe(listaCelula, peca, nrLinhaAlvo, nrColunaAlvo)) {
+      return PosicaoBloco(nrLinha: nrLinhaAlvo, nrColuna: nrColunaAlvo);
+    }
+
+    PosicaoBloco? melhorOrigem;
+    int vlMenorDistancia = qtTotalCelula;
+
+    for (final PosicaoBloco deslocamento in peca.listaPosicao) {
+      final int nrLinhaOrigem = nrLinhaAlvo - deslocamento.nrLinha;
+      final int nrColunaOrigem = nrColunaAlvo - deslocamento.nrColuna;
+
+      if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
+        continue;
+      }
+
+      final int vlDistancia = (nrLinhaOrigem - nrLinhaCentral).abs() + (nrColunaOrigem - nrColunaCentral).abs();
+
+      if (vlDistancia < vlMenorDistancia) {
+        vlMenorDistancia = vlDistancia;
+        melhorOrigem = PosicaoBloco(nrLinha: nrLinhaOrigem, nrColuna: nrColunaOrigem);
+      }
+    }
+
+    return melhorOrigem;
+  }
+
   static ResultadoEncaixeBlocos encaixarPeca(List<int> listaCelula, PecaBloco peca, int nrLinhaOrigem, int nrColunaOrigem) {
     if (!verificarPecaCabe(listaCelula, peca, nrLinhaOrigem, nrColunaOrigem)) {
       return ResultadoEncaixeBlocos(listaCelula: List<int>.from(listaCelula), vlPontuacaoGanha: 0, qtLinhaLimpa: 0);

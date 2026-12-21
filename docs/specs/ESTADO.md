@@ -10,6 +10,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-20 | P | blocos | ajuste de encaixe inteligente (centraliza, prende nas bordas e cobre célula tocada); 55 testes passando |
 | 2026-12-20 | G | quebra-tijolos | Fases 1 e 2 implementadas (`flame 1.38.2`); 54 testes passando (pendente validação manual no aparelho) |
 | 2026-12-20 | G | quebra-tijolos | Fase 1 implementada (`flame 1.38.2`); 54 testes passando |
 | 2026-12-20 | G | quebra-tijolos | spec aprovada (Opção B: `flame`); iniciando Fase 1 |
