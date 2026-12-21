@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar **Fase 3** de `docs/specs/2026-12-21-retomar-partida/spec.md` (selo `CONTINUAR` no Hub e atualização ao voltar).
+- **Próxima ação:** iniciar **Etapa 3 — Sons (G)** do `docs/specs/2026-12-21-plano-v4/plano.md` (pesquisa + spec).
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | retomar-partida | Fase 3 implementada (selo `CONTINUAR` no Hub + refresh ao voltar) — spec concluída; 65 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | retomar-partida | Fase 2 implementada (persistência nos 5 notifiers: Desliza, 2048, Sudoku, Blocos, Liga Cores); 65 testes passando |
 | 2026-12-21 | G | retomar-partida | Fase 1 implementada (`PartidaRepositorio`, `apagar`, helpers `LeitorJson`, 5 chaves); 65 testes passando |
 | 2026-12-21 | G | retomar-partida | pesquisa + spec aprovadas (5 jogos, gravação por jogada, selo `CONTINUAR`); iniciando Fase 1 |

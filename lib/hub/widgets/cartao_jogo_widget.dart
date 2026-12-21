@@ -6,8 +6,15 @@ class CartaoJogoWidget extends StatelessWidget {
   final VoidCallback? onTap;
   final JogoInfo jogo;
   final String dsRecorde;
+  final bool possuiPartidaSalva;
 
-  const CartaoJogoWidget({super.key, required this.onTap, required this.jogo, required this.dsRecorde});
+  const CartaoJogoWidget({
+    super.key,
+    required this.onTap,
+    required this.jogo,
+    required this.dsRecorde,
+    this.possuiPartidaSalva = false,
+  });
 
   void _acionarToque() {
     if (!jogo.disponivel || onTap == null) {
@@ -15,6 +22,32 @@ class CartaoJogoWidget extends StatelessWidget {
     }
 
     onTap!();
+  }
+
+  Widget _montarSelo(ThemeData tema, String dsTexto, Color corFundo, Color corTexto) {
+    return Positioned(
+      top: 8.0,
+      right: 8.0,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 7.0,
+          vertical: 3.0,
+        ),
+        decoration: BoxDecoration(
+          color: corFundo,
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: Text(
+          dsTexto,
+          style: tema.textTheme.bodySmall?.copyWith(
+            color: corTexto,
+            fontSize: 9.0,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 0.5,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -62,25 +95,18 @@ class CartaoJogoWidget extends StatelessWidget {
                     ),
                     Center(child: jogo.construtorMiniatura(context)),
                     if (!jogo.disponivel)
-                      Positioned(
-                        top: 8.0,
-                        right: 8.0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7.0,
-                            vertical: 3.0,
-                          ),
-                          decoration: BoxDecoration(color: cores.usaNeon ? cores.corMagenta : cores.corTinta, borderRadius: BorderRadius.circular(8.0)),
-                          child: Text(
-                            'EM BREVE',
-                            style: tema.textTheme.bodySmall?.copyWith(
-                              color: cores.corTextoSobreDestaque,
-                              fontSize: 9.0,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                        ),
+                      _montarSelo(
+                        tema,
+                        'EM BREVE',
+                        cores.usaNeon ? cores.corMagenta : cores.corTinta,
+                        cores.corTextoSobreDestaque,
+                      )
+                    else if (possuiPartidaSalva)
+                      _montarSelo(
+                        tema,
+                        'CONTINUAR',
+                        cores.usaNeon ? cores.corCiano : cores.corMenta,
+                        cores.usaNeon ? cores.corFundo : cores.corTextoSobreDestaque,
                       ),
                   ],
                 ),

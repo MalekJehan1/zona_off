@@ -32,6 +32,7 @@ class JogoInfo {
   final WidgetBuilder construtorMiniatura;
   final List<Color> Function(CoresJogo cores) buscarCoresCartao;
   final String Function(RecordeRepositorio repositorio) formatarRecorde;
+  final String? dsChavePartida;
 
   const JogoInfo({
     required this.idJogo,
@@ -44,5 +45,6 @@ class JogoInfo {
     required this.buscarCoresCartao,
     required this.formatarRecorde,
     this.construtorPagina,
+    this.dsChavePartida,
   });
 }

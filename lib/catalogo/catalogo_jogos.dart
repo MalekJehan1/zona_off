@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zona_off/catalogo/jogo_info.dart';
+import 'package:zona_off/core/persistencia/chaves.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_2048_widget.dart';
@@ -116,6 +117,7 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     construtorMiniatura: (BuildContext context) => const MiniaturaDeslizaWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoDeslizaInicio, cores.corCartaoDeslizaFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeDesliza(repositorio),
+    dsChavePartida: Chaves.partidaDesliza,
   ),
   JogoInfo(
     idJogo: 'jogo_2048',
@@ -128,6 +130,7 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     construtorMiniatura: (BuildContext context) => const Miniatura2048Widget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartao2048Inicio, cores.corCartao2048Fim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecorde2048(repositorio),
+    dsChavePartida: Chaves.partida2048,
   ),
   JogoInfo(
     idJogo: 'sudoku',
@@ -140,6 +143,7 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     construtorMiniatura: (BuildContext context) => const MiniaturaSudokuWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoSudokuInicio, cores.corCartaoSudokuFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeSudoku(repositorio),
+    dsChavePartida: Chaves.partidaSudoku,
   ),
   JogoInfo(
     idJogo: 'jogo_da_velha',
@@ -188,6 +192,7 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     construtorMiniatura: (BuildContext context) => const MiniaturaBlocosWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoBlocosInicio, cores.corCartaoBlocosFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeBlocos(repositorio),
+    dsChavePartida: Chaves.partidaBlocos,
   ),
   JogoInfo(
     idJogo: 'liga_cores',
@@ -200,6 +205,7 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     construtorMiniatura: (BuildContext context) => const MiniaturaLigaCoresWidget(),
     buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoLigaCoresInicio, cores.corCartaoLigaCoresFim],
     formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeLigaCores(repositorio),
+    dsChavePartida: Chaves.partidaLigaCores,
   ),
   JogoInfo(
     idJogo: 'cobrinha',

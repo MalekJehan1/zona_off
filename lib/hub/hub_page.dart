@@ -5,6 +5,7 @@ import 'package:zona_off/catalogo/catalogo_jogos.dart';
 import 'package:zona_off/catalogo/jogo_info.dart';
 import 'package:zona_off/core/componentes/pilula_info.dart';
 import 'package:zona_off/core/componentes/seletor_opcao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/core/rotas/rotas.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
@@ -28,12 +29,28 @@ class HubPage extends ConsumerWidget {
     ref.read(hubProvider.notifier).selecionarCategoria(categoria);
   }
 
-  void _abrirJogo(BuildContext context, JogoInfo jogo) {
+  Future<void> _abrirJogo(BuildContext context, WidgetRef ref, JogoInfo jogo) async {
     if (!jogo.disponivel) {
       return;
     }
 
-    context.push(RotasApp.montarRotaJogo(jogo.idJogo));
+    await context.push(RotasApp.montarRotaJogo(jogo.idJogo));
+
+    if (!context.mounted) {
+      return;
+    }
+
+    ref.read(hubProvider.notifier).recarregarRecordes();
+  }
+
+  bool _verificarPartidaSalva(PartidaRepositorio partidaRepositorio, JogoInfo jogo) {
+    final String? dsChavePartida = jogo.dsChavePartida;
+
+    if (dsChavePartida == null) {
+      return false;
+    }
+
+    return partidaRepositorio.verificarPartidaSalva(dsChavePartida);
   }
 
   List<JogoInfo> _filtrarJogos(CategoriaJogo categoria) {
@@ -58,6 +75,7 @@ class HubPage extends ConsumerWidget {
     final CoresJogo cores = tema.extension<CoresJogo>()!;
     final HubEstado estado = ref.watch(hubProvider);
     final RecordeRepositorio repositorio = ref.watch(recordeRepositorioProvider);
+    final PartidaRepositorio partidaRepositorio = ref.watch(partidaRepositorioProvider);
     final DateTime dtAgora = DateTime.now();
     final List<JogoInfo> listaDisponivel = listarJogosDisponiveis();
     final int indiceDesafio = HubRegras.escolherIndiceDesafioDoDia(dtAgora, listaDisponivel.length);
@@ -122,7 +140,10 @@ class HubPage extends ConsumerWidget {
                 const SizedBox(
                   height: 16.0,
                 ),
-                CartaoDesafioWidget(onJogar: () => _abrirJogo(context, jogoDesafio), jogo: jogoDesafio),
+                CartaoDesafioWidget(
+                  onJogar: () => _abrirJogo(context, ref, jogoDesafio),
+                  jogo: jogoDesafio,
+                ),
                 const SizedBox(
                   height: 16.0,
                 ),
@@ -149,7 +170,12 @@ class HubPage extends ConsumerWidget {
               delegate: SliverChildBuilderDelegate((BuildContext context, int indice) {
                 final JogoInfo jogo = listaFiltrada[indice];
 
-                return CartaoJogoWidget(onTap: () => _abrirJogo(context, jogo), jogo: jogo, dsRecorde: jogo.formatarRecorde(repositorio));
+                return CartaoJogoWidget(
+                  onTap: () => _abrirJogo(context, ref, jogo),
+                  jogo: jogo,
+                  dsRecorde: jogo.formatarRecorde(repositorio),
+                  possuiPartidaSalva: _verificarPartidaSalva(partidaRepositorio, jogo),
+                );
               }, childCount: listaFiltrada.length),
             ),
           ),

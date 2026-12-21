@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: e49487c
@@ -175,10 +175,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z8.
 - Entrega: cartão do Hub exibe `CONTINUAR` nos dois temas para jogos com partida salva e atualiza ao voltar da partida.
 - Arquivos: `jogo_info.dart`, `catalogo_jogos.dart`, `cartao_jogo_widget.dart`, `hub_page.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] fazer uma jogada em um dos 5 jogos, voltar ao Hub e ver o selo `CONTINUAR` aparecer imediatamente (claro e escuro) — R-09, R-10
   - [ ] reiniciar ou finalizar a partida, voltar ao Hub e confirmar que o selo desaparece — R-02, R-10
