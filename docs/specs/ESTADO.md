@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** pesquisar e especificar **Etapa 5 — Ícone e splash** (`docs/specs/2026-12-21-plano-v4/plano.md`) — todos os **15/15 jogos** da v4 já estão implementados — usando diálogo (`ask_question`) para todas as decisões (aprendido #3).
+- **Próxima ação:** validação manual no aparelho (jogos + ícone/splash claro e escuro) ou resolver as dívidas pequenas abaixo. **Etapa 6 (publicação)** só inicia com pedido explícito.
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento`, `parafusos`, `hexagonos`, `labirinto-veloz` e `pula-degraus` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,8 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | M | icone-e-splash | implementada: arte original 2×2 (`#7C5DFF`), `flutter_launcher_icons 0.14.4` + `flutter_native_splash 2.4.4` gerando ícones Android/iOS (adaptativo + sem alpha no iOS) e splash claro (`#FFF8F1`) / escuro (`#0B0920`) + Android 12; analyze limpo e 103 testes passando (pendente validação manual no aparelho) |
+| 2026-12-21 | M | icone-e-splash | spec aprovada via diálogo (grade 2×2 estilo Brinquedo `#7B5CFF`, splash claro `#FFF8F1` / escuro `#0B0920`, dev deps `flutter_launcher_icons` + `flutter_native_splash`) |
 | 2026-12-21 | G | pula-degraus | Fase 2 implementada (`PulaDegrausJogo` em `flame` com raposinha, 4 tipos de degrau, partículas de quebra, *wrap-around*, estado/notifier com `SomServico`, tela, miniatura e catálogo — 15/15 jogos ativos!) — spec concluída; 103 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | pula-degraus | Fase 1 implementada (física normalizada, degraus fixo/móvel/frágil/mola, *wrap-around*, colisão contínua, tema e `recorde.pula_degraus`); 103 testes passando |
 | 2026-12-21 | G | pula-degraus | pesquisa + spec aprovadas via diálogo (`flame`, arraste + teclado, degraus fixo/móvel/frágil/mola, *wrap-around*, `recorde.pula_degraus`, sons); iniciando Fase 1 |

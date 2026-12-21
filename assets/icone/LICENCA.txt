@@ -1,0 +1,6 @@
+Ícone e logo de splash do app Zona Off
+
+Origem: arte original criada especificamente para o projeto Zona Off (sem uso de marcas, logotipos ou assets de terceiros).
+Arquivos:
+- icone_zona_off.png (ícone principal 1024x1024)
+- icone_foreground.png (camada frontal com margem segura para adaptive icon e splash)
