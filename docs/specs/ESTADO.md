@@ -5,8 +5,8 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-hexagonos/spec.md` (estado, notifier com `SomServico` e `PartidaRepositorio`, widgets hexagonais com arraste direto/toque e prévia, tela, miniatura e catálogo).
-- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento` e `parafusos` (+ smoke rápido pós-R2 em 2–3 jogos).
+- **Próxima ação:** pesquisar e especificar **Etapa 4.4 — Labirinto Veloz** (`docs/specs/2026-12-21-plano-v4/plano.md`).
+- Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha`, `quebra-tijolos`, `retomar-partida`, `sons`, `estacionamento`, `parafusos` e `hexagonos` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
   - 1 achado R3 em `test/core/persistencia/ajustes_repositorio_test.dart:38` (linha vazia após atribuição multilinha).
@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | hexagonos | Fase 2 implementada (estado, notifier com `SomServico` e `PartidaRepositorio`, tabuleiro/área de arraste hexagonais com prévia, `BandejaPecas` extraído para `core/componentes/` por Z9 e reutilizado em Blocos, tela, miniatura e catálogo) — spec concluída; 90 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | G | hexagonos | Fase 1 implementada (grade axial 61 células com `cube round`, 18 polihexes, limpeza nos 3 eixos, `verificarPartidaValida`, tema, `recorde.hexagonos` e `partida.hexagonos`); 90 testes passando |
 | 2026-12-21 | G | hexagonos | pesquisa + spec aprovadas (Opção A: polihexes em grade raio 4 com 61 células e 3 eixos, arraste + toque, `partida.hexagonos`, `SomServico`); iniciando Fase 1 |
 | 2026-12-21 | G | parafusos | Fase 2 implementada (estado, notifier com `SomServico` e `PartidaRepositorio`, tabuleiro em camadas com queda animada, tela, miniatura e catálogo; `verificarPartidaValida` extraído para `ParafusosRegras`) — spec concluída; 82 testes passando (pendente validação manual no aparelho) |

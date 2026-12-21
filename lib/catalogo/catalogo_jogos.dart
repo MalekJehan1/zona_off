@@ -9,6 +9,7 @@ import 'package:zona_off/hub/miniaturas/miniatura_cobrinha_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_estacionamento_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_hexagonos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_parafusos_widget.dart';
@@ -21,6 +22,7 @@ import 'package:zona_off/jogos/cobrinha/cobrinha_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
 import 'package:zona_off/jogos/estacionamento/estacionamento_page.dart';
+import 'package:zona_off/jogos/hexagonos/hexagonos_page.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
@@ -113,6 +115,12 @@ String _formatarRecordeParafusos(RecordeRepositorio repositorio) {
   final int nrNivelAtual = recorde.qtNivelConcluido + 1;
 
   return 'Nível $nrNivelAtual';
+}
+
+String _formatarRecordeHexagonos(RecordeRepositorio repositorio) {
+  final RecordeHexagonos recorde = repositorio.lerRecordeHexagonos();
+
+  return 'Recorde: ${recorde.vlPontuacao} pts';
 }
 
 String _formatarEmBreve(RecordeRepositorio repositorio) {
@@ -282,12 +290,12 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Combine peças em grade hexagonal',
     dsEmoji: '🔷',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(
-      dsEmoji: '🔷',
-    ),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const HexagonosPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaHexagonosWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoHexagonosInicio, cores.corCartaoHexagonosFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeHexagonos(repositorio),
+    dsChavePartida: Chaves.partidaHexagonos,
   ),
   JogoInfo(
     idJogo: 'quebra_tijolos',

@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: 7bd366a
@@ -37,7 +37,7 @@ Entregar o jogo **Hexágonos** como o terceiro jogo novo da v4, saindo de "Em br
 - Rotação manual de peças.
 - Power-ups, bombas, vidas ou temporizador.
 - Fusão numérica / *match-3* por cor (Opção B descartada na pesquisa).
-- Refatoração dos widgets de `lib/jogos/blocos/` (evita risco de regressão no jogo existente; Z8).
+- Refatoração da lógica/arraste de `lib/jogos/blocos/` (apenas o componente visual repetido da bandeja foi extraído para `lib/core/componentes/bandeja_pecas.dart` para cumprir Z9).
 - Jogos 4.4 e 4.5 da v4.
 
 ## 4. Decisões
@@ -99,7 +99,9 @@ Sem migração de chaves existentes nem alteração de `versao_dados`.
 | `lib/jogos/hexagonos/hexagonos_estado.dart` | criar | estado imutável (`listaCelula`, `listaPeca`, `listaIndiceLimpando`, `indiceSelecionado`, `vlPontuacao`, `vlRecorde`, `dsMensagem`, `animandoSaida`, `fimDeJogo`, `novoRecorde`) | `blocos_estado.dart` |
 | `lib/jogos/hexagonos/hexagonos_notifier.dart` | criar | Notifier `.autoDispose` orquestrando seleção, encaixe por arraste/toque, destaque (`280 ms`) + saída (`240 ms`), `SomServico`, `Vibracao`, `RecordeRepositorio`, `PartidaRepositorio` e sequência diária | `blocos_notifier.dart` |
 | `lib/jogos/hexagonos/widgets/tabuleiro_hexagonos_widget.dart` | criar | renderização `CustomPaint` da grade hexagonal de 61 células nos dois temas, prévia de encaixe/limpeza e animação de saída | `tabuleiro_blocos_widget.dart` |
-| `lib/jogos/hexagonos/widgets/bandeja_hexagonos_widget.dart` | criar | bandeja com as 3 peças hexagonais, seleção e gatilho de arraste | `bandeja_pecas_widget.dart` |
+| `lib/core/componentes/bandeja_pecas.dart` | criar | bandeja/slots compartilhada entre `Blocos` e `Hexágonos` (Z9) | `bandeja_pecas_widget.dart` |
+| `lib/jogos/blocos/widgets/bandeja_pecas_widget.dart` | editar | reutilizar `BandejaPecas` mantendo apenas o desenho quadrado das peças de `Blocos` | `bandeja_pecas.dart` |
+| `lib/jogos/hexagonos/widgets/bandeja_hexagonos_widget.dart` | criar | reutilizar `BandejaPecas` com desenho hexagonal das 3 peças | `bandeja_pecas.dart` |
 | `lib/jogos/hexagonos/widgets/area_jogo_hexagonos_widget.dart` | criar | coordenação de arraste direto com peça flutuante acima do dedo, conversão para célula axial, prévia ao vivo e toque | `area_jogo_blocos_widget.dart` |
 | `lib/jogos/hexagonos/hexagonos_page.dart` | criar | tela usando `CabecalhoJogo`, `PilulaInfo`, `BotaoJogo` (`Reiniciar`) e `DialogoResultado` | `blocos_page.dart` |
 | `lib/hub/miniaturas/miniatura_hexagonos_widget.dart` | criar | miniatura 68×68 com agrupamento de hexágonos coloridos nos dois temas | `miniatura_parafusos_widget.dart` |
@@ -126,10 +128,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
 - Entrega: Hexágonos jogável de ponta a ponta com arraste direto e toque, prévia instantânea, animação de limpeza nos 3 eixos, sons, retomada automática com selo `CONTINUAR`, miniatura e recorde.
 - Arquivos: `hexagonos_estado.dart`, `hexagonos_notifier.dart`, `widgets/tabuleiro_hexagonos_widget.dart`, `widgets/bandeja_hexagonos_widget.dart`, `widgets/area_jogo_hexagonos_widget.dart`, `hexagonos_page.dart`, `miniatura_hexagonos_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Lógica) e conferir miniatura nos modos claro e escuro — R-12
   - [ ] arrastar peças da bandeja com prévia ao vivo e também testar toque na peça + toque na célula — R-09
