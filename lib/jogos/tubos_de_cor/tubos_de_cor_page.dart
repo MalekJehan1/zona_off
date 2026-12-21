@@ -65,7 +65,12 @@ class TubosDeCorPage extends ConsumerWidget {
           dsTitulo: 'Nível concluído!',
           dsSubtitulo: 'Nível ${estado.nrNivel}',
           dsBotaoPrincipal: 'Próximo nível',
-          listaEstatistica: <EstatisticaResultado>[EstatisticaResultado(dsRotulo: 'Movimentos', dsValor: '${estado.qtMovimento}')],
+          listaEstatistica: <EstatisticaResultado>[
+            EstatisticaResultado(
+              dsRotulo: 'Movimentos',
+              dsValor: '${estado.qtMovimento}',
+            ),
+          ],
         );
       },
     );
@@ -84,7 +89,11 @@ class TubosDeCorPage extends ConsumerWidget {
 
     for (int indice = indiceInicio; indice < indiceFim; indice++) {
       if (indice > indiceInicio) {
-        listaFilho.add(SizedBox(width: vlEspaco));
+        listaFilho.add(
+          SizedBox(
+            width: vlEspaco,
+          ),
+        );
       }
 
       listaFilho.add(
@@ -98,7 +107,10 @@ class TubosDeCorPage extends ConsumerWidget {
       );
     }
 
-    return Row(mainAxisAlignment: MainAxisAlignment.center, children: listaFilho);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: listaFilho,
+    );
   }
 
   Widget _montarGradeTubos(BuildContext context, WidgetRef ref, TubosDeCorEstado estado) {
@@ -120,7 +132,9 @@ class TubosDeCorPage extends ConsumerWidget {
             children: <Widget>[
               _montarLinhaTubos(ref, estado, 0, qtPrimeiraLinha, vlLarguraTubo, vlAlturaTubo, vlEspaco),
               if (duasLinhas) ...<Widget>[
-                const SizedBox(height: 24.0),
+                const SizedBox(
+                  height: 24.0,
+                ),
                 _montarLinhaTubos(ref, estado, qtPrimeiraLinha, qtTubo, vlLarguraTubo, vlAlturaTubo, vlEspaco),
               ],
             ],
@@ -155,24 +169,37 @@ class TubosDeCorPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Tubos de Cor',
-                  acaoDireita: PilulaInfo(dsTexto: 'Nível ${estado.nrNivel}'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: 'Nível ${estado.nrNivel}',
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    PilulaInfo(dsTexto: '${estado.qtMovimento} mov'),
-                    PilulaInfo(dsTexto: '${estado.listaTubo.length - TubosDeCorRegras.qtTuboVazio} cores', icone: Icons.science_rounded),
+                    PilulaInfo(
+                      dsTexto: '${estado.qtMovimento} mov',
+                    ),
+                    PilulaInfo(
+                      dsTexto: '${estado.listaTubo.length - TubosDeCorRegras.qtTuboVazio} cores',
+                      icone: Icons.science_rounded,
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 Text(
                   dsMensagem,
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: estado.travado ? cores.corCoral : cores.corTintaSuave),
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 CartaoTabuleiro(child: _montarGradeTubos(context, ref, estado)),
-                const SizedBox(height: 18.0),
+                const SizedBox(
+                  height: 18.0,
+                ),
                 Row(
                   children: <Widget>[
                     Expanded(
@@ -184,7 +211,9 @@ class TubosDeCorPage extends ConsumerWidget {
                         expandido: true,
                       ),
                     ),
-                    const SizedBox(width: 12.0),
+                    const SizedBox(
+                      width: 12.0,
+                    ),
                     Expanded(
                       child: BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Reiniciar', icone: Icons.refresh_rounded, expandido: true),
                     ),

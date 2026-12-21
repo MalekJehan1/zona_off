@@ -30,7 +30,13 @@ void main() {
 
           expect(SudokuRegras.contarCasasDadas(partida.listaDada), qtEsperada);
           expect(SudokuRegras.verificarResolvido(partida.listaSolucao), isTrue);
-          expect(SudokuGerador.contarSolucoes(partida.listaDada, vlLimite: 2), 1);
+          expect(
+            SudokuGerador.contarSolucoes(
+              partida.listaDada,
+              vlLimite: 2,
+            ),
+            1,
+          );
         }
       }
     });

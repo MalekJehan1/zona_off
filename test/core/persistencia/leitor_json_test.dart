@@ -23,27 +23,90 @@ void main() {
       expect(LeitorJson.lerInt(mapa, 'inteiro'), 42);
       expect(LeitorJson.lerInt(mapa, 'decimal'), 7);
       expect(LeitorJson.lerInt(mapa, 'texto'), 15);
-      expect(LeitorJson.lerInt(mapa, 'invalido', vlPadrao: 9), 9);
-      expect(LeitorJson.lerInt(mapa, 'ausente', vlPadrao: 5), 5);
+      expect(
+        LeitorJson.lerInt(
+          mapa,
+          'invalido',
+          vlPadrao: 9,
+        ),
+        9,
+      );
+      expect(
+        LeitorJson.lerInt(
+          mapa,
+          'ausente',
+          vlPadrao: 5,
+        ),
+        5,
+      );
     });
 
     test('lerBool trata bool, string e valor ausente', () {
       final Map<String, dynamic> mapa = <String, dynamic>{'ativo': true, 'inativo': false, 'textoSim': 'true', 'textoNao': 'false', 'invalido': 123};
 
       expect(LeitorJson.lerBool(mapa, 'ativo'), isTrue);
-      expect(LeitorJson.lerBool(mapa, 'inativo', padrao: true), isFalse);
+      expect(
+        LeitorJson.lerBool(
+          mapa,
+          'inativo',
+          padrao: true,
+        ),
+        isFalse,
+      );
       expect(LeitorJson.lerBool(mapa, 'textoSim'), isTrue);
-      expect(LeitorJson.lerBool(mapa, 'textoNao', padrao: true), isFalse);
-      expect(LeitorJson.lerBool(mapa, 'invalido', padrao: true), isTrue);
-      expect(LeitorJson.lerBool(mapa, 'ausente', padrao: true), isTrue);
+      expect(
+        LeitorJson.lerBool(
+          mapa,
+          'textoNao',
+          padrao: true,
+        ),
+        isFalse,
+      );
+      expect(
+        LeitorJson.lerBool(
+          mapa,
+          'invalido',
+          padrao: true,
+        ),
+        isTrue,
+      );
+      expect(
+        LeitorJson.lerBool(
+          mapa,
+          'ausente',
+          padrao: true,
+        ),
+        isTrue,
+      );
     });
 
     test('lerString retorna string ou padrão quando tipo diverge', () {
       final Map<String, dynamic> mapa = <String, dynamic>{'nome': 'claro', 'numero': 10};
 
-      expect(LeitorJson.lerString(mapa, 'nome', dsPadrao: 'sistema'), 'claro');
-      expect(LeitorJson.lerString(mapa, 'numero', dsPadrao: 'sistema'), 'sistema');
-      expect(LeitorJson.lerString(mapa, 'ausente', dsPadrao: 'sistema'), 'sistema');
+      expect(
+        LeitorJson.lerString(
+          mapa,
+          'nome',
+          dsPadrao: 'sistema',
+        ),
+        'claro',
+      );
+      expect(
+        LeitorJson.lerString(
+          mapa,
+          'numero',
+          dsPadrao: 'sistema',
+        ),
+        'sistema',
+      );
+      expect(
+        LeitorJson.lerString(
+          mapa,
+          'ausente',
+          dsPadrao: 'sistema',
+        ),
+        'sistema',
+      );
     });
   });
 }

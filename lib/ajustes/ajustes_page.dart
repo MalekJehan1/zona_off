@@ -29,8 +29,13 @@ class AjustesPage extends ConsumerWidget {
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12.0),
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
+      margin: const EdgeInsets.only(
+        bottom: 12.0,
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14.0,
+        vertical: 14.0,
+      ),
       decoration: BoxDecoration(
         color: cores.corSuperficie,
         borderRadius: BorderRadius.circular(16.0),
@@ -55,7 +60,10 @@ class AjustesPage extends ConsumerWidget {
       child: Container(
         width: 20.0,
         height: 20.0,
-        decoration: BoxDecoration(color: cores.corTextoSobreDestaque, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: cores.corTextoSobreDestaque,
+          shape: BoxShape.circle,
+        ),
       ),
     );
   }
@@ -74,22 +82,47 @@ class AjustesPage extends ConsumerWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Expanded(child: Text(dsTitulo, style: tema.textTheme.headlineMedium)),
-              const PilulaInfo(dsTexto: 'Offline', icone: Icons.airplanemode_active_rounded),
+              Expanded(
+                child: Text(
+                  dsTitulo,
+                  style: tema.textTheme.headlineMedium,
+                ),
+              ),
+              const PilulaInfo(
+                dsTexto: 'Offline',
+                icone: Icons.airplanemode_active_rounded,
+              ),
             ],
           ),
-          const SizedBox(height: 4.0),
-          Text('Preferências salvas no aparelho', style: tema.textTheme.bodySmall),
-          const SizedBox(height: 18.0),
+          const SizedBox(
+            height: 4.0,
+          ),
+          Text(
+            'Preferências salvas no aparelho',
+            style: tema.textTheme.bodySmall,
+          ),
+          const SizedBox(
+            height: 18.0,
+          ),
           _montarCartaoLinha(
             context,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('Aparência', style: tema.textTheme.titleMedium),
-                const SizedBox(height: 4.0),
-                Text('Claro: Brinquedo · Escuro: Neon', style: tema.textTheme.bodySmall),
-                const SizedBox(height: 12.0),
+                Text(
+                  'Aparência',
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(
+                  height: 4.0,
+                ),
+                Text(
+                  'Claro: Brinquedo · Escuro: Neon',
+                  style: tema.textTheme.bodySmall,
+                ),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 SeletorOpcao<String>(
                   onSelecionar: (String dsModo) => _alterarModoTema(ref, dsModo),
                   listaOpcao: _listaModoTema,
@@ -109,13 +142,23 @@ class AjustesPage extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text('Vibração', style: tema.textTheme.titleMedium),
-                        const SizedBox(height: 2.0),
-                        Text('Toque leve ao jogar e vencer', style: tema.textTheme.bodySmall),
+                        Text(
+                          'Vibração',
+                          style: tema.textTheme.titleMedium,
+                        ),
+                        const SizedBox(
+                          height: 2.0,
+                        ),
+                        Text(
+                          'Toque leve ao jogar e vencer',
+                          style: tema.textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12.0),
+                  const SizedBox(
+                    width: 12.0,
+                  ),
                   _montarInterruptor(context, estado.vibrar),
                 ],
               ),

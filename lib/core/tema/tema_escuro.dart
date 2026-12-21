@@ -20,12 +20,47 @@ ThemeData criarTemaEscuro() {
   );
 
   final TextTheme texto = TextTheme(
-    headlineMedium: TextStyle(fontFamily: 'Chakra Petch', fontSize: 24.0, fontWeight: FontWeight.w700, color: cores.corTinta, letterSpacing: 0.6, height: 1.1),
-    titleLarge: TextStyle(fontFamily: 'Chakra Petch', fontSize: 19.0, fontWeight: FontWeight.w700, color: cores.corTinta, letterSpacing: 0.5),
-    titleMedium: TextStyle(fontFamily: 'Chakra Petch', fontSize: 15.0, fontWeight: FontWeight.w600, color: cores.corTinta, letterSpacing: 0.5),
-    labelLarge: TextStyle(fontFamily: 'Chakra Petch', fontSize: 14.0, fontWeight: FontWeight.w700, color: cores.corTinta, letterSpacing: 0.8),
-    bodyMedium: TextStyle(fontFamily: 'Inter', fontSize: 14.0, fontWeight: FontWeight.w600, color: cores.corTinta),
-    bodySmall: TextStyle(fontFamily: 'Inter', fontSize: 12.0, fontWeight: FontWeight.w600, color: cores.corTintaSuave),
+    headlineMedium: TextStyle(
+      fontFamily: 'Chakra Petch',
+      fontSize: 24.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+      letterSpacing: 0.6,
+      height: 1.1,
+    ),
+    titleLarge: TextStyle(
+      fontFamily: 'Chakra Petch',
+      fontSize: 19.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+      letterSpacing: 0.5,
+    ),
+    titleMedium: TextStyle(
+      fontFamily: 'Chakra Petch',
+      fontSize: 15.0,
+      fontWeight: FontWeight.w600,
+      color: cores.corTinta,
+      letterSpacing: 0.5,
+    ),
+    labelLarge: TextStyle(
+      fontFamily: 'Chakra Petch',
+      fontSize: 14.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+      letterSpacing: 0.8,
+    ),
+    bodyMedium: TextStyle(
+      fontFamily: 'Inter',
+      fontSize: 14.0,
+      fontWeight: FontWeight.w600,
+      color: cores.corTinta,
+    ),
+    bodySmall: TextStyle(
+      fontFamily: 'Inter',
+      fontSize: 12.0,
+      fontWeight: FontWeight.w600,
+      color: cores.corTintaSuave,
+    ),
   );
 
   return ThemeData(

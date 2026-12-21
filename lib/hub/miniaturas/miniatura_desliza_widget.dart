@@ -11,7 +11,10 @@ class MiniaturaDeslizaWidget extends StatelessWidget {
     final CoresJogo cores = tema.extension<CoresJogo>()!;
 
     if (dsValor.isEmpty) {
-      return SizedBox(width: vlTamanhoCelula, height: vlTamanhoCelula);
+      return SizedBox(
+        width: vlTamanhoCelula,
+        height: vlTamanhoCelula,
+      );
     }
 
     return Container(
@@ -47,14 +50,18 @@ class MiniaturaDeslizaWidget extends StatelessWidget {
         final double vlMargemInferior = nrLinha < 2 ? 3.0 : 0.0;
 
         return Padding(
-          padding: EdgeInsets.only(bottom: vlMargemInferior),
+          padding: EdgeInsets.only(
+            bottom: vlMargemInferior,
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: List<Widget>.generate(listaLinha[nrLinha].length, (int nrColuna) {
               final double vlMargemDireita = nrColuna < 2 ? 3.0 : 0.0;
 
               return Padding(
-                padding: EdgeInsets.only(right: vlMargemDireita),
+                padding: EdgeInsets.only(
+                  right: vlMargemDireita,
+                ),
                 child: _montarPeca(context, listaLinha[nrLinha][nrColuna]),
               );
             }),

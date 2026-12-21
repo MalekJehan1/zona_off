@@ -10,14 +10,38 @@ void main() {
 
       expect(repositorio.lerRecordeDesliza(4), isNull);
 
-      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 120, qtSegundo: 90));
-      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 130, qtSegundo: 50));
+      await repositorio.salvarRecordeDesliza(
+        4,
+        const RecordeDesliza(
+          qtMovimento: 120,
+          qtSegundo: 90,
+        ),
+      );
+      await repositorio.salvarRecordeDesliza(
+        4,
+        const RecordeDesliza(
+          qtMovimento: 130,
+          qtSegundo: 50,
+        ),
+      );
       expect(repositorio.lerRecordeDesliza(4)?.qtMovimento, 120);
 
-      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 120, qtSegundo: 70));
+      await repositorio.salvarRecordeDesliza(
+        4,
+        const RecordeDesliza(
+          qtMovimento: 120,
+          qtSegundo: 70,
+        ),
+      );
       expect(repositorio.lerRecordeDesliza(4)?.qtSegundo, 70);
 
-      await repositorio.salvarRecordeDesliza(4, const RecordeDesliza(qtMovimento: 95, qtSegundo: 110));
+      await repositorio.salvarRecordeDesliza(
+        4,
+        const RecordeDesliza(
+          qtMovimento: 95,
+          qtSegundo: 110,
+        ),
+      );
       expect(repositorio.lerRecordeDesliza(4)?.qtMovimento, 95);
       expect(repositorio.lerRecordeDesliza(4)?.qtSegundo, 110);
     });
@@ -26,8 +50,18 @@ void main() {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
       final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
 
-      await repositorio.salvarRecorde2048(const Recorde2048(vlPontuacao: 1000, vlMaiorPeca: 256));
-      await repositorio.salvarRecorde2048(const Recorde2048(vlPontuacao: 800, vlMaiorPeca: 512));
+      await repositorio.salvarRecorde2048(
+        const Recorde2048(
+          vlPontuacao: 1000,
+          vlMaiorPeca: 256,
+        ),
+      );
+      await repositorio.salvarRecorde2048(
+        const Recorde2048(
+          vlPontuacao: 800,
+          vlMaiorPeca: 512,
+        ),
+      );
 
       final Recorde2048 lido = repositorio.lerRecorde2048();
 
@@ -39,11 +73,23 @@ void main() {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
       final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
 
-      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 16));
-      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 20));
+      await repositorio.salvarRecordeMemoria(
+        const RecordeMemoria(
+          qtJogadaMinima: 16,
+        ),
+      );
+      await repositorio.salvarRecordeMemoria(
+        const RecordeMemoria(
+          qtJogadaMinima: 20,
+        ),
+      );
       expect(repositorio.lerRecordeMemoria()?.qtJogadaMinima, 16);
 
-      await repositorio.salvarRecordeMemoria(const RecordeMemoria(qtJogadaMinima: 11));
+      await repositorio.salvarRecordeMemoria(
+        const RecordeMemoria(
+          qtJogadaMinima: 11,
+        ),
+      );
       expect(repositorio.lerRecordeMemoria()?.qtJogadaMinima, 11);
     });
 
@@ -53,11 +99,23 @@ void main() {
 
       expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 0);
 
-      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 3));
-      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 2));
+      await repositorio.salvarRecordeTubosDeCor(
+        const RecordeTubosDeCor(
+          qtNivelConcluido: 3,
+        ),
+      );
+      await repositorio.salvarRecordeTubosDeCor(
+        const RecordeTubosDeCor(
+          qtNivelConcluido: 2,
+        ),
+      );
       expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 3);
 
-      await repositorio.salvarRecordeTubosDeCor(const RecordeTubosDeCor(qtNivelConcluido: 4));
+      await repositorio.salvarRecordeTubosDeCor(
+        const RecordeTubosDeCor(
+          qtNivelConcluido: 4,
+        ),
+      );
       expect(repositorio.lerRecordeTubosDeCor().qtNivelConcluido, 4);
     });
 
@@ -67,11 +125,23 @@ void main() {
 
       expect(repositorio.lerRecordeBlocos().vlPontuacao, 0);
 
-      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 150));
-      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 90));
+      await repositorio.salvarRecordeBlocos(
+        const RecordeBlocos(
+          vlPontuacao: 150,
+        ),
+      );
+      await repositorio.salvarRecordeBlocos(
+        const RecordeBlocos(
+          vlPontuacao: 90,
+        ),
+      );
       expect(repositorio.lerRecordeBlocos().vlPontuacao, 150);
 
-      await repositorio.salvarRecordeBlocos(const RecordeBlocos(vlPontuacao: 240));
+      await repositorio.salvarRecordeBlocos(
+        const RecordeBlocos(
+          vlPontuacao: 240,
+        ),
+      );
       expect(repositorio.lerRecordeBlocos().vlPontuacao, 240);
     });
 
@@ -81,11 +151,23 @@ void main() {
 
       expect(repositorio.lerRecordeLigaCores().qtNivelConcluido, 0);
 
-      await repositorio.salvarRecordeLigaCores(const RecordeLigaCores(qtNivelConcluido: 2));
-      await repositorio.salvarRecordeLigaCores(const RecordeLigaCores(qtNivelConcluido: 1));
+      await repositorio.salvarRecordeLigaCores(
+        const RecordeLigaCores(
+          qtNivelConcluido: 2,
+        ),
+      );
+      await repositorio.salvarRecordeLigaCores(
+        const RecordeLigaCores(
+          qtNivelConcluido: 1,
+        ),
+      );
       expect(repositorio.lerRecordeLigaCores().qtNivelConcluido, 2);
 
-      await repositorio.salvarRecordeLigaCores(const RecordeLigaCores(qtNivelConcluido: 5));
+      await repositorio.salvarRecordeLigaCores(
+        const RecordeLigaCores(
+          qtNivelConcluido: 5,
+        ),
+      );
       expect(repositorio.lerRecordeLigaCores().qtNivelConcluido, 5);
     });
 
@@ -95,11 +177,23 @@ void main() {
 
       expect(repositorio.lerRecordeCobrinha().vlPontuacao, 0);
 
-      await repositorio.salvarRecordeCobrinha(const RecordeCobrinha(vlPontuacao: 60));
-      await repositorio.salvarRecordeCobrinha(const RecordeCobrinha(vlPontuacao: 40));
+      await repositorio.salvarRecordeCobrinha(
+        const RecordeCobrinha(
+          vlPontuacao: 60,
+        ),
+      );
+      await repositorio.salvarRecordeCobrinha(
+        const RecordeCobrinha(
+          vlPontuacao: 40,
+        ),
+      );
       expect(repositorio.lerRecordeCobrinha().vlPontuacao, 60);
 
-      await repositorio.salvarRecordeCobrinha(const RecordeCobrinha(vlPontuacao: 120));
+      await repositorio.salvarRecordeCobrinha(
+        const RecordeCobrinha(
+          vlPontuacao: 120,
+        ),
+      );
       expect(repositorio.lerRecordeCobrinha().vlPontuacao, 120);
     });
 
@@ -109,11 +203,23 @@ void main() {
 
       expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 0);
 
-      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 180));
-      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 110));
+      await repositorio.salvarRecordeQuebraTijolos(
+        const RecordeQuebraTijolos(
+          vlPontuacao: 180,
+        ),
+      );
+      await repositorio.salvarRecordeQuebraTijolos(
+        const RecordeQuebraTijolos(
+          vlPontuacao: 110,
+        ),
+      );
       expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 180);
 
-      await repositorio.salvarRecordeQuebraTijolos(const RecordeQuebraTijolos(vlPontuacao: 320));
+      await repositorio.salvarRecordeQuebraTijolos(
+        const RecordeQuebraTijolos(
+          vlPontuacao: 320,
+        ),
+      );
       expect(repositorio.lerRecordeQuebraTijolos().vlPontuacao, 320);
     });
   });

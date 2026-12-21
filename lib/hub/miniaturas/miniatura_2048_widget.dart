@@ -38,16 +38,22 @@ class Miniatura2048Widget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             _montarBloco(context, '2', cores.corSol, cores.corTinta),
-            const SizedBox(width: 4.0),
+            const SizedBox(
+              width: 4.0,
+            ),
             _montarBloco(context, '4', cores.corCoral, cores.corTextoSobreDestaque),
           ],
         ),
-        const SizedBox(height: 4.0),
+        const SizedBox(
+          height: 4.0,
+        ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             _montarBloco(context, '16', cores.corVioleta, cores.corTextoSobreDestaque),
-            const SizedBox(width: 4.0),
+            const SizedBox(
+              width: 4.0,
+            ),
             _montarBloco(context, '64', cores.corMenta, cores.corTinta),
           ],
         ),

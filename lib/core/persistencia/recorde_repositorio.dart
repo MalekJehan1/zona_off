@@ -180,7 +180,9 @@ class RecordeRepositorio {
       return null;
     }
 
-    return RecordeMemoria(qtJogadaMinima: qtJogada);
+    return RecordeMemoria(
+      qtJogadaMinima: qtJogada,
+    );
   }
 
   Future<void> salvarRecordeMemoria(RecordeMemoria recorde) async {
@@ -197,7 +199,9 @@ class RecordeRepositorio {
     final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeTubosDeCor);
     final int qtNivelConcluido = LeitorJson.lerInt(mapa, 'qt_nivel_concluido');
 
-    return RecordeTubosDeCor(qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido);
+    return RecordeTubosDeCor(
+      qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido,
+    );
   }
 
   Future<void> salvarRecordeTubosDeCor(RecordeTubosDeCor recorde) async {
@@ -214,7 +218,9 @@ class RecordeRepositorio {
     final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeBlocos);
     final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
 
-    return RecordeBlocos(vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao);
+    return RecordeBlocos(
+      vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao,
+    );
   }
 
   Future<void> salvarRecordeBlocos(RecordeBlocos recorde) async {
@@ -231,7 +237,9 @@ class RecordeRepositorio {
     final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeLigaCores);
     final int qtNivelConcluido = LeitorJson.lerInt(mapa, 'qt_nivel_concluido');
 
-    return RecordeLigaCores(qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido);
+    return RecordeLigaCores(
+      qtNivelConcluido: qtNivelConcluido < 0 ? 0 : qtNivelConcluido,
+    );
   }
 
   Future<void> salvarRecordeLigaCores(RecordeLigaCores recorde) async {
@@ -248,7 +256,9 @@ class RecordeRepositorio {
     final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeCobrinha);
     final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
 
-    return RecordeCobrinha(vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao);
+    return RecordeCobrinha(
+      vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao,
+    );
   }
 
   Future<void> salvarRecordeCobrinha(RecordeCobrinha recorde) async {
@@ -265,7 +275,9 @@ class RecordeRepositorio {
     final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeQuebraTijolos);
     final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
 
-    return RecordeQuebraTijolos(vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao);
+    return RecordeQuebraTijolos(
+      vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao,
+    );
   }
 
   Future<void> salvarRecordeQuebraTijolos(RecordeQuebraTijolos recorde) async {

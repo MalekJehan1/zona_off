@@ -84,9 +84,18 @@ class JogoDaVelhaPage extends ConsumerWidget {
           listaEstatistica: estado.modo == ModoJogoDaVelha.doisJogadores
               ? const <EstatisticaResultado>[]
               : <EstatisticaResultado>[
-                  EstatisticaResultado(dsRotulo: 'Vitórias', dsValor: '${estado.qtVitoria}'),
-                  EstatisticaResultado(dsRotulo: 'Derrotas', dsValor: '${estado.qtDerrota}'),
-                  EstatisticaResultado(dsRotulo: 'Empates', dsValor: '${estado.qtEmpate}'),
+                  EstatisticaResultado(
+                    dsRotulo: 'Vitórias',
+                    dsValor: '${estado.qtVitoria}',
+                  ),
+                  EstatisticaResultado(
+                    dsRotulo: 'Derrotas',
+                    dsValor: '${estado.qtDerrota}',
+                  ),
+                  EstatisticaResultado(
+                    dsRotulo: 'Empates',
+                    dsValor: '${estado.qtEmpate}',
+                  ),
                 ],
         );
       },
@@ -147,7 +156,9 @@ class JogoDaVelhaPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Jogo da Velha',
-                  acaoDireita: PilulaInfo(dsTexto: '${estado.qtVitoria} V · ${estado.qtDerrota} D · ${estado.qtEmpate} E'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: '${estado.qtVitoria} V · ${estado.qtDerrota} D · ${estado.qtEmpate} E',
+                  ),
                 ),
                 SeletorOpcao<ModoJogoDaVelha>(
                   onSelecionar: (ModoJogoDaVelha modo) => _trocarModo(ref, modo),
@@ -155,21 +166,35 @@ class JogoDaVelhaPage extends ConsumerWidget {
                   valorSelecionado: estado.modo,
                   rolavel: false,
                 ),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 CartaoTabuleiro(
                   child: AspectRatio(
                     aspectRatio: 1.0,
                     child: GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: estado.listaCasa.length,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 8.0, crossAxisSpacing: 8.0),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: 8.0,
+                        crossAxisSpacing: 8.0,
+                      ),
                       itemBuilder: (BuildContext context, int indice) => _montarCasa(context, ref, estado.listaCasa[indice], indice),
                     ),
                   ),
                 ),
-                const SizedBox(height: 14.0),
-                Text(dsMensagem, textAlign: TextAlign.center, style: tema.textTheme.bodySmall),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
+                Text(
+                  dsMensagem,
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall,
+                ),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Nova partida', icone: Icons.refresh_rounded, expandido: true),
               ],
             ),

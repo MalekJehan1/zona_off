@@ -38,7 +38,14 @@ class HubNotifier extends Notifier<HubEstado> {
     final DateTime dtHoje = dtReferencia ?? DateTime.now();
     final ResultadoSequencia resultado = HubRegras.calcularNovaSequencia(qtDiaAtual: state.qtDiaSequencia, dtUltimoJogo: state.dtUltimoJogo, dtHoje: dtHoje);
 
-    await ref.read(recordeRepositorioProvider).salvarSequenciaDia(SequenciaDiaDados(qtDia: resultado.qtDia, dtUltimoJogo: resultado.dtUltimoJogo));
+    await ref
+        .read(recordeRepositorioProvider)
+        .salvarSequenciaDia(
+          SequenciaDiaDados(
+            qtDia: resultado.qtDia,
+            dtUltimoJogo: resultado.dtUltimoJogo,
+          ),
+        );
 
     state = state.copyWith(qtDiaSequencia: resultado.qtDia, dtUltimoJogo: resultado.dtUltimoJogo, nrVersaoRecorde: state.nrVersaoRecorde + 1);
   }
@@ -47,7 +54,12 @@ class HubNotifier extends Notifier<HubEstado> {
   HubEstado build() {
     final SequenciaDiaDados sequencia = ref.read(recordeRepositorioProvider).lerSequenciaDia();
 
-    return HubEstado(categoriaSelecionada: CategoriaJogo.todos, qtDiaSequencia: sequencia.qtDia, dtUltimoJogo: sequencia.dtUltimoJogo, nrVersaoRecorde: 0);
+    return HubEstado(
+      categoriaSelecionada: CategoriaJogo.todos,
+      qtDiaSequencia: sequencia.qtDia,
+      dtUltimoJogo: sequencia.dtUltimoJogo,
+      nrVersaoRecorde: 0,
+    );
   }
 }
 

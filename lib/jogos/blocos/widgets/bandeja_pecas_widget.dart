@@ -75,7 +75,9 @@ class BandejaPecasWidget extends StatelessWidget {
     return SizedBox(
       width: vlLargura,
       height: vlAltura,
-      child: Stack(children: listaQuadrado),
+      child: Stack(
+        children: listaQuadrado,
+      ),
     );
   }
 
@@ -121,12 +123,18 @@ class BandejaPecasWidget extends StatelessWidget {
 
     for (int indice = 0; indice < listaPeca.length; indice++) {
       if (indice > 0) {
-        listaEspaco.add(const SizedBox(width: 10.0));
+        listaEspaco.add(
+          const SizedBox(
+            width: 10.0,
+          ),
+        );
       }
 
       listaEspaco.add(_montarEspaco(context, indice));
     }
 
-    return Row(children: listaEspaco);
+    return Row(
+      children: listaEspaco,
+    );
   }
 }

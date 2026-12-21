@@ -45,7 +45,10 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
     final int nrColuna = (posicaoLocal.dx / vlTamanhoCelula).floor().clamp(0, BlocosRegras.qtLado - 1);
     final int nrLinha = (posicaoLocal.dy / vlTamanhoCelula).floor().clamp(0, BlocosRegras.qtLado - 1);
 
-    return PosicaoBloco(nrLinha: nrLinha, nrColuna: nrColuna);
+    return PosicaoBloco(
+      nrLinha: nrLinha,
+      nrColuna: nrColuna,
+    );
   }
 
   void _atualizarPrevia(Offset posicaoLocal, double vlTamanhoTotal) {
@@ -138,7 +141,12 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
     } else if (emPreviaLimpeza) {
       final Color corBrilho = (preenchida ? corBase : (corPecaPrevia ?? corBase)).withValues(alpha: 0.55);
 
-      listaSombra = <BoxShadow>[BoxShadow(color: corBrilho, blurRadius: 9.0)];
+      listaSombra = <BoxShadow>[
+        BoxShadow(
+          color: corBrilho,
+          blurRadius: 9.0,
+        ),
+      ];
     } else if (preenchida) {
       listaSombra = cores.usaNeon
           ? <BoxShadow>[BoxShadow(color: corFundo.withValues(alpha: 0.32), blurRadius: 6.0)]

@@ -186,8 +186,14 @@ class _CobrinhaPageState extends ConsumerState<CobrinhaPage> with WidgetsBinding
           dsTitulo: dsTitulo,
           dsSubtitulo: dsSubtitulo,
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Pontuação', dsValor: '${estado.vlPontuacao} pts'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: '${estado.vlRecorde} pts'),
+            EstatisticaResultado(
+              dsRotulo: 'Pontuação',
+              dsValor: '${estado.vlPontuacao} pts',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: '${estado.vlRecorde} pts',
+            ),
           ],
         );
       },
@@ -254,22 +260,34 @@ class _CobrinhaPageState extends ConsumerState<CobrinhaPage> with WidgetsBinding
                   CabecalhoJogo(
                     onVoltar: () => _voltar(context),
                     dsTitulo: 'Cobrinha',
-                    acaoDireita: PilulaInfo(dsTexto: '${estado.vlPontuacao} pts'),
+                    acaoDireita: PilulaInfo(
+                      dsTexto: '${estado.vlPontuacao} pts',
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      PilulaInfo(dsTexto: 'Recorde: ${estado.vlRecorde}', icone: Icons.emoji_events_rounded),
-                      PilulaInfo(dsTexto: '${estado.listaCorpo.length} seg', icone: Icons.linear_scale_rounded),
+                      PilulaInfo(
+                        dsTexto: 'Recorde: ${estado.vlRecorde}',
+                        icone: Icons.emoji_events_rounded,
+                      ),
+                      PilulaInfo(
+                        dsTexto: '${estado.listaCorpo.length} seg',
+                        icone: Icons.linear_scale_rounded,
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 12.0),
+                  const SizedBox(
+                    height: 12.0,
+                  ),
                   Text(
                     _montarMensagem(estado),
                     textAlign: TextAlign.center,
                     style: tema.textTheme.bodySmall?.copyWith(color: estado.fimDeJogo ? cores.corCoral : cores.corTintaSuave),
                   ),
-                  const SizedBox(height: 12.0),
+                  const SizedBox(
+                    height: 12.0,
+                  ),
                   CartaoTabuleiro(
                     child: TabuleiroCobrinhaWidget(
                       onMudarDirecao: (DirecaoCobrinha direcao) => _mudarDirecao(direcao),
@@ -278,9 +296,13 @@ class _CobrinhaPageState extends ConsumerState<CobrinhaPage> with WidgetsBinding
                       posicaoComida: estado.posicaoComida,
                     ),
                   ),
-                  const SizedBox(height: 16.0),
+                  const SizedBox(
+                    height: 16.0,
+                  ),
                   Center(child: ControleDirecionalWidget(onMudarDirecao: (DirecaoCobrinha direcao) => _mudarDirecao(direcao))),
-                  const SizedBox(height: 16.0),
+                  const SizedBox(
+                    height: 16.0,
+                  ),
                   Row(
                     children: <Widget>[
                       Expanded(
@@ -291,7 +313,9 @@ class _CobrinhaPageState extends ConsumerState<CobrinhaPage> with WidgetsBinding
                           expandido: true,
                         ),
                       ),
-                      const SizedBox(width: 12.0),
+                      const SizedBox(
+                        width: 12.0,
+                      ),
                       Expanded(
                         child: BotaoJogo(
                           onTap: () => _reiniciar(),

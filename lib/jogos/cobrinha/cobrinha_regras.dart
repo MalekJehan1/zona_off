@@ -54,9 +54,18 @@ class CobrinhaRegras {
 
   static List<PosicaoCobrinha> criarCorpoInicial() {
     return const <PosicaoCobrinha>[
-      PosicaoCobrinha(nrLinha: 7, nrColuna: 7),
-      PosicaoCobrinha(nrLinha: 7, nrColuna: 6),
-      PosicaoCobrinha(nrLinha: 7, nrColuna: 5),
+      PosicaoCobrinha(
+        nrLinha: 7,
+        nrColuna: 7,
+      ),
+      PosicaoCobrinha(
+        nrLinha: 7,
+        nrColuna: 6,
+      ),
+      PosicaoCobrinha(
+        nrLinha: 7,
+        nrColuna: 5,
+      ),
     ];
   }
 
@@ -131,13 +140,25 @@ class CobrinhaRegras {
   static PosicaoCobrinha _calcularProximaCabeca(PosicaoCobrinha cabeca, DirecaoCobrinha direcao) {
     switch (direcao) {
       case DirecaoCobrinha.cima:
-        return PosicaoCobrinha(nrLinha: cabeca.nrLinha - 1, nrColuna: cabeca.nrColuna);
+        return PosicaoCobrinha(
+          nrLinha: cabeca.nrLinha - 1,
+          nrColuna: cabeca.nrColuna,
+        );
       case DirecaoCobrinha.baixo:
-        return PosicaoCobrinha(nrLinha: cabeca.nrLinha + 1, nrColuna: cabeca.nrColuna);
+        return PosicaoCobrinha(
+          nrLinha: cabeca.nrLinha + 1,
+          nrColuna: cabeca.nrColuna,
+        );
       case DirecaoCobrinha.esquerda:
-        return PosicaoCobrinha(nrLinha: cabeca.nrLinha, nrColuna: cabeca.nrColuna - 1);
+        return PosicaoCobrinha(
+          nrLinha: cabeca.nrLinha,
+          nrColuna: cabeca.nrColuna - 1,
+        );
       case DirecaoCobrinha.direita:
-        return PosicaoCobrinha(nrLinha: cabeca.nrLinha, nrColuna: cabeca.nrColuna + 1);
+        return PosicaoCobrinha(
+          nrLinha: cabeca.nrLinha,
+          nrColuna: cabeca.nrColuna + 1,
+        );
     }
   }
 

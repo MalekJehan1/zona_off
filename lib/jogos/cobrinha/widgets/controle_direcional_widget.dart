@@ -28,7 +28,11 @@ class ControleDirecionalWidget extends StatelessWidget {
               ? <BoxShadow>[BoxShadow(color: cores.corCiano.withValues(alpha: 0.16), blurRadius: 8.0)]
               : <BoxShadow>[BoxShadow(color: cores.corLinha, offset: const Offset(0.0, 4.0))],
         ),
-        child: Icon(icone, size: 28.0, color: cores.corDestaqueTexto),
+        child: Icon(
+          icone,
+          size: 28.0,
+          color: cores.corDestaqueTexto,
+        ),
       ),
     );
   }
@@ -39,14 +43,20 @@ class ControleDirecionalWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         _montarBotao(context, DirecaoCobrinha.cima, Icons.keyboard_arrow_up_rounded),
-        const SizedBox(height: 8.0),
+        const SizedBox(
+          height: 8.0,
+        ),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             _montarBotao(context, DirecaoCobrinha.esquerda, Icons.keyboard_arrow_left_rounded),
-            const SizedBox(width: 8.0),
+            const SizedBox(
+              width: 8.0,
+            ),
             _montarBotao(context, DirecaoCobrinha.baixo, Icons.keyboard_arrow_down_rounded),
-            const SizedBox(width: 8.0),
+            const SizedBox(
+              width: 8.0,
+            ),
             _montarBotao(context, DirecaoCobrinha.direita, Icons.keyboard_arrow_right_rounded),
           ],
         ),

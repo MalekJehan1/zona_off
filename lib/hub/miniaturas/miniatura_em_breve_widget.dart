@@ -7,6 +7,14 @@ class MiniaturaEmBreveWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Opacity(opacity: 0.55, child: Text(dsEmoji, style: const TextStyle(fontSize: 40.0)));
+    return Opacity(
+      opacity: 0.55,
+      child: Text(
+        dsEmoji,
+        style: const TextStyle(
+          fontSize: 40.0,
+        ),
+      ),
+    );
   }
 }

@@ -84,7 +84,9 @@ class TabuleiroDeslizaWidget extends StatelessWidget {
               listaFilho.add(_montarPeca(context, vlPeca, indice, vlTamanhoCelula, vlEspaco));
             }
 
-            return Stack(children: listaFilho);
+            return Stack(
+              children: listaFilho,
+            );
           },
         ),
       ),

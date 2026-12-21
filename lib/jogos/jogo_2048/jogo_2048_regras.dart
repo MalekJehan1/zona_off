@@ -73,7 +73,11 @@ class Jogo2048Regras {
       }
     }
 
-    return ResultadoMovimento2048(listaPeca: listaNova, vlPontosGanhos: vlPontosTotal, alterou: alterou);
+    return ResultadoMovimento2048(
+      listaPeca: listaNova,
+      vlPontosGanhos: vlPontosTotal,
+      alterou: alterou,
+    );
   }
 
   static List<int> _listarIndicesFaixa(int nrFaixa, Direcao2048 direcao) {

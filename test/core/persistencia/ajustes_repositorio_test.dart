@@ -22,7 +22,12 @@ void main() {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
       final AjustesRepositorio repositorio = AjustesRepositorio(armazenamento);
 
-      await repositorio.salvarAjustes(const AjustesDados(dsModoTema: 'escuro', vibrar: false));
+      await repositorio.salvarAjustes(
+        const AjustesDados(
+          dsModoTema: 'escuro',
+          vibrar: false,
+        ),
+      );
 
       final AjustesDados lido = repositorio.lerAjustes();
 

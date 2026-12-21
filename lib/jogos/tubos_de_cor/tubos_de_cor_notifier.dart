@@ -81,7 +81,13 @@ class TubosDeCorNotifier extends Notifier<TubosDeCorEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
-    await ref.read(recordeRepositorioProvider).salvarRecordeTubosDeCor(RecordeTubosDeCor(qtNivelConcluido: state.nrNivel));
+    await ref
+        .read(recordeRepositorioProvider)
+        .salvarRecordeTubosDeCor(
+          RecordeTubosDeCor(
+            qtNivelConcluido: state.nrNivel,
+          ),
+        );
     await ref.read(hubProvider.notifier).registrarPartidaJogada();
   }
 

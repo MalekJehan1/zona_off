@@ -11,7 +11,14 @@ class TijoloQuebra {
   const TijoloQuebra({required this.vlX, required this.vlY, required this.vlLargura, required this.vlAltura, required this.qtResistencia, required this.cdCor});
 
   TijoloQuebra copyWith({int? qtResistencia}) {
-    return TijoloQuebra(vlX: vlX, vlY: vlY, vlLargura: vlLargura, vlAltura: vlAltura, qtResistencia: qtResistencia ?? this.qtResistencia, cdCor: cdCor);
+    return TijoloQuebra(
+      vlX: vlX,
+      vlY: vlY,
+      vlLargura: vlLargura,
+      vlAltura: vlAltura,
+      qtResistencia: qtResistencia ?? this.qtResistencia,
+      cdCor: cdCor,
+    );
   }
 }
 
@@ -128,7 +135,16 @@ class QuebraTijolosRegras {
         final double vlX = _vlMargemLateral + nrColuna * (vlLarguraTijolo + _vlEspacoTijolo);
         final double vlY = _vlMargemTopo + nrLinha * (_vlAlturaTijolo + _vlEspacoTijolo);
 
-        listaTijolo.add(TijoloQuebra(vlX: vlX, vlY: vlY, vlLargura: vlLarguraTijolo, vlAltura: _vlAlturaTijolo, qtResistencia: qtResistencia, cdCor: nrLinha));
+        listaTijolo.add(
+          TijoloQuebra(
+            vlX: vlX,
+            vlY: vlY,
+            vlLargura: vlLarguraTijolo,
+            vlAltura: _vlAlturaTijolo,
+            qtResistencia: qtResistencia,
+            cdCor: nrLinha,
+          ),
+        );
       }
     }
 
@@ -175,7 +191,10 @@ class QuebraTijolosRegras {
     final double vlMinimoY = vlVelocidade * _vlFatorVerticalMinimo;
 
     if (vlVelocidadeY.abs() >= vlMinimoY) {
-      return VelocidadeBolaQuebra(vlVelocidadeX: vlVelocidadeX, vlVelocidadeY: vlVelocidadeY);
+      return VelocidadeBolaQuebra(
+        vlVelocidadeX: vlVelocidadeX,
+        vlVelocidadeY: vlVelocidadeY,
+      );
     }
 
     final double vlSinalY = vlVelocidadeY < 0.0 ? -1.0 : 1.0;

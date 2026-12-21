@@ -16,7 +16,11 @@ class MiniaturaVelhaWidget extends StatelessWidget {
       child: GridView.builder(
         physics: const NeverScrollableScrollPhysics(),
         itemCount: listaValor.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 3.0, crossAxisSpacing: 3.0),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          mainAxisSpacing: 3.0,
+          crossAxisSpacing: 3.0,
+        ),
         itemBuilder: (BuildContext context, int indice) {
           final String dsValor = listaValor[indice];
           final Color corSimbolo = dsValor == '✕' ? cores.corCoral : cores.corCeu;

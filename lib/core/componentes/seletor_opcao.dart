@@ -37,7 +37,10 @@ class SeletorOpcao<T> extends StatelessWidget {
       onTap: () => _selecionarOpcao(opcao.valor),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
-        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14.0,
+          vertical: 8.0,
+        ),
         decoration: BoxDecoration(
           color: corFundo,
           borderRadius: BorderRadius.circular(14.0),
@@ -58,7 +61,11 @@ class SeletorOpcao<T> extends StatelessWidget {
 
     for (int indice = 0; indice < listaOpcao.length; indice++) {
       if (indice > 0) {
-        listaItem.add(const SizedBox(width: 8.0));
+        listaItem.add(
+          const SizedBox(
+            width: 8.0,
+          ),
+        );
       }
 
       listaItem.add(_montarChip(context, listaOpcao[indice]));
@@ -67,14 +74,23 @@ class SeletorOpcao<T> extends StatelessWidget {
     if (rolavel) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(bottom: 4.0),
-        child: Row(children: listaItem),
+        padding: const EdgeInsets.only(
+          bottom: 4.0,
+        ),
+        child: Row(
+          children: listaItem,
+        ),
       );
     }
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 4.0),
-      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: listaItem),
+      padding: const EdgeInsets.only(
+        bottom: 4.0,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: listaItem,
+      ),
     );
   }
 }

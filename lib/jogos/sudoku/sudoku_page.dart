@@ -76,9 +76,18 @@ class SudokuPage extends ConsumerWidget {
           dsTitulo: 'Sudoku resolvido!',
           dsSubtitulo: 'Dificuldade: ${SudokuRegras.buscarRotuloDificuldade(estado.dificuldade)}',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Fácil', dsValor: '${estado.recorde.qtResolvidoFacil}'),
-            EstatisticaResultado(dsRotulo: 'Médio', dsValor: '${estado.recorde.qtResolvidoMedio}'),
-            EstatisticaResultado(dsRotulo: 'Difícil', dsValor: '${estado.recorde.qtResolvidoDificil}'),
+            EstatisticaResultado(
+              dsRotulo: 'Fácil',
+              dsValor: '${estado.recorde.qtResolvidoFacil}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Médio',
+              dsValor: '${estado.recorde.qtResolvidoMedio}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Difícil',
+              dsValor: '${estado.recorde.qtResolvidoDificil}',
+            ),
           ],
         );
       },
@@ -140,7 +149,9 @@ class SudokuPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Sudoku',
-                  acaoDireita: PilulaInfo(dsTexto: '$qtResolvido resolvidos'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: '$qtResolvido resolvidos',
+                  ),
                 ),
                 SeletorOpcao<DificuldadeSudoku>(
                   onSelecionar: (DificuldadeSudoku dificuldade) => _trocarDificuldade(ref, dificuldade),
@@ -148,7 +159,9 @@ class SudokuPage extends ConsumerWidget {
                   valorSelecionado: estado.dificuldade,
                   rolavel: false,
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 CartaoTabuleiro(
                   child: estado.gerando
                       ? AspectRatio(
@@ -157,9 +170,16 @@ class SudokuPage extends ConsumerWidget {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: <Widget>[
-                                CircularProgressIndicator(color: cores.corDestaqueTexto),
-                                const SizedBox(height: 12.0),
-                                Text('Gerando tabuleiro único...', style: tema.textTheme.bodySmall),
+                                CircularProgressIndicator(
+                                  color: cores.corDestaqueTexto,
+                                ),
+                                const SizedBox(
+                                  height: 12.0,
+                                ),
+                                Text(
+                                  'Gerando tabuleiro único...',
+                                  style: tema.textTheme.bodySmall,
+                                ),
                               ],
                             ),
                           ),
@@ -172,7 +192,9 @@ class SudokuPage extends ConsumerWidget {
                           indiceSelecionado: estado.indiceSelecionado,
                         ),
                 ),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -185,7 +207,9 @@ class SudokuPage extends ConsumerWidget {
                     _montarBotaoNumero(context, ref, 0),
                   ],
                 ),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 BotaoJogo(onTap: estado.gerando ? null : () => _reiniciar(ref), dsRotulo: 'Novo tabuleiro', icone: Icons.refresh_rounded, expandido: true),
               ],
             ),

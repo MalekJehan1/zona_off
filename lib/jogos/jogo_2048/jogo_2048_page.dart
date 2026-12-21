@@ -75,8 +75,14 @@ class Jogo2048Page extends ConsumerWidget {
           dsSubtitulo: 'Continue jogando para bater seu recorde',
           dsBotaoPrincipal: 'Continuar',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Pontuação', dsValor: '${estado.vlPontuacao}'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: '${estado.vlRecorde}'),
+            EstatisticaResultado(
+              dsRotulo: 'Pontuação',
+              dsValor: '${estado.vlPontuacao}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: '${estado.vlRecorde}',
+            ),
           ],
         );
       },
@@ -94,9 +100,18 @@ class Jogo2048Page extends ConsumerWidget {
           dsTitulo: 'Fim de jogo',
           dsSubtitulo: 'Não há mais movimentos possíveis',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Pontuação', dsValor: '${estado.vlPontuacao}'),
-            EstatisticaResultado(dsRotulo: 'Maior peça', dsValor: '${estado.vlMaiorPeca}'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: '${estado.vlRecorde}'),
+            EstatisticaResultado(
+              dsRotulo: 'Pontuação',
+              dsValor: '${estado.vlPontuacao}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Maior peça',
+              dsValor: '${estado.vlMaiorPeca}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: '${estado.vlRecorde}',
+            ),
           ],
         );
       },
@@ -122,20 +137,37 @@ class Jogo2048Page extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: '2048',
-                  acaoDireita: PilulaInfo(dsTexto: '${estado.vlPontuacao} pts'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: '${estado.vlPontuacao} pts',
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    PilulaInfo(dsTexto: 'Maior: ${estado.vlMaiorPeca}'),
-                    PilulaInfo(dsTexto: 'Recorde: ${estado.vlRecorde} pts', icone: Icons.emoji_events_rounded),
+                    PilulaInfo(
+                      dsTexto: 'Maior: ${estado.vlMaiorPeca}',
+                    ),
+                    PilulaInfo(
+                      dsTexto: 'Recorde: ${estado.vlRecorde} pts',
+                      icone: Icons.emoji_events_rounded,
+                    ),
                   ],
                 ),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 Tabuleiro2048Widget(onDeslizar: (Direcao2048 direcao) => _deslizar(ref, direcao), listaPeca: estado.listaPeca),
-                const SizedBox(height: 14.0),
-                Text('Deslize no tabuleiro ou use as setas do teclado', textAlign: TextAlign.center, style: tema.textTheme.bodySmall),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
+                Text(
+                  'Deslize no tabuleiro ou use as setas do teclado',
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall,
+                ),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Novo jogo', icone: Icons.refresh_rounded, expandido: true),
               ],
             ),

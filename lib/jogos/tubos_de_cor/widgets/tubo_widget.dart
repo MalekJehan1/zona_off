@@ -41,7 +41,9 @@ class TuboWidget extends StatelessWidget {
 
     return Container(
       height: vlAlturaSegmento,
-      margin: const EdgeInsets.only(top: 2.0),
+      margin: const EdgeInsets.only(
+        top: 2.0,
+      ),
       decoration: BoxDecoration(
         color: corLiquido,
         borderRadius: raio,
@@ -96,10 +98,17 @@ class TuboWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: corFundo,
           borderRadius: BorderRadius.vertical(top: const Radius.circular(6.0), bottom: Radius.circular(vlRaioTubo)),
-          border: Border.all(color: corBorda, width: vlLarguraBorda),
+          border: Border.all(
+            color: corBorda,
+            width: vlLarguraBorda,
+          ),
           boxShadow: _montarSombras(cores),
         ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.stretch, children: listaCamada),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: listaCamada,
+        ),
       ),
     );
   }

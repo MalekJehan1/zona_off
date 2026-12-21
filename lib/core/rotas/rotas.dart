@@ -38,7 +38,9 @@ class _CascaNavegacao extends StatelessWidget {
       body: FundoApp(
         child: Column(
           children: <Widget>[
-            Expanded(child: navigationShell),
+            Expanded(
+              child: navigationShell,
+            ),
             NavegacaoInferiorWidget(onSelecionarAba: (int indice) => _trocarAba(indice), indiceAtual: navigationShell.currentIndex),
           ],
         ),

@@ -20,12 +20,43 @@ ThemeData criarTemaClaro() {
   );
 
   final TextTheme texto = TextTheme(
-    headlineMedium: TextStyle(fontFamily: 'Fredoka', fontSize: 26.0, fontWeight: FontWeight.w700, color: cores.corTinta, height: 1.1),
-    titleLarge: TextStyle(fontFamily: 'Fredoka', fontSize: 20.0, fontWeight: FontWeight.w700, color: cores.corTinta),
-    titleMedium: TextStyle(fontFamily: 'Fredoka', fontSize: 16.0, fontWeight: FontWeight.w600, color: cores.corTinta),
-    labelLarge: TextStyle(fontFamily: 'Fredoka', fontSize: 15.0, fontWeight: FontWeight.w600, color: cores.corTinta),
-    bodyMedium: TextStyle(fontFamily: 'Nunito', fontSize: 14.0, fontWeight: FontWeight.w700, color: cores.corTinta),
-    bodySmall: TextStyle(fontFamily: 'Nunito', fontSize: 12.0, fontWeight: FontWeight.w700, color: cores.corTintaSuave),
+    headlineMedium: TextStyle(
+      fontFamily: 'Fredoka',
+      fontSize: 26.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+      height: 1.1,
+    ),
+    titleLarge: TextStyle(
+      fontFamily: 'Fredoka',
+      fontSize: 20.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+    ),
+    titleMedium: TextStyle(
+      fontFamily: 'Fredoka',
+      fontSize: 16.0,
+      fontWeight: FontWeight.w600,
+      color: cores.corTinta,
+    ),
+    labelLarge: TextStyle(
+      fontFamily: 'Fredoka',
+      fontSize: 15.0,
+      fontWeight: FontWeight.w600,
+      color: cores.corTinta,
+    ),
+    bodyMedium: TextStyle(
+      fontFamily: 'Nunito',
+      fontSize: 14.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTinta,
+    ),
+    bodySmall: TextStyle(
+      fontFamily: 'Nunito',
+      fontSize: 12.0,
+      fontWeight: FontWeight.w700,
+      color: cores.corTintaSuave,
+    ),
   );
 
   return ThemeData(

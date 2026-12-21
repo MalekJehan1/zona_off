@@ -68,8 +68,14 @@ class BlocosPage extends ConsumerWidget {
           dsTitulo: 'Fim de jogo!',
           dsSubtitulo: estado.novoRecorde ? 'Novo recorde!' : 'Sem espaço para as peças restantes',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Pontuação', dsValor: '${estado.vlPontuacao} pts'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: '${estado.vlRecorde} pts'),
+            EstatisticaResultado(
+              dsRotulo: 'Pontuação',
+              dsValor: '${estado.vlPontuacao} pts',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: '${estado.vlRecorde} pts',
+            ),
           ],
         );
       },
@@ -96,22 +102,33 @@ class BlocosPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Blocos',
-                  acaoDireita: PilulaInfo(dsTexto: '${estado.vlPontuacao} pts'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: '${estado.vlPontuacao} pts',
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    PilulaInfo(dsTexto: 'Recorde: ${estado.vlRecorde}', icone: Icons.emoji_events_rounded),
-                    const PilulaInfo(dsTexto: '8×8'),
+                    PilulaInfo(
+                      dsTexto: 'Recorde: ${estado.vlRecorde}',
+                      icone: Icons.emoji_events_rounded,
+                    ),
+                    const PilulaInfo(
+                      dsTexto: '8×8',
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 Text(
                   estado.dsMensagem,
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: estado.fimDeJogo ? cores.corCoral : cores.corTintaSuave),
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 AreaJogoBlocosWidget(
                   onSelecionarPeca: (int indice) => _selecionarPeca(ref, indice),
                   onEncaixarPeca: (PosicaoBloco origem) => _encaixarPeca(ref, origem),
@@ -123,7 +140,9 @@ class BlocosPage extends ConsumerWidget {
                   animandoSaida: estado.animandoSaida,
                   fimDeJogo: estado.fimDeJogo,
                 ),
-                const SizedBox(height: 16.0),
+                const SizedBox(
+                  height: 16.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Novo jogo', icone: Icons.refresh_rounded, expandido: true),
               ],
             ),

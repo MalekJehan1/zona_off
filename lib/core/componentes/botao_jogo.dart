@@ -111,7 +111,16 @@ class _BotaoJogoState extends State<BotaoJogo> {
       mainAxisSize: widget.expandido ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
-        if (widget.icone != null) ...<Widget>[Icon(widget.icone, size: 18.0, color: corTexto), const SizedBox(width: 8.0)],
+        if (widget.icone != null) ...<Widget>[
+          Icon(
+            widget.icone,
+            size: 18.0,
+            color: corTexto,
+          ),
+          const SizedBox(
+            width: 8.0,
+          ),
+        ],
         Text(dsTexto, style: tema.textTheme.labelLarge?.copyWith(color: corTexto)),
       ],
     );
@@ -124,7 +133,9 @@ class _BotaoJogoState extends State<BotaoJogo> {
         onTapUp: (_) => _alterarPressionado(false),
         onTapCancel: () => _alterarPressionado(false),
         child: Padding(
-          padding: EdgeInsets.only(bottom: cores.vlDegrau),
+          padding: EdgeInsets.only(
+            bottom: cores.vlDegrau,
+          ),
           child: Transform.translate(
             offset: Offset(0.0, vlAfundo),
             child: AnimatedContainer(

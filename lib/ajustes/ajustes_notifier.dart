@@ -9,7 +9,10 @@ class AjustesEstado {
   const AjustesEstado({required this.dsModoTema, required this.vibrar});
 
   factory AjustesEstado.deDados(AjustesDados dados) {
-    return AjustesEstado(dsModoTema: dados.dsModoTema, vibrar: dados.vibrar);
+    return AjustesEstado(
+      dsModoTema: dados.dsModoTema,
+      vibrar: dados.vibrar,
+    );
   }
 
   ThemeMode buscarModoTema() {
@@ -24,11 +27,17 @@ class AjustesEstado {
   }
 
   AjustesDados transformarEmDados() {
-    return AjustesDados(dsModoTema: dsModoTema, vibrar: vibrar);
+    return AjustesDados(
+      dsModoTema: dsModoTema,
+      vibrar: vibrar,
+    );
   }
 
   AjustesEstado copyWith({String? dsModoTema, bool? vibrar}) {
-    return AjustesEstado(dsModoTema: dsModoTema ?? this.dsModoTema, vibrar: vibrar ?? this.vibrar);
+    return AjustesEstado(
+      dsModoTema: dsModoTema ?? this.dsModoTema,
+      vibrar: vibrar ?? this.vibrar,
+    );
   }
 }
 

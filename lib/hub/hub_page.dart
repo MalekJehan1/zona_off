@@ -80,7 +80,11 @@ class HubPage extends ConsumerWidget {
                       height: 44.0,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        gradient: cores.usaNeon ? null : LinearGradient(colors: <Color>[cores.corSol, cores.corCoral]),
+                        gradient: cores.usaNeon
+                            ? null
+                            : LinearGradient(
+                                colors: <Color>[cores.corSol, cores.corCoral],
+                              ),
                         color: cores.usaNeon ? cores.corFundo : null,
                         borderRadius: BorderRadius.circular(16.0),
                         border: cores.usaNeon ? Border.all(color: cores.corMagenta, width: 1.5) : null,
@@ -88,30 +92,48 @@ class HubPage extends ConsumerWidget {
                             ? <BoxShadow>[BoxShadow(color: cores.corMagenta.withValues(alpha: 0.65), blurRadius: 14.0)]
                             : <BoxShadow>[BoxShadow(color: cores.corCoralEscuro, offset: const Offset(0.0, 4.0))],
                       ),
-                      child: const Text('😺', style: TextStyle(fontSize: 22.0)),
+                      child: const Text(
+                        '😺',
+                        style: TextStyle(
+                          fontSize: 22.0,
+                        ),
+                      ),
                     ),
-                    const SizedBox(width: 12.0),
+                    const SizedBox(
+                      width: 12.0,
+                    ),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text(dsSaudacao, style: tema.textTheme.bodySmall),
+                          Text(
+                            dsSaudacao,
+                            style: tema.textTheme.bodySmall,
+                          ),
                           Text(cores.usaNeon ? 'BORA JOGAR?' : 'Bora jogar?', style: tema.textTheme.headlineMedium?.copyWith(fontSize: 22.0)),
                         ],
                       ),
                     ),
-                    PilulaInfo(dsTexto: '🔥 ${estado.qtDiaSequencia}'),
+                    PilulaInfo(
+                      dsTexto: '🔥 ${estado.qtDiaSequencia}',
+                    ),
                   ],
                 ),
-                const SizedBox(height: 16.0),
+                const SizedBox(
+                  height: 16.0,
+                ),
                 CartaoDesafioWidget(onJogar: () => _abrirJogo(context, jogoDesafio), jogo: jogoDesafio),
-                const SizedBox(height: 16.0),
+                const SizedBox(
+                  height: 16.0,
+                ),
                 SeletorOpcao<CategoriaJogo>(
                   onSelecionar: (CategoriaJogo categoria) => _selecionarCategoria(ref, categoria),
                   listaOpcao: _listaCategoria,
                   valorSelecionado: estado.categoriaSelecionada,
                 ),
-                const SizedBox(height: 8.0),
+                const SizedBox(
+                  height: 8.0,
+                ),
               ]),
             ),
           ),

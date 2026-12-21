@@ -98,7 +98,13 @@ class CobrinhaNotifier extends Notifier<CobrinhaEstado> {
       );
 
       ref.read(vibracaoProvider).vibrarSucesso();
-      await ref.read(recordeRepositorioProvider).salvarRecordeCobrinha(RecordeCobrinha(vlPontuacao: state.vlPontuacao));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeCobrinha(
+            RecordeCobrinha(
+              vlPontuacao: state.vlPontuacao,
+            ),
+          );
       await ref.read(hubProvider.notifier).registrarPartidaJogada();
       return;
     }
@@ -127,7 +133,13 @@ class CobrinhaNotifier extends Notifier<CobrinhaEstado> {
     );
 
     if (bateuRecorde) {
-      await ref.read(recordeRepositorioProvider).salvarRecordeCobrinha(RecordeCobrinha(vlPontuacao: vlPontuacao));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeCobrinha(
+            RecordeCobrinha(
+              vlPontuacao: vlPontuacao,
+            ),
+          );
     }
 
     if (!resultado.venceu) {

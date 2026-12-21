@@ -88,7 +88,13 @@ class LigaCoresRegras {
       mapaPonta[listaCaminho.last] = cdCor;
     }
 
-    return NivelLigaCores(nrNivel: nrNivelSeguro, qtLado: qtLado, qtCor: qtCor, mapaPonta: mapaPonta, listaSolucao: listaMelhorSolucao);
+    return NivelLigaCores(
+      nrNivel: nrNivelSeguro,
+      qtLado: qtLado,
+      qtCor: qtCor,
+      mapaPonta: mapaPonta,
+      listaSolucao: listaMelhorSolucao,
+    );
   }
 
   static List<int> _criarTrilhaSerpentina(int qtLado) {
@@ -281,7 +287,10 @@ class LigaCoresRegras {
 
       mapaNovo[cdCorPonta] = <int>[indiceCelula];
 
-      return ResultadoInicioLigaCores(cdCor: cdCorPonta, mapaCaminho: mapaNovo);
+      return ResultadoInicioLigaCores(
+        cdCor: cdCorPonta,
+        mapaCaminho: mapaNovo,
+      );
     }
 
     final int? cdCorDona = buscarCorDona(mapaCaminho, indiceCelula);
@@ -296,7 +305,10 @@ class LigaCoresRegras {
 
     mapaNovo[cdCorDona] = listaAtual.sublist(0, indiceNaTrilha + 1);
 
-    return ResultadoInicioLigaCores(cdCor: cdCorDona, mapaCaminho: mapaNovo);
+    return ResultadoInicioLigaCores(
+      cdCor: cdCorDona,
+      mapaCaminho: mapaNovo,
+    );
   }
 
   static Map<int, List<int>> moverDesenho(Map<int, int> mapaPonta, Map<int, List<int>> mapaCaminho, int cdCor, int indiceDestino, int qtLado) {

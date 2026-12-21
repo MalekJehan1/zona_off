@@ -64,7 +64,14 @@ class Jogo2048Notifier extends Notifier<Jogo2048Estado> {
       ref.read(vibracaoProvider).vibrarSucesso();
     }
 
-    await ref.read(recordeRepositorioProvider).salvarRecorde2048(Recorde2048(vlPontuacao: vlPontuacao, vlMaiorPeca: vlMaiorPeca));
+    await ref
+        .read(recordeRepositorioProvider)
+        .salvarRecorde2048(
+          Recorde2048(
+            vlPontuacao: vlPontuacao,
+            vlMaiorPeca: vlMaiorPeca,
+          ),
+        );
 
     if (venceuAgora || fimDeJogo) {
       await ref.read(hubProvider.notifier).registrarPartidaJogada();

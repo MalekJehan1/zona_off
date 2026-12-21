@@ -45,7 +45,10 @@ class SudokuGerador {
       }
 
       if (qtAtual == qtAlvo) {
-        return SudokuPartidaGerada(listaDada: listaDada, listaSolucao: listaSolucao);
+        return SudokuPartidaGerada(
+          listaDada: listaDada,
+          listaSolucao: listaSolucao,
+        );
       }
     }
 

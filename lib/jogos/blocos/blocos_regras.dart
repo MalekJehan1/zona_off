@@ -42,59 +42,233 @@ class BlocosRegras {
   static const int _qtCelulaQuadradoGrande = 9;
 
   static const List<List<PosicaoBloco>> listaFormato = <List<PosicaoBloco>>[
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0)],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 0, nrColuna: 1)],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0)],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 0, nrColuna: 1), PosicaoBloco(nrLinha: 0, nrColuna: 2)],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 2, nrColuna: 0)],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 0, nrColuna: 1),
-      PosicaoBloco(nrLinha: 0, nrColuna: 2),
-      PosicaoBloco(nrLinha: 0, nrColuna: 3),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
     ],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 1, nrColuna: 0),
-      PosicaoBloco(nrLinha: 2, nrColuna: 0),
-      PosicaoBloco(nrLinha: 3, nrColuna: 0),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
     ],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 0, nrColuna: 1),
-      PosicaoBloco(nrLinha: 1, nrColuna: 0),
-      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
     ],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 0, nrColuna: 1),
-      PosicaoBloco(nrLinha: 0, nrColuna: 2),
-      PosicaoBloco(nrLinha: 1, nrColuna: 0),
-      PosicaoBloco(nrLinha: 1, nrColuna: 1),
-      PosicaoBloco(nrLinha: 1, nrColuna: 2),
-      PosicaoBloco(nrLinha: 2, nrColuna: 0),
-      PosicaoBloco(nrLinha: 2, nrColuna: 1),
-      PosicaoBloco(nrLinha: 2, nrColuna: 2),
-    ],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 1)],
-    <PosicaoBloco>[PosicaoBloco(nrLinha: 0, nrColuna: 1), PosicaoBloco(nrLinha: 1, nrColuna: 0), PosicaoBloco(nrLinha: 1, nrColuna: 1)],
-    <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 1, nrColuna: 0),
-      PosicaoBloco(nrLinha: 2, nrColuna: 0),
-      PosicaoBloco(nrLinha: 2, nrColuna: 1),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 2,
+      ),
     ],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 0, nrColuna: 1),
-      PosicaoBloco(nrLinha: 0, nrColuna: 2),
-      PosicaoBloco(nrLinha: 1, nrColuna: 1),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 0,
+      ),
     ],
     <PosicaoBloco>[
-      PosicaoBloco(nrLinha: 0, nrColuna: 0),
-      PosicaoBloco(nrLinha: 0, nrColuna: 1),
-      PosicaoBloco(nrLinha: 1, nrColuna: 1),
-      PosicaoBloco(nrLinha: 1, nrColuna: 2),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 2,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 3,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 3,
+        nrColuna: 0,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 2,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 2,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 2,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 2,
+        nrColuna: 1,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 2,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+    ],
+    <PosicaoBloco>[
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 0,
+      ),
+      PosicaoBloco(
+        nrLinha: 0,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 1,
+      ),
+      PosicaoBloco(
+        nrLinha: 1,
+        nrColuna: 2,
+      ),
     ],
   ];
 
@@ -116,7 +290,12 @@ class BlocosRegras {
       }
     }
 
-    return PecaBloco(listaPosicao: listaPosicao, cdCor: cdCor, qtAltura: nrMaiorLinha + 1, qtLargura: nrMaiorColuna + 1);
+    return PecaBloco(
+      listaPosicao: listaPosicao,
+      cdCor: cdCor,
+      qtAltura: nrMaiorLinha + 1,
+      qtLargura: nrMaiorColuna + 1,
+    );
   }
 
   static List<PecaBloco?> sortearBandeja({Random? aleatorio}) {
@@ -189,11 +368,17 @@ class BlocosRegras {
     final int nrColunaCentral = (nrColunaAlvo - (peca.qtLargura - 1) ~/ 2).clamp(0, qtLado - peca.qtLargura);
 
     if (verificarPecaCabe(listaCelula, peca, nrLinhaCentral, nrColunaCentral)) {
-      return PosicaoBloco(nrLinha: nrLinhaCentral, nrColuna: nrColunaCentral);
+      return PosicaoBloco(
+        nrLinha: nrLinhaCentral,
+        nrColuna: nrColunaCentral,
+      );
     }
 
     if (verificarPecaCabe(listaCelula, peca, nrLinhaAlvo, nrColunaAlvo)) {
-      return PosicaoBloco(nrLinha: nrLinhaAlvo, nrColuna: nrColunaAlvo);
+      return PosicaoBloco(
+        nrLinha: nrLinhaAlvo,
+        nrColuna: nrColunaAlvo,
+      );
     }
 
     PosicaoBloco? melhorOrigem;
@@ -241,7 +426,10 @@ class BlocosRegras {
       return null;
     }
 
-    return PosicaoBloco(nrLinha: nrLinhaOrigem, nrColuna: nrColunaOrigem);
+    return PosicaoBloco(
+      nrLinha: nrLinhaOrigem,
+      nrColuna: nrColunaOrigem,
+    );
   }
 
   static _ResultadoFaixasLimpas _encontrarFaixasLimpas(List<int> listaCelula) {

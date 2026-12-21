@@ -60,8 +60,14 @@ class MemoriaPage extends ConsumerWidget {
           dsTitulo: estado.novoRecorde ? 'Novo recorde!' : 'Todos os pares!',
           dsSubtitulo: 'Você completou os 8 pares',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Jogadas', dsValor: '${estado.qtJogada}'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: estado.qtJogadaRecorde == null ? '—' : '${estado.qtJogadaRecorde}'),
+            EstatisticaResultado(
+              dsRotulo: 'Jogadas',
+              dsValor: '${estado.qtJogada}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: estado.qtJogadaRecorde == null ? '—' : '${estado.qtJogadaRecorde}',
+            ),
           ],
         );
       },
@@ -123,13 +129,20 @@ class MemoriaPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Memória',
-                  acaoDireita: PilulaInfo(dsTexto: '${estado.qtJogada} jogadas'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: '${estado.qtJogada} jogadas',
+                  ),
                 ),
                 Align(
                   alignment: Alignment.centerRight,
-                  child: PilulaInfo(dsTexto: 'Recorde: $dsRecorde', icone: Icons.emoji_events_rounded),
+                  child: PilulaInfo(
+                    dsTexto: 'Recorde: $dsRecorde',
+                    icone: Icons.emoji_events_rounded,
+                  ),
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 CartaoTabuleiro(
                   child: GridView.builder(
                     shrinkWrap: true,
@@ -144,9 +157,17 @@ class MemoriaPage extends ConsumerWidget {
                     itemBuilder: (BuildContext context, int indice) => _montarCarta(context, ref, estado.listaCarta[indice], indice),
                   ),
                 ),
-                const SizedBox(height: 14.0),
-                Text('Encontre todos os 8 pares iguais', textAlign: TextAlign.center, style: tema.textTheme.bodySmall),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
+                Text(
+                  'Encontre todos os 8 pares iguais',
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall,
+                ),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Embaralhar', icone: Icons.shuffle_rounded, expandido: true),
               ],
             ),

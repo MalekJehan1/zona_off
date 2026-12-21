@@ -11,7 +11,9 @@ class FundoApp extends StatelessWidget {
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: cores.corFundo),
+      decoration: BoxDecoration(
+        color: cores.corFundo,
+      ),
       child: CustomPaint(
         painter: _FundoPainter(cores: cores),
         child: child,
@@ -27,7 +29,12 @@ class _FundoPainter extends CustomPainter {
 
   void _desenharMancha(Canvas canvas, Offset centro, double raio, Color cor) {
     final Paint pincel = Paint()
-      ..shader = RadialGradient(colors: <Color>[cor, cor.withValues(alpha: 0.0)]).createShader(Rect.fromCircle(center: centro, radius: raio));
+      ..shader = RadialGradient(colors: <Color>[cor, cor.withValues(alpha: 0.0)]).createShader(
+        Rect.fromCircle(
+          center: centro,
+          radius: raio,
+        ),
+      );
 
     canvas.drawCircle(centro, raio, pincel);
   }

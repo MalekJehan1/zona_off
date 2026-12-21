@@ -33,7 +33,9 @@ class MiniaturaMemoriaWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         _montarCarta(context, virada: true, dsEmoji: '🚀'),
-        const SizedBox(width: 6.0),
+        const SizedBox(
+          width: 6.0,
+        ),
         _montarCarta(context, virada: false, dsEmoji: ''),
       ],
     );

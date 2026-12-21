@@ -19,7 +19,10 @@ class CabecalhoJogo extends StatelessWidget {
     final String dsTextoTitulo = cores.usaNeon ? dsTitulo.toUpperCase() : dsTitulo;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 8.0, bottom: 14.0),
+      padding: const EdgeInsets.only(
+        top: 8.0,
+        bottom: 14.0,
+      ),
       child: Row(
         children: <Widget>[
           GestureDetector(
@@ -33,14 +36,29 @@ class CabecalhoJogo extends StatelessWidget {
                 border: cores.usaNeon ? Border.all(color: cores.corLinha, width: 1.0) : null,
                 boxShadow: cores.usaNeon ? null : <BoxShadow>[BoxShadow(color: cores.corLinha, offset: const Offset(0.0, 4.0))],
               ),
-              child: Icon(Icons.chevron_left_rounded, size: 26.0, color: cores.corTinta),
+              child: Icon(
+                Icons.chevron_left_rounded,
+                size: 26.0,
+                color: cores.corTinta,
+              ),
             ),
           ),
-          const SizedBox(width: 12.0),
-          Expanded(
-            child: Text(dsTextoTitulo, style: tema.textTheme.titleLarge, overflow: TextOverflow.ellipsis),
+          const SizedBox(
+            width: 12.0,
           ),
-          if (acaoDireita != null) ...<Widget>[const SizedBox(width: 8.0), acaoDireita!],
+          Expanded(
+            child: Text(
+              dsTextoTitulo,
+              style: tema.textTheme.titleLarge,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          if (acaoDireita != null) ...<Widget>[
+            const SizedBox(
+              width: 8.0,
+            ),
+            acaoDireita!,
+          ],
         ],
       ),
     );

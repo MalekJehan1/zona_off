@@ -170,8 +170,14 @@ class _QuebraTijolosPageState extends ConsumerState<QuebraTijolosPage> with Widg
           dsTitulo: 'Fim de jogo!',
           dsSubtitulo: estado.novoRecorde ? 'Novo recorde!' : 'Fase ${estado.nrFase}',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Pontuação', dsValor: '${estado.vlPontuacao} pts'),
-            EstatisticaResultado(dsRotulo: 'Recorde', dsValor: '${estado.vlRecorde} pts'),
+            EstatisticaResultado(
+              dsRotulo: 'Pontuação',
+              dsValor: '${estado.vlPontuacao} pts',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Recorde',
+              dsValor: '${estado.vlRecorde} pts',
+            ),
           ],
         );
       },
@@ -226,23 +232,36 @@ class _QuebraTijolosPageState extends ConsumerState<QuebraTijolosPage> with Widg
                   CabecalhoJogo(
                     onVoltar: () => _voltar(context),
                     dsTitulo: 'Quebra-Tijolos',
-                    acaoDireita: PilulaInfo(dsTexto: '${estado.vlPontuacao} pts'),
+                    acaoDireita: PilulaInfo(
+                      dsTexto: '${estado.vlPontuacao} pts',
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      PilulaInfo(dsTexto: 'Fase ${estado.nrFase}'),
-                      PilulaInfo(dsTexto: '${estado.qtVida} vidas', icone: Icons.favorite_rounded),
-                      PilulaInfo(dsTexto: 'Recorde: ${estado.vlRecorde}'),
+                      PilulaInfo(
+                        dsTexto: 'Fase ${estado.nrFase}',
+                      ),
+                      PilulaInfo(
+                        dsTexto: '${estado.qtVida} vidas',
+                        icone: Icons.favorite_rounded,
+                      ),
+                      PilulaInfo(
+                        dsTexto: 'Recorde: ${estado.vlRecorde}',
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 12.0),
+                  const SizedBox(
+                    height: 12.0,
+                  ),
                   Text(
                     estado.dsMensagem,
                     textAlign: TextAlign.center,
                     style: tema.textTheme.bodySmall?.copyWith(color: estado.fimDeJogo ? cores.corCoral : cores.corTintaSuave),
                   ),
-                  const SizedBox(height: 12.0),
+                  const SizedBox(
+                    height: 12.0,
+                  ),
                   CartaoTabuleiro(
                     padding: const EdgeInsets.all(6.0),
                     child: ClipRRect(
@@ -253,7 +272,9 @@ class _QuebraTijolosPageState extends ConsumerState<QuebraTijolosPage> with Widg
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18.0),
+                  const SizedBox(
+                    height: 18.0,
+                  ),
                   Row(
                     children: <Widget>[
                       Expanded(
@@ -264,7 +285,9 @@ class _QuebraTijolosPageState extends ConsumerState<QuebraTijolosPage> with Widg
                           expandido: true,
                         ),
                       ),
-                      const SizedBox(width: 12.0),
+                      const SizedBox(
+                        width: 12.0,
+                      ),
                       Expanded(
                         child: BotaoJogo(
                           onTap: () => _reiniciar(),

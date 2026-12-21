@@ -96,7 +96,15 @@ class JogoDaVelhaNotifier extends Notifier<JogoDaVelhaEstado> {
     ref.read(vibracaoProvider).vibrarSucesso();
 
     if (contraCpu) {
-      await ref.read(recordeRepositorioProvider).salvarRecordeJogoDaVelha(RecordeJogoDaVelha(qtVitoria: qtVitoria, qtDerrota: qtDerrota, qtEmpate: qtEmpate));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeJogoDaVelha(
+            RecordeJogoDaVelha(
+              qtVitoria: qtVitoria,
+              qtDerrota: qtDerrota,
+              qtEmpate: qtEmpate,
+            ),
+          );
     }
 
     await ref.read(hubProvider.notifier).registrarPartidaJogada();

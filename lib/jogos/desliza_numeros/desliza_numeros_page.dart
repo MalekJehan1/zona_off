@@ -75,7 +75,10 @@ class DeslizaNumerosPage extends ConsumerWidget {
           dsTitulo: estado.novoRecorde ? 'Novo recorde!' : 'Você resolveu!',
           dsSubtitulo: 'Tabuleiro ${estado.qtLado}×${estado.qtLado}',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Movimentos', dsValor: '${estado.qtMovimento}'),
+            EstatisticaResultado(
+              dsRotulo: 'Movimentos',
+              dsValor: '${estado.qtMovimento}',
+            ),
             EstatisticaResultado(dsRotulo: 'Tempo', dsValor: DeslizaNumerosRegras.formatarTempo(estado.qtSegundo)),
           ],
         );
@@ -116,21 +119,38 @@ class DeslizaNumerosPage extends ConsumerWidget {
                   acaoDireita: PilulaInfo(dsTexto: DeslizaNumerosRegras.formatarTempo(estado.qtSegundo), icone: Icons.timer_rounded),
                 ),
                 SeletorOpcao<int>(onSelecionar: (int qtLado) => _trocarTamanho(ref, qtLado), listaOpcao: _listaTamanho, valorSelecionado: estado.qtLado),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    PilulaInfo(dsTexto: '${estado.qtMovimento} mov'),
-                    PilulaInfo(dsTexto: 'Recorde: ${_formatarRecorde(estado.recordeAtual)}', icone: Icons.emoji_events_rounded),
+                    PilulaInfo(
+                      dsTexto: '${estado.qtMovimento} mov',
+                    ),
+                    PilulaInfo(
+                      dsTexto: 'Recorde: ${_formatarRecorde(estado.recordeAtual)}',
+                      icone: Icons.emoji_events_rounded,
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 CartaoTabuleiro(
                   child: TabuleiroDeslizaWidget(onTocarPeca: (int indice) => _tocarPeca(ref, indice), qtLado: estado.qtLado, listaPeca: estado.listaPeca),
                 ),
-                const SizedBox(height: 14.0),
-                Text('Toque numa peça na linha ou coluna do espaço vazio', textAlign: TextAlign.center, style: tema.textTheme.bodySmall),
-                const SizedBox(height: 14.0),
+                const SizedBox(
+                  height: 14.0,
+                ),
+                Text(
+                  'Toque numa peça na linha ou coluna do espaço vazio',
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall,
+                ),
+                const SizedBox(
+                  height: 14.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Embaralhar', icone: Icons.shuffle_rounded, expandido: true),
               ],
             ),

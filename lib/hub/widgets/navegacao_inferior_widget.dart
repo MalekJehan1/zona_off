@@ -35,13 +35,22 @@ class NavegacaoInferiorWidget extends StatelessWidget {
       onTap: () => _selecionarAba(indice),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
-        padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 8.0),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 18.0,
+          vertical: 8.0,
+        ),
         decoration: BoxDecoration(color: selecionado ? cores.corNavAtivoFundo : Colors.transparent, borderRadius: BorderRadius.circular(16.0)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(item.icone, size: 22.0, color: corTexto),
-            const SizedBox(height: 2.0),
+            Icon(
+              item.icone,
+              size: 22.0,
+              color: corTexto,
+            ),
+            const SizedBox(
+              height: 2.0,
+            ),
             Text(
               item.dsRotulo,
               style: tema.textTheme.bodySmall?.copyWith(color: corTexto, fontSize: 11.0, fontWeight: FontWeight.w800),
@@ -60,7 +69,10 @@ class NavegacaoInferiorWidget extends StatelessWidget {
       top: false,
       child: Container(
         margin: const EdgeInsets.fromLTRB(16.0, 6.0, 16.0, 14.0),
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 8.0,
+          vertical: 8.0,
+        ),
         decoration: BoxDecoration(
           color: cores.corSuperficie.withValues(alpha: cores.usaNeon ? 0.94 : 1.0),
           borderRadius: BorderRadius.circular(cores.vlRaioCartao),

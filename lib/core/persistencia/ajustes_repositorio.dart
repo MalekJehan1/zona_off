@@ -24,7 +24,10 @@ class AjustesDados {
   }
 
   AjustesDados copyWith({String? dsModoTema, bool? vibrar}) {
-    return AjustesDados(dsModoTema: dsModoTema ?? this.dsModoTema, vibrar: vibrar ?? this.vibrar);
+    return AjustesDados(
+      dsModoTema: dsModoTema ?? this.dsModoTema,
+      vibrar: vibrar ?? this.vibrar,
+    );
   }
 }
 
@@ -39,10 +42,16 @@ class AjustesRepositorio {
     final bool vibrar = LeitorJson.lerBool(mapa, 'vibrar', padrao: AjustesDados.padrao.vibrar);
 
     if (dsModo != 'sistema' && dsModo != 'claro' && dsModo != 'escuro') {
-      return AjustesDados(dsModoTema: AjustesDados.padrao.dsModoTema, vibrar: vibrar);
+      return AjustesDados(
+        dsModoTema: AjustesDados.padrao.dsModoTema,
+        vibrar: vibrar,
+      );
     }
 
-    return AjustesDados(dsModoTema: dsModo, vibrar: vibrar);
+    return AjustesDados(
+      dsModoTema: dsModo,
+      vibrar: vibrar,
+    );
   }
 
   Future<void> salvarAjustes(AjustesDados ajustes) async {

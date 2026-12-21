@@ -96,7 +96,13 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
-    await ref.read(recordeRepositorioProvider).salvarRecordeLigaCores(RecordeLigaCores(qtNivelConcluido: state.nrNivel));
+    await ref
+        .read(recordeRepositorioProvider)
+        .salvarRecordeLigaCores(
+          RecordeLigaCores(
+            qtNivelConcluido: state.nrNivel,
+          ),
+        );
     await ref.read(hubProvider.notifier).registrarPartidaJogada();
   }
 

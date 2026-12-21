@@ -15,8 +15,13 @@ class RecordesPage extends ConsumerWidget {
     final List<Color> listaCor = jogo.buscarCoresCartao(cores);
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 10.0),
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 13.0),
+      margin: const EdgeInsets.only(
+        bottom: 10.0,
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14.0,
+        vertical: 13.0,
+      ),
       decoration: BoxDecoration(
         color: cores.corSuperficie,
         borderRadius: BorderRadius.circular(16.0),
@@ -30,14 +35,25 @@ class RecordesPage extends ConsumerWidget {
             height: 36.0,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: listaCor),
+              gradient: LinearGradient(
+                colors: listaCor,
+              ),
               borderRadius: BorderRadius.circular(11.0),
             ),
-            child: Text(jogo.dsEmoji, style: const TextStyle(fontSize: 18.0)),
+            child: Text(
+              jogo.dsEmoji,
+              style: const TextStyle(
+                fontSize: 18.0,
+              ),
+            ),
           ),
-          const SizedBox(width: 12.0),
+          const SizedBox(
+            width: 12.0,
+          ),
           Expanded(child: Text(cores.usaNeon ? jogo.nmJogo.toUpperCase() : jogo.nmJogo, style: tema.textTheme.bodyMedium)),
-          const SizedBox(width: 8.0),
+          const SizedBox(
+            width: 8.0,
+          ),
           Text(
             dsRecorde,
             style: tema.textTheme.bodySmall?.copyWith(color: cores.corDestaqueTexto, fontWeight: FontWeight.w800),
@@ -61,10 +77,20 @@ class RecordesPage extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(18.0, 12.0, 18.0, 24.0),
         children: <Widget>[
-          Text(dsTitulo, style: tema.textTheme.headlineMedium),
-          const SizedBox(height: 4.0),
-          Text('Tudo salvo no seu aparelho', style: tema.textTheme.bodySmall),
-          const SizedBox(height: 18.0),
+          Text(
+            dsTitulo,
+            style: tema.textTheme.headlineMedium,
+          ),
+          const SizedBox(
+            height: 4.0,
+          ),
+          Text(
+            'Tudo salvo no seu aparelho',
+            style: tema.textTheme.bodySmall,
+          ),
+          const SizedBox(
+            height: 18.0,
+          ),
           for (final JogoInfo jogo in listaDisponivel) _montarLinhaRecorde(context, jogo, jogo.formatarRecorde(repositorio)),
         ],
       ),

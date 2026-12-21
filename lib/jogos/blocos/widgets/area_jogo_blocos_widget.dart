@@ -186,7 +186,11 @@ class _AreaJogoBlocosWidgetState extends State<AreaJogoBlocosWidget> {
       top: centroLocal.dy - vlAltura * 0.5,
       width: vlLargura,
       height: vlAltura,
-      child: IgnorePointer(child: Stack(children: listaQuadrado)),
+      child: IgnorePointer(
+        child: Stack(
+          children: listaQuadrado,
+        ),
+      ),
     );
   }
 
@@ -219,7 +223,9 @@ class _AreaJogoBlocosWidgetState extends State<AreaJogoBlocosWidget> {
                 ),
               ),
             ),
-            const SizedBox(height: 16.0),
+            const SizedBox(
+              height: 16.0,
+            ),
             BandejaPecasWidget(
               onSelecionarPeca: (int indice) => _selecionarPeca(indice),
               onIniciarArraste: (int indice, Offset posicaoGlobal) => _tratarInicioArraste(indice, posicaoGlobal),

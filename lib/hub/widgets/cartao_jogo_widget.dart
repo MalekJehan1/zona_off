@@ -53,7 +53,11 @@ class CartaoJogoWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: cores.usaNeon
                             ? RadialGradient(center: const Alignment(0.0, 1.1), radius: 1.1, colors: <Color>[listaCorArte.first, cores.corArteFundoEscuro])
-                            : LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: listaCorArte),
+                            : LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: listaCorArte,
+                              ),
                       ),
                     ),
                     Center(child: jogo.construtorMiniatura(context)),
@@ -62,7 +66,10 @@ class CartaoJogoWidget extends StatelessWidget {
                         top: 8.0,
                         right: 8.0,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 3.0),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7.0,
+                            vertical: 3.0,
+                          ),
                           decoration: BoxDecoration(color: cores.usaNeon ? cores.corMagenta : cores.corTinta, borderRadius: BorderRadius.circular(8.0)),
                           child: Text(
                             'EM BREVE',
@@ -84,7 +91,9 @@ class CartaoJogoWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(dsNome, style: tema.textTheme.titleMedium?.copyWith(fontSize: 14.5), maxLines: 1, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 2.0),
+                    const SizedBox(
+                      height: 2.0,
+                    ),
                     Text(dsRecorde, style: tema.textTheme.bodySmall?.copyWith(fontSize: 11.0), maxLines: 1, overflow: TextOverflow.ellipsis),
                   ],
                 ),

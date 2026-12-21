@@ -24,7 +24,11 @@ class CartaoDesafioWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(18.0),
         decoration: BoxDecoration(
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: <Color>[cores.corHeroInicio, cores.corHeroFim]),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: <Color>[cores.corHeroInicio, cores.corHeroFim],
+          ),
           borderRadius: BorderRadius.circular(26.0),
           border: cores.usaNeon ? Border.all(color: cores.corMagenta, width: cores.vlBordaNeon) : null,
           boxShadow: cores.usaNeon
@@ -49,25 +53,36 @@ class CartaoDesafioWidget extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(height: 4.0),
+                  const SizedBox(
+                    height: 4.0,
+                  ),
                   Text(
                     dsNome,
                     style: tema.textTheme.headlineMedium?.copyWith(color: cores.corTextoSobreDestaque, fontSize: cores.usaNeon ? 20.0 : 22.0),
                   ),
-                  const SizedBox(height: 4.0),
+                  const SizedBox(
+                    height: 4.0,
+                  ),
                   Text(jogo.dsResumo, style: tema.textTheme.bodySmall?.copyWith(color: cores.corTextoSobreDestaque.withValues(alpha: 0.90))),
-                  const SizedBox(height: 12.0),
+                  const SizedBox(
+                    height: 12.0,
+                  ),
                   BotaoJogo(
                     onTap: () => _acionarJogar(),
                     dsRotulo: 'Jogar',
                     estilo: EstiloBotaoJogo.hero,
                     icone: Icons.play_arrow_rounded,
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 8.0,
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 10.0),
+            const SizedBox(
+              width: 10.0,
+            ),
             Transform.rotate(angle: 0.12, child: jogo.construtorMiniatura(context)),
           ],
         ),

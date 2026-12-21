@@ -74,10 +74,16 @@ class TabuleiroSudokuWidget extends StatelessWidget {
           border: Border(
             right: vlBordaDireita == 0.0
                 ? BorderSide.none
-                : BorderSide(color: nrColuna == 2 || nrColuna == 5 ? corBordaForte : cores.corLinha, width: vlBordaDireita),
+                : BorderSide(
+                    color: nrColuna == 2 || nrColuna == 5 ? corBordaForte : cores.corLinha,
+                    width: vlBordaDireita,
+                  ),
             bottom: vlBordaBaixo == 0.0
                 ? BorderSide.none
-                : BorderSide(color: nrLinha == 2 || nrLinha == 5 ? corBordaForte : cores.corLinha, width: vlBordaBaixo),
+                : BorderSide(
+                    color: nrLinha == 2 || nrLinha == 5 ? corBordaForte : cores.corLinha,
+                    width: vlBordaBaixo,
+                  ),
           ),
         ),
         child: Text(
@@ -98,13 +104,18 @@ class TabuleiroSudokuWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.0),
-          border: Border.all(color: corBordaForte, width: 2.0),
+          border: Border.all(
+            color: corBordaForte,
+            width: 2.0,
+          ),
         ),
         clipBehavior: Clip.antiAlias,
         child: GridView.builder(
           physics: const NeverScrollableScrollPhysics(),
           itemCount: SudokuRegras.qtTotalCasa,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: SudokuRegras.qtLado),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: SudokuRegras.qtLado,
+          ),
           itemBuilder: (BuildContext context, int indice) => _montarCasa(context, indice),
         ),
       ),

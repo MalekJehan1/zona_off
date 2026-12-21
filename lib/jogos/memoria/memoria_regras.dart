@@ -38,7 +38,14 @@ class MemoriaRegras {
     final List<CartaMemoria> listaCarta = <CartaMemoria>[];
 
     for (int indice = 0; indice < listaPar.length; indice++) {
-      listaCarta.add(CartaMemoria(idCarta: indice, dsSimbolo: listaPar[indice], aberta: false, combinada: false));
+      listaCarta.add(
+        CartaMemoria(
+          idCarta: indice,
+          dsSimbolo: listaPar[indice],
+          aberta: false,
+          combinada: false,
+        ),
+      );
     }
 
     return listaCarta;

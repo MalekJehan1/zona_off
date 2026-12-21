@@ -17,12 +17,17 @@ class MiniaturaSudokuWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: cores.usaNeon ? cores.corFundo : cores.corTextoSobreDestaque,
         borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(color: cores.usaNeon ? cores.corCiano : cores.corTinta, width: 1.5),
+        border: Border.all(
+          color: cores.usaNeon ? cores.corCiano : cores.corTinta,
+          width: 1.5,
+        ),
       ),
       child: GridView.builder(
         physics: const NeverScrollableScrollPhysics(),
         itemCount: listaValor.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+        ),
         itemBuilder: (BuildContext context, int indice) {
           final String dsValor = listaValor[indice];
           final bool destaque = indice == 4;
@@ -31,7 +36,10 @@ class MiniaturaSudokuWidget extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: destaque ? (cores.usaNeon ? cores.corCiano.withValues(alpha: 0.25) : cores.corNavAtivoFundo) : null,
-              border: Border.all(color: cores.corLinha, width: 0.6),
+              border: Border.all(
+                color: cores.corLinha,
+                width: 0.6,
+              ),
             ),
             child: Text(
               dsValor,

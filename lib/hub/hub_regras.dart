@@ -44,27 +44,42 @@ class HubRegras {
     final String dsHoje = formatarDataIso(dtHoje);
 
     if (dtUltimoJogo == dsHoje) {
-      return ResultadoSequencia(qtDia: qtDiaAtual <= 0 ? 1 : qtDiaAtual, dtUltimoJogo: dsHoje);
+      return ResultadoSequencia(
+        qtDia: qtDiaAtual <= 0 ? 1 : qtDiaAtual,
+        dtUltimoJogo: dsHoje,
+      );
     }
 
     final DateTime? dtAnterior = _interpretarDataIso(dtUltimoJogo);
 
     if (dtAnterior == null) {
-      return ResultadoSequencia(qtDia: 1, dtUltimoJogo: dsHoje);
+      return ResultadoSequencia(
+        qtDia: 1,
+        dtUltimoJogo: dsHoje,
+      );
     }
 
     final DateTime dtHojeUtc = DateTime.utc(dtHoje.year, dtHoje.month, dtHoje.day);
     final int qtDiferenca = dtHojeUtc.difference(dtAnterior).inDays;
 
     if (qtDiferenca == 1) {
-      return ResultadoSequencia(qtDia: qtDiaAtual + 1, dtUltimoJogo: dsHoje);
+      return ResultadoSequencia(
+        qtDia: qtDiaAtual + 1,
+        dtUltimoJogo: dsHoje,
+      );
     }
 
     if (qtDiferenca <= 0) {
-      return ResultadoSequencia(qtDia: qtDiaAtual <= 0 ? 1 : qtDiaAtual, dtUltimoJogo: dsHoje);
+      return ResultadoSequencia(
+        qtDia: qtDiaAtual <= 0 ? 1 : qtDiaAtual,
+        dtUltimoJogo: dsHoje,
+      );
     }
 
-    return ResultadoSequencia(qtDia: 1, dtUltimoJogo: dsHoje);
+    return ResultadoSequencia(
+      qtDia: 1,
+      dtUltimoJogo: dsHoje,
+    );
   }
 
   static DateTime? _interpretarDataIso(String dsData) {

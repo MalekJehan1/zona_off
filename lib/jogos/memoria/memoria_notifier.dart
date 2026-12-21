@@ -98,7 +98,13 @@ class MemoriaNotifier extends Notifier<MemoriaEstado> {
     ref.read(vibracaoProvider).vibrarSucesso();
 
     if (melhorou) {
-      await ref.read(recordeRepositorioProvider).salvarRecordeMemoria(RecordeMemoria(qtJogadaMinima: qtJogada));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeMemoria(
+            RecordeMemoria(
+              qtJogadaMinima: qtJogada,
+            ),
+          );
     }
 
     await ref.read(hubProvider.notifier).registrarPartidaJogada();

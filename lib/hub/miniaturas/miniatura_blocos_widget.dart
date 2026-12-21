@@ -29,14 +29,22 @@ class MiniaturaBlocosWidget extends StatelessWidget {
 
     for (int nrLinha = 0; nrLinha < _qtLado; nrLinha++) {
       if (nrLinha > 0) {
-        listaLinha.add(const SizedBox(height: 3.0));
+        listaLinha.add(
+          const SizedBox(
+            height: 3.0,
+          ),
+        );
       }
 
       final List<Widget> listaCelula = <Widget>[];
 
       for (int nrColuna = 0; nrColuna < _qtLado; nrColuna++) {
         if (nrColuna > 0) {
-          listaCelula.add(const SizedBox(width: 3.0));
+          listaCelula.add(
+            const SizedBox(
+              width: 3.0,
+            ),
+          );
         }
 
         final int cdCor = _listaCorExemplo[nrLinha * _qtLado + nrColuna];
@@ -44,9 +52,17 @@ class MiniaturaBlocosWidget extends StatelessWidget {
         listaCelula.add(_montarCelula(context, cdCor));
       }
 
-      listaLinha.add(Row(mainAxisSize: MainAxisSize.min, children: listaCelula));
+      listaLinha.add(
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: listaCelula,
+        ),
+      );
     }
 
-    return Column(mainAxisSize: MainAxisSize.min, children: listaLinha);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: listaLinha,
+    );
   }
 }

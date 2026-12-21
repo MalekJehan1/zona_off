@@ -10,9 +10,18 @@ void main() {
       final Random gerador = Random(42);
 
       expect(listaCorpo, const <PosicaoCobrinha>[
-        PosicaoCobrinha(nrLinha: 7, nrColuna: 7),
-        PosicaoCobrinha(nrLinha: 7, nrColuna: 6),
-        PosicaoCobrinha(nrLinha: 7, nrColuna: 5),
+        PosicaoCobrinha(
+          nrLinha: 7,
+          nrColuna: 7,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 7,
+          nrColuna: 6,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 7,
+          nrColuna: 5,
+        ),
       ]);
 
       for (int rodada = 0; rodada < 100; rodada++) {
@@ -66,17 +75,41 @@ void main() {
     });
 
     test('detecta colisão na parede, no próprio corpo e vitória ao preencher tudo', () {
-      const List<PosicaoCobrinha> listaParede = <PosicaoCobrinha>[PosicaoCobrinha(nrLinha: 0, nrColuna: 13), PosicaoCobrinha(nrLinha: 0, nrColuna: 12)];
+      const List<PosicaoCobrinha> listaParede = <PosicaoCobrinha>[
+        PosicaoCobrinha(
+          nrLinha: 0,
+          nrColuna: 13,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 0,
+          nrColuna: 12,
+        ),
+      ];
       final ResultadoPassoCobrinha resultadoParede = CobrinhaRegras.avancarPasso(listaParede, DirecaoCobrinha.direita, const <DirecaoCobrinha>[], null);
 
       expect(resultadoParede.colidiu, isTrue);
 
       const List<PosicaoCobrinha> listaVolta = <PosicaoCobrinha>[
-        PosicaoCobrinha(nrLinha: 2, nrColuna: 2),
-        PosicaoCobrinha(nrLinha: 2, nrColuna: 3),
-        PosicaoCobrinha(nrLinha: 3, nrColuna: 3),
-        PosicaoCobrinha(nrLinha: 3, nrColuna: 2),
-        PosicaoCobrinha(nrLinha: 3, nrColuna: 1),
+        PosicaoCobrinha(
+          nrLinha: 2,
+          nrColuna: 2,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 2,
+          nrColuna: 3,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 3,
+          nrColuna: 3,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 3,
+          nrColuna: 2,
+        ),
+        PosicaoCobrinha(
+          nrLinha: 3,
+          nrColuna: 1,
+        ),
       ];
 
       final ResultadoPassoCobrinha resultadoCorpo = CobrinhaRegras.avancarPasso(listaVolta, DirecaoCobrinha.baixo, const <DirecaoCobrinha>[], null);
@@ -91,7 +124,12 @@ void main() {
             continue;
           }
 
-          listaQuaseCheia.add(PosicaoCobrinha(nrLinha: nrLinha, nrColuna: nrColuna));
+          listaQuaseCheia.add(
+            PosicaoCobrinha(
+              nrLinha: nrLinha,
+              nrColuna: nrColuna,
+            ),
+          );
         }
       }
 
@@ -99,7 +137,10 @@ void main() {
         listaQuaseCheia,
         DirecaoCobrinha.esquerda,
         const <DirecaoCobrinha>[],
-        const PosicaoCobrinha(nrLinha: 0, nrColuna: 0),
+        const PosicaoCobrinha(
+          nrLinha: 0,
+          nrColuna: 0,
+        ),
       );
 
       expect(resultadoVitoria.colidiu, isFalse);

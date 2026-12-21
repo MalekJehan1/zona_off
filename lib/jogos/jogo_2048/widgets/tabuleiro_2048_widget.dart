@@ -138,7 +138,11 @@ class _Tabuleiro2048WidgetState extends State<Tabuleiro2048Widget> {
             child: GridView.builder(
               physics: const NeverScrollableScrollPhysics(),
               itemCount: widget.listaPeca.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: Jogo2048Regras.qtLado, mainAxisSpacing: 8.0, crossAxisSpacing: 8.0),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: Jogo2048Regras.qtLado,
+                mainAxisSpacing: 8.0,
+                crossAxisSpacing: 8.0,
+              ),
               itemBuilder: (BuildContext context, int indice) => _montarCelula(context, widget.listaPeca[indice]),
             ),
           ),

@@ -21,7 +21,9 @@ class MiniaturaTubosWidget extends StatelessWidget {
       listaCamada.add(
         Container(
           height: 10.0,
-          margin: const EdgeInsets.only(top: 1.5),
+          margin: const EdgeInsets.only(
+            top: 1.5,
+          ),
           decoration: BoxDecoration(color: corLiquido, borderRadius: BorderRadius.circular(3.0)),
         ),
       );
@@ -34,12 +36,25 @@ class MiniaturaTubosWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(9.0)),
         border: Border(
-          left: BorderSide(color: corBorda, width: 2.0),
-          right: BorderSide(color: corBorda, width: 2.0),
-          bottom: BorderSide(color: corBorda, width: 2.0),
+          left: BorderSide(
+            color: corBorda,
+            width: 2.0,
+          ),
+          right: BorderSide(
+            color: corBorda,
+            width: 2.0,
+          ),
+          bottom: BorderSide(
+            color: corBorda,
+            width: 2.0,
+          ),
         ),
       ),
-      child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.stretch, children: listaCamada),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: listaCamada,
+      ),
     );
   }
 
@@ -49,12 +64,20 @@ class MiniaturaTubosWidget extends StatelessWidget {
 
     for (int indice = 0; indice < _listaTuboExemplo.length; indice++) {
       if (indice > 0) {
-        listaFilho.add(const SizedBox(width: 7.0));
+        listaFilho.add(
+          const SizedBox(
+            width: 7.0,
+          ),
+        );
       }
 
       listaFilho.add(_montarTubo(context, _listaTuboExemplo[indice]));
     }
 
-    return Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: listaFilho);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: listaFilho,
+    );
   }
 }

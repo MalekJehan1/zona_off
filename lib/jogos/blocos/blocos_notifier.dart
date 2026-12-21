@@ -177,7 +177,13 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     }
 
     if (bateuRecorde || fimDeJogo) {
-      await ref.read(recordeRepositorioProvider).salvarRecordeBlocos(RecordeBlocos(vlPontuacao: vlPontuacao));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeBlocos(
+            RecordeBlocos(
+              vlPontuacao: vlPontuacao,
+            ),
+          );
     }
 
     if (!fimDeJogo) {

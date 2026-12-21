@@ -40,7 +40,9 @@ class DialogoResultado extends StatelessWidget {
     final CoresJogo cores = tema.extension<CoresJogo>()!;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: const EdgeInsets.symmetric(
+        vertical: 4.0,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
@@ -59,7 +61,9 @@ class DialogoResultado extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24.0),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: 24.0,
+      ),
       child: Container(
         padding: const EdgeInsets.all(22.0),
         decoration: BoxDecoration(
@@ -73,12 +77,30 @@ class DialogoResultado extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(dsTextoTitulo, textAlign: TextAlign.center, style: tema.textTheme.headlineMedium),
-            if (dsSubtitulo != null) ...<Widget>[const SizedBox(height: 6.0), Text(dsSubtitulo!, textAlign: TextAlign.center, style: tema.textTheme.bodySmall)],
+            Text(
+              dsTextoTitulo,
+              textAlign: TextAlign.center,
+              style: tema.textTheme.headlineMedium,
+            ),
+            if (dsSubtitulo != null) ...<Widget>[
+              const SizedBox(
+                height: 6.0,
+              ),
+              Text(
+                dsSubtitulo!,
+                textAlign: TextAlign.center,
+                style: tema.textTheme.bodySmall,
+              ),
+            ],
             if (listaEstatistica.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 16.0),
+              const SizedBox(
+                height: 16.0,
+              ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14.0,
+                  vertical: 10.0,
+                ),
                 decoration: BoxDecoration(
                   color: cores.corSuperficieSecundaria,
                   borderRadius: BorderRadius.circular(14.0),
@@ -87,9 +109,13 @@ class DialogoResultado extends StatelessWidget {
                 child: Column(children: listaEstatistica.map((item) => _montarEstatistica(context, item)).toList()),
               ),
             ],
-            const SizedBox(height: 18.0),
+            const SizedBox(
+              height: 18.0,
+            ),
             BotaoJogo(onTap: () => _acionarJogarNovamente(), dsRotulo: dsBotaoPrincipal, expandido: true),
-            const SizedBox(height: 8.0),
+            const SizedBox(
+              height: 8.0,
+            ),
             BotaoJogo(onTap: () => _acionarVoltar(), dsRotulo: 'Voltar', estilo: EstiloBotaoJogo.secundario, expandido: true),
           ],
         ),

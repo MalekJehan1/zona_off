@@ -69,8 +69,14 @@ class LigaCoresPage extends ConsumerWidget {
           dsSubtitulo: 'Nível ${estado.nrNivel}',
           dsBotaoPrincipal: 'Próximo nível',
           listaEstatistica: <EstatisticaResultado>[
-            EstatisticaResultado(dsRotulo: 'Grade', dsValor: '${estado.qtLado}×${estado.qtLado}'),
-            EstatisticaResultado(dsRotulo: 'Pares', dsValor: '${estado.qtTotalPar}'),
+            EstatisticaResultado(
+              dsRotulo: 'Grade',
+              dsValor: '${estado.qtLado}×${estado.qtLado}',
+            ),
+            EstatisticaResultado(
+              dsRotulo: 'Pares',
+              dsValor: '${estado.qtTotalPar}',
+            ),
           ],
         );
       },
@@ -114,22 +120,33 @@ class LigaCoresPage extends ConsumerWidget {
                 CabecalhoJogo(
                   onVoltar: () => _voltar(context),
                   dsTitulo: 'Liga Cores',
-                  acaoDireita: PilulaInfo(dsTexto: 'Nível ${estado.nrNivel}'),
+                  acaoDireita: PilulaInfo(
+                    dsTexto: 'Nível ${estado.nrNivel}',
+                  ),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    PilulaInfo(dsTexto: '${estado.qtParLigado}/${estado.qtTotalPar} pares'),
-                    PilulaInfo(dsTexto: '${estado.vlPercentualPreenchido}%', icone: Icons.grid_view_rounded),
+                    PilulaInfo(
+                      dsTexto: '${estado.qtParLigado}/${estado.qtTotalPar} pares',
+                    ),
+                    PilulaInfo(
+                      dsTexto: '${estado.vlPercentualPreenchido}%',
+                      icone: Icons.grid_view_rounded,
+                    ),
                   ],
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 Text(
                   dsMensagem,
                   textAlign: TextAlign.center,
                   style: tema.textTheme.bodySmall?.copyWith(color: corMensagem),
                 ),
-                const SizedBox(height: 12.0),
+                const SizedBox(
+                  height: 12.0,
+                ),
                 CartaoTabuleiro(
                   child: TabuleiroLigaCoresWidget(
                     onIniciarDesenho: (int indiceCelula) => _iniciarDesenho(ref, indiceCelula),
@@ -141,7 +158,9 @@ class LigaCoresPage extends ConsumerWidget {
                     cdCorDesenhando: estado.cdCorDesenhando,
                   ),
                 ),
-                const SizedBox(height: 18.0),
+                const SizedBox(
+                  height: 18.0,
+                ),
                 BotaoJogo(onTap: () => _reiniciar(ref), dsRotulo: 'Reiniciar nível', icone: Icons.refresh_rounded, expandido: true),
               ],
             ),

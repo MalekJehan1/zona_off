@@ -14,7 +14,10 @@ class PilulaInfo extends StatelessWidget {
     final CoresJogo cores = tema.extension<CoresJogo>()!;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11.0, vertical: 6.0),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 11.0,
+        vertical: 6.0,
+      ),
       decoration: BoxDecoration(
         color: cores.corSuperficie,
         borderRadius: BorderRadius.circular(12.0),
@@ -24,7 +27,16 @@ class PilulaInfo extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          if (icone != null) ...<Widget>[Icon(icone, size: 14.0, color: corIcone ?? cores.corDestaqueTexto), const SizedBox(width: 5.0)],
+          if (icone != null) ...<Widget>[
+            Icon(
+              icone,
+              size: 14.0,
+              color: corIcone ?? cores.corDestaqueTexto,
+            ),
+            const SizedBox(
+              width: 5.0,
+            ),
+          ],
           Text(
             dsTexto,
             style: tema.textTheme.bodySmall?.copyWith(color: cores.corTinta, fontWeight: FontWeight.w800),

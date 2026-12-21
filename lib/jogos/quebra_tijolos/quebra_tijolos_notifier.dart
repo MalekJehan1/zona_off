@@ -76,7 +76,13 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
       return;
     }
 
-    await ref.read(recordeRepositorioProvider).salvarRecordeQuebraTijolos(RecordeQuebraTijolos(vlPontuacao: vlPontuacao));
+    await ref
+        .read(recordeRepositorioProvider)
+        .salvarRecordeQuebraTijolos(
+          RecordeQuebraTijolos(
+            vlPontuacao: vlPontuacao,
+          ),
+        );
   }
 
   Future<void> registrarPerdaVida(int qtVidaRestante) async {
@@ -87,7 +93,13 @@ class QuebraTijolosNotifier extends Notifier<QuebraTijolosEstado> {
     if (qtVidaRestante <= 0) {
       state = state.copyWith(qtVida: 0, bolaPresa: true, pausado: false, fimDeJogo: true, dsMensagem: 'Fim de jogo!');
       ref.read(vibracaoProvider).vibrarSucesso();
-      await ref.read(recordeRepositorioProvider).salvarRecordeQuebraTijolos(RecordeQuebraTijolos(vlPontuacao: state.vlPontuacao));
+      await ref
+          .read(recordeRepositorioProvider)
+          .salvarRecordeQuebraTijolos(
+            RecordeQuebraTijolos(
+              vlPontuacao: state.vlPontuacao,
+            ),
+          );
       await ref.read(hubProvider.notifier).registrarPartidaJogada();
       return;
     }
