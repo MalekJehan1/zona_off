@@ -10,6 +10,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | P | blocos | sensibilidade acelerada no arraste (1.25× X / 1.38× Y, offset 76 px) e prévia instantânea sem atraso; 56 testes passando |
 | 2026-12-21 | P | blocos | corrige precisão de soltura no arraste (`calcularOrigemPorCentro` + sem reajustar origem já validada); 56 testes passando |
 | 2026-12-21 | M | blocos | arraste direto da bandeja com peça flutuante e prévia ao vivo das linhas/colunas que vão limpar; 55 testes passando |
 | 2026-12-21 | P | blocos | destaque (280 ms) e animação de saída (240 ms) ao completar linhas/colunas; 55 testes passando |

@@ -145,9 +145,7 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
           : <BoxShadow>[BoxShadow(color: cores.corTinta.withValues(alpha: 0.16), offset: const Offset(0.0, 2.0))];
     }
 
-    final Widget celula = AnimatedContainer(
-      duration: const Duration(milliseconds: 90),
-      curve: Curves.easeOut,
+    final Widget celula = Container(
       decoration: BoxDecoration(color: corFundo, borderRadius: BorderRadius.circular(6.0), border: borda, boxShadow: listaSombra),
     );
 
