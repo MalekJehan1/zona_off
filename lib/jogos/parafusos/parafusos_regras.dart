@@ -204,6 +204,53 @@ class ParafusosRegras {
     return qtLivre;
   }
 
+  static bool verificarPartidaValida(
+    NivelParafusos nivel,
+    Set<int> conjuntoParafuso,
+    Set<int> conjuntoPlacaAtiva,
+  ) {
+    final int qtTotalFuro = nivel.qtLinha * nivel.qtColuna;
+
+    if (conjuntoParafuso.length != nivel.conjuntoParafusoInicial.length || conjuntoPlacaAtiva.isEmpty) {
+      return false;
+    }
+
+    for (final int indiceFuro in conjuntoParafuso) {
+      if (indiceFuro < 0 || indiceFuro >= qtTotalFuro) {
+        return false;
+      }
+    }
+
+    final Map<int, PlacaParafuso> mapaPlaca = <int, PlacaParafuso>{};
+
+    for (final PlacaParafuso placa in nivel.listaPlaca) {
+      mapaPlaca[placa.idPlaca] = placa;
+    }
+
+    for (final int idPlaca in conjuntoPlacaAtiva) {
+      final PlacaParafuso? placa = mapaPlaca[idPlaca];
+
+      if (placa == null) {
+        return false;
+      }
+
+      bool possuiParafuso = false;
+
+      for (final int indiceFuro in placa.listaFuro) {
+        if (conjuntoParafuso.contains(indiceFuro)) {
+          possuiParafuso = true;
+          break;
+        }
+      }
+
+      if (!possuiParafuso) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   static bool verificarSoluvel(
     int qtLinha,
     int qtColuna,

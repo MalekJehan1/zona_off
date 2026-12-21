@@ -135,5 +135,41 @@ void main() {
         );
       }
     });
+
+    test('valida partida salva contra o nível gerado', () {
+      final NivelParafusos nivel = ParafusosRegras.gerarNivel(1);
+      final Set<int> conjuntoPlacaAtiva = ParafusosRegras.criarConjuntoPlacaAtivaInicial(nivel.listaPlaca);
+      final Set<int> conjuntoParafuso = Set<int>.from(nivel.conjuntoParafusoInicial);
+
+      expect(ParafusosRegras.verificarPartidaValida(nivel, conjuntoParafuso, conjuntoPlacaAtiva), isTrue);
+      expect(ParafusosRegras.verificarPartidaValida(nivel, conjuntoParafuso, <int>{}), isFalse);
+      expect(ParafusosRegras.verificarPartidaValida(nivel, conjuntoParafuso, <int>{99}), isFalse);
+      expect(ParafusosRegras.verificarPartidaValida(nivel, <int>{0}, conjuntoPlacaAtiva), isFalse);
+
+      final Set<int> conjuntoForaLimite = Set<int>.from(conjuntoParafuso);
+      final int indiceRemovido = conjuntoForaLimite.first;
+
+      conjuntoForaLimite
+        ..remove(indiceRemovido)
+        ..add(nivel.qtLinha * nivel.qtColuna);
+
+      expect(ParafusosRegras.verificarPartidaValida(nivel, conjuntoForaLimite, conjuntoPlacaAtiva), isFalse);
+
+      final PlacaParafuso placaAlvo = nivel.listaPlaca.first;
+      final Set<int> conjuntoSemParafusoNaPlaca = Set<int>.from(conjuntoParafuso)..removeAll(placaAlvo.listaFuro);
+      int indiceFuroSubstituto = 0;
+
+      while (conjuntoSemParafusoNaPlaca.length < conjuntoParafuso.length && indiceFuroSubstituto < nivel.qtLinha * nivel.qtColuna) {
+        if (!placaAlvo.listaFuro.contains(indiceFuroSubstituto)) {
+          conjuntoSemParafusoNaPlaca.add(indiceFuroSubstituto);
+        }
+
+        indiceFuroSubstituto++;
+      }
+
+      if (conjuntoSemParafusoNaPlaca.length == conjuntoParafuso.length) {
+        expect(ParafusosRegras.verificarPartidaValida(nivel, conjuntoSemParafusoNaPlaca, conjuntoPlacaAtiva), isFalse);
+      }
+    });
   });
 }

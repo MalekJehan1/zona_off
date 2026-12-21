@@ -11,6 +11,7 @@ import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_estacionamento_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_parafusos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_quebra_tijolos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_sudoku_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_tubos_widget.dart';
@@ -24,6 +25,7 @@ import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
 import 'package:zona_off/jogos/memoria/memoria_page.dart';
+import 'package:zona_off/jogos/parafusos/parafusos_page.dart';
 import 'package:zona_off/jogos/quebra_tijolos/quebra_tijolos_page.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_page.dart';
 import 'package:zona_off/jogos/tubos_de_cor/tubos_de_cor_page.dart';
@@ -101,6 +103,13 @@ String _formatarRecordeQuebraTijolos(RecordeRepositorio repositorio) {
 
 String _formatarRecordeEstacionamento(RecordeRepositorio repositorio) {
   final RecordeEstacionamento recorde = repositorio.lerRecordeEstacionamento();
+  final int nrNivelAtual = recorde.qtNivelConcluido + 1;
+
+  return 'Nível $nrNivelAtual';
+}
+
+String _formatarRecordeParafusos(RecordeRepositorio repositorio) {
+  final RecordeParafusos recorde = repositorio.lerRecordeParafusos();
   final int nrNivelAtual = recorde.qtNivelConcluido + 1;
 
   return 'Nível $nrNivelAtual';
@@ -247,12 +256,12 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Solte as peças na ordem certa',
     dsEmoji: '🔩',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(
-      dsEmoji: '🔩',
-    ),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const ParafusosPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaParafusosWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoParafusosInicio, cores.corCartaoParafusosFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeParafusos(repositorio),
+    dsChavePartida: Chaves.partidaParafusos,
   ),
   JogoInfo(
     idJogo: 'labirinto_veloz',

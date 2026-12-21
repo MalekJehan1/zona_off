@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: ae41565
@@ -107,10 +107,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
 - Entrega: Parafusos jogável de ponta a ponta com placas em camadas, animação de queda, `Desfazer`, sons, retomada automática com selo `CONTINUAR`, miniatura e recorde.
 - Arquivos: `parafusos_estado.dart`, `parafusos_notifier.dart`, `widgets/tabuleiro_parafusos_widget.dart`, `parafusos_page.dart`, `miniatura_parafusos_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Lógica) e conferir miniatura nos modos claro e escuro — R-11
   - [ ] selecionar parafusos e mover para furos livres; testar bloqueio em furo coberto por barra sólida (`erro`), queda de placa (`acerto`), `Desfazer` e `Reiniciar` — R-02, R-03, R-06, R-09
