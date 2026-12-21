@@ -4,6 +4,7 @@ import 'package:zona_off/ajustes/ajustes_notifier.dart';
 import 'package:zona_off/core/componentes/pilula_info.dart';
 import 'package:zona_off/core/componentes/seletor_opcao.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/som/som_servico.dart';
 import 'package:zona_off/core/tema/cores_jogo.dart';
 
 class AjustesPage extends ConsumerWidget {
@@ -23,6 +24,15 @@ class AjustesPage extends ConsumerWidget {
   void _alternarVibracao(WidgetRef ref) {
     ref.read(ajustesProvider.notifier).alternarVibracao();
     ref.read(vibracaoProvider).vibrarLeve();
+  }
+
+  void _alternarSom(WidgetRef ref) {
+    ref.read(ajustesProvider.notifier).alternarSom();
+    ref.read(vibracaoProvider).vibrarLeve();
+
+    if (ref.read(ajustesProvider).som) {
+      ref.read(somServicoProvider).tocarToque();
+    }
   }
 
   Widget _montarCartaoLinha(BuildContext context, {required Widget child}) {
@@ -160,6 +170,38 @@ class AjustesPage extends ConsumerWidget {
                     width: 12.0,
                   ),
                   _montarInterruptor(context, estado.vibrar),
+                ],
+              ),
+            ),
+          ),
+          GestureDetector(
+            onTap: () => _alternarSom(ref),
+            child: _montarCartaoLinha(
+              context,
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Sons',
+                          style: tema.textTheme.titleMedium,
+                        ),
+                        const SizedBox(
+                          height: 2.0,
+                        ),
+                        Text(
+                          'Efeitos curtos ao jogar e vencer',
+                          style: tema.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 12.0,
+                  ),
+                  _montarInterruptor(context, estado.som),
                 ],
               ),
             ),

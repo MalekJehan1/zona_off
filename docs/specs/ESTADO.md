@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-sons/spec.md` (campo `som` em `ajustes`, ligar em `somServicoProvider` e interruptor **Sons** em Ajustes).
+- **Próxima ação:** implementar **Fase 3** de `docs/specs/2026-12-21-sons/spec.md` (integrar efeitos de som nos 10 jogos).
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | sons | Fase 2 implementada (campo `som` em `ajustes` com padrão `true`, `somServicoProvider` ligado ao ajuste, interruptor **Sons** em Ajustes e teste retrocompatível); 69 testes passando |
 | 2026-12-21 | G | sons | Fase 1 implementada (`flame_audio`, 5 `.wav` próprios ~74 KB, `SomServico` e testes); 68 testes passando |
 | 2026-12-21 | G | sons | pesquisa + spec aprovadas (`flame_audio`, 5 `.wav` próprios, padrão ligado); iniciando Fase 1 |
 | 2026-12-21 | G | retomar-partida | Fase 3 implementada (selo `CONTINUAR` no Hub + refresh ao voltar) — spec concluída; 65 testes passando (pendente validação manual no aparelho) |

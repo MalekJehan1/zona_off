@@ -1,5 +1,6 @@
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zona_off/ajustes/ajustes_notifier.dart';
 
 typedef ReprodutorSom = Future<void> Function(String nmArquivo);
 
@@ -78,7 +79,7 @@ class SomServico {
 
 final Provider<SomServico> somServicoProvider = Provider<SomServico>((Ref ref) {
   bool verificarAtivo() {
-    return true;
+    return ref.read(ajustesProvider).som;
   }
 
   return SomServico(verificarAtivo);

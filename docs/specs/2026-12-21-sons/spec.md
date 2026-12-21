@@ -102,10 +102,10 @@ Regras invioláveis tocadas: Z2, Z3, Z4, Z5, Z7.
 - Entrega: campo `som` (padrão `true`) em `AjustesDados`/`AjustesRepositorio`/`AjustesNotifier` e interruptor **Sons** em `AjustesPage`.
 - Arquivos: `ajustes_repositorio.dart`, `ajustes_notifier.dart`, `ajustes_page.dart`, `ajustes_repositorio_test.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test` (R-05)
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test` (R-05)
 - Teste manual (o dono marca):
   - [ ] alternar **Sons** em Ajustes, fechar e reabrir o app — preferência persiste e toca clique ao ligar — R-06 (claro e escuro)
 
