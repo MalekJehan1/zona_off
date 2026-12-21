@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_estado.dart';
@@ -16,12 +17,17 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     _temporizador = null;
   }
 
-  void _iniciarTemporizador() {
+  void _iniciarTemporizador({int qtSegundoInicial = 0}) {
     if (_temporizador != null) {
       return;
     }
 
-    _dtInicio = DateTime.now();
+    _dtInicio = DateTime.now().subtract(
+      Duration(
+        seconds: qtSegundoInicial,
+      ),
+    );
+
     _temporizador = Timer.periodic(const Duration(milliseconds: 500), (Timer timer) {
       _atualizarTempo();
     });
@@ -56,6 +62,31 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     );
   }
 
+  DeslizaNumerosEstado? _restaurarPartidaSalva() {
+    final PartidaDesliza? partida = ref.read(partidaRepositorioProvider).lerPartidaDesliza();
+
+    if (partida == null) {
+      return null;
+    }
+
+    if (DeslizaNumerosRegras.verificarResolvido(partida.listaPeca)) {
+      return null;
+    }
+
+    final RecordeRepositorio repositorio = ref.read(recordeRepositorioProvider);
+
+    return DeslizaNumerosEstado(
+      qtLado: partida.qtLado,
+      listaPeca: partida.listaPeca,
+      qtMovimento: partida.qtMovimento,
+      qtSegundo: partida.qtSegundo,
+      iniciado: true,
+      resolvido: false,
+      novoRecorde: false,
+      recordeAtual: repositorio.lerRecordeDesliza(partida.qtLado),
+    );
+  }
+
   void trocarTamanho(int qtLado) {
     if (qtLado < DeslizaNumerosRegras.qtLadoMinimo || qtLado > DeslizaNumerosRegras.qtLadoMaximo) {
       return;
@@ -63,12 +94,14 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
 
     _pararTemporizador();
     _dtInicio = null;
+    ref.read(partidaRepositorioProvider).apagarPartidaDesliza();
     state = _criarPartida(qtLado);
   }
 
   void reiniciarPartida() {
     _pararTemporizador();
     _dtInicio = null;
+    ref.read(partidaRepositorioProvider).apagarPartidaDesliza();
     state = _criarPartida(state.qtLado);
   }
 
@@ -81,8 +114,10 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
       return;
     }
 
-    if (!state.iniciado) {
-      _iniciarTemporizador();
+    if (_temporizador == null) {
+      _iniciarTemporizador(
+        qtSegundoInicial: state.qtSegundo,
+      );
     }
 
     final List<int> listaNova = DeslizaNumerosRegras.deslizarFileira(state.listaPeca, indiceToque, state.qtLado);
@@ -92,7 +127,23 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (!resolvido) {
-      state = state.copyWith(listaPeca: listaNova, qtMovimento: qtMovimento, iniciado: true);
+      state = state.copyWith(
+        listaPeca: listaNova,
+        qtMovimento: qtMovimento,
+        iniciado: true,
+      );
+
+      await ref
+          .read(partidaRepositorioProvider)
+          .salvarPartidaDesliza(
+            PartidaDesliza(
+              qtLado: state.qtLado,
+              listaPeca: listaNova,
+              qtMovimento: qtMovimento,
+              qtSegundo: state.qtSegundo,
+            ),
+          );
+
       return;
     }
 
@@ -119,6 +170,7 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     );
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    await ref.read(partidaRepositorioProvider).apagarPartidaDesliza();
 
     if (melhorou) {
       await ref.read(recordeRepositorioProvider).salvarRecordeDesliza(state.qtLado, novoRecorde);
@@ -132,6 +184,13 @@ class DeslizaNumerosNotifier extends Notifier<DeslizaNumerosEstado> {
     ref.onDispose(() {
       _pararTemporizador();
     });
+
+    final DeslizaNumerosEstado? restaurada = _restaurarPartidaSalva();
+
+    if (restaurada != null) {
+      return restaurada;
+    }
+
     return _criarPartida(4);
   }
 }

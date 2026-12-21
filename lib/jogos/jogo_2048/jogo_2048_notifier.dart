@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_estado.dart';
@@ -22,7 +23,34 @@ class Jogo2048Notifier extends Notifier<Jogo2048Estado> {
     );
   }
 
+  Jogo2048Estado? _restaurarPartidaSalva() {
+    final Partida2048? partida = ref.read(partidaRepositorioProvider).lerPartida2048();
+
+    if (partida == null) {
+      return null;
+    }
+
+    if (Jogo2048Regras.verificarFimDeJogo(partida.listaPeca)) {
+      return null;
+    }
+
+    final Recorde2048 recorde = ref.read(recordeRepositorioProvider).lerRecorde2048();
+    final int vlRecorde = partida.vlPontuacao > recorde.vlPontuacao ? partida.vlPontuacao : recorde.vlPontuacao;
+
+    return Jogo2048Estado(
+      listaPeca: partida.listaPeca,
+      vlPontuacao: partida.vlPontuacao,
+      vlRecorde: vlRecorde,
+      vlMaiorPeca: partida.vlMaiorPeca,
+      venceu: partida.venceu,
+      continuandoAposVitoria: partida.venceu,
+      fimDeJogo: false,
+      dialogoVitoriaPendente: false,
+    );
+  }
+
   void reiniciarPartida() {
+    ref.read(partidaRepositorioProvider).apagarPartida2048();
     state = _criarPartida();
   }
 
@@ -64,6 +92,21 @@ class Jogo2048Notifier extends Notifier<Jogo2048Estado> {
       ref.read(vibracaoProvider).vibrarSucesso();
     }
 
+    if (fimDeJogo) {
+      await ref.read(partidaRepositorioProvider).apagarPartida2048();
+    } else {
+      await ref
+          .read(partidaRepositorioProvider)
+          .salvarPartida2048(
+            Partida2048(
+              listaPeca: listaComNova,
+              vlPontuacao: vlPontuacao,
+              vlMaiorPeca: vlMaiorPeca,
+              venceu: state.venceu,
+            ),
+          );
+    }
+
     await ref
         .read(recordeRepositorioProvider)
         .salvarRecorde2048(
@@ -80,6 +123,12 @@ class Jogo2048Notifier extends Notifier<Jogo2048Estado> {
 
   @override
   Jogo2048Estado build() {
+    final Jogo2048Estado? restaurada = _restaurarPartidaSalva();
+
+    if (restaurada != null) {
+      return restaurada;
+    }
+
     return _criarPartida();
   }
 }

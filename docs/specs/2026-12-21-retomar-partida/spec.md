@@ -81,7 +81,7 @@ Novas chaves em `lib/core/persistencia/chaves.dart` (todas incluídas em `Chaves
 // "partida.blocos"
 {
   "versao": 1,
-  "lista_celula": [0, 1, 0, ...], // 64 inteiros (0 = vazio, 1..6 = cor)
+  "lista_celula": [-1, 1, -1, ...], // 64 inteiros (-1 = vazio, 0..5 = cor)
   "lista_peca": [                 // sempre 3 posições; null = já colocada
     {
       "cd_cor": 2,
@@ -160,10 +160,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z8.
 - Entrega: Desliza Números, 2048, Sudoku, Blocos e Liga Cores salvam a cada jogada, restauram ao abrir e limpam ao concluir/reiniciar.
 - Arquivos: os 5 `*_notifier.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test` (todos os testes verdes)
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test` (todos os testes verdes)
 - Teste manual (o dono marca):
   - [ ] Desliza Números: mover peças, sair e reabrir — tabuleiro, movimentos e tempo congelado voltam iguais; próximo movimento retoma o cronômetro — R-04
   - [ ] 2048: jogar, fechar o app e reabrir — tabuleiro e pontos voltam; vencer (2048), sair e reabrir volta em modo continuar — R-05

@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_estado.dart';
@@ -45,15 +46,48 @@ class SudokuNotifier extends Notifier<SudokuEstado> {
     );
   }
 
+  SudokuEstado? _restaurarPartidaSalva(RecordeSudoku recorde) {
+    final PartidaSudoku? partida = ref.read(partidaRepositorioProvider).lerPartidaSudoku();
+
+    if (partida == null) {
+      return null;
+    }
+
+    for (int indice = 0; indice < SudokuRegras.qtTotalCasa; indice++) {
+      final int vlDada = partida.listaDada[indice];
+
+      if (vlDada != 0 && partida.listaAtual[indice] != vlDada) {
+        return null;
+      }
+    }
+
+    if (SudokuRegras.verificarResolvido(partida.listaAtual)) {
+      return null;
+    }
+
+    return SudokuEstado(
+      dificuldade: partida.dificuldade,
+      listaDada: partida.listaDada,
+      listaAtual: partida.listaAtual,
+      listaConflito: SudokuRegras.listarIndicesConflito(partida.listaAtual),
+      indiceSelecionado: null,
+      gerando: false,
+      resolvido: false,
+      recorde: recorde,
+    );
+  }
+
   void trocarDificuldade(DificuldadeSudoku dificuldade) {
     if (dificuldade == state.dificuldade && state.gerando) {
       return;
     }
 
+    ref.read(partidaRepositorioProvider).apagarPartidaSudoku();
     _gerarPartida(dificuldade);
   }
 
   void reiniciarPartida() {
+    ref.read(partidaRepositorioProvider).apagarPartidaSudoku();
     _gerarPartida(state.dificuldade);
   }
 
@@ -89,16 +123,36 @@ class SudokuNotifier extends Notifier<SudokuEstado> {
     ref.read(vibracaoProvider).vibrarLeve();
 
     if (!resolvido) {
-      state = state.copyWith(listaAtual: listaNova, listaConflito: listaConflito);
+      state = state.copyWith(
+        listaAtual: listaNova,
+        listaConflito: listaConflito,
+      );
+
+      await ref
+          .read(partidaRepositorioProvider)
+          .salvarPartidaSudoku(
+            PartidaSudoku(
+              dificuldade: state.dificuldade,
+              listaDada: state.listaDada,
+              listaAtual: listaNova,
+            ),
+          );
+
       return;
     }
 
     final RecordeSudoku recordeAtual = state.recorde;
     final RecordeSudoku recordeNovo = _incrementarRecorde(recordeAtual, state.dificuldade);
 
-    state = state.copyWith(listaAtual: listaNova, listaConflito: const <int>{}, resolvido: true, recorde: recordeNovo);
+    state = state.copyWith(
+      listaAtual: listaNova,
+      listaConflito: const <int>{},
+      resolvido: true,
+      recorde: recordeNovo,
+    );
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    await ref.read(partidaRepositorioProvider).apagarPartidaSudoku();
     await ref.read(recordeRepositorioProvider).salvarRecordeSudoku(recordeNovo);
     await ref.read(hubProvider.notifier).registrarPartidaJogada();
   }
@@ -129,6 +183,11 @@ class SudokuNotifier extends Notifier<SudokuEstado> {
   @override
   SudokuEstado build() {
     final RecordeSudoku recorde = ref.read(recordeRepositorioProvider).lerRecordeSudoku();
+    final SudokuEstado? restaurada = _restaurarPartidaSalva(recorde);
+
+    if (restaurada != null) {
+      return restaurada;
+    }
 
     Future<void>.microtask(() {
       if (ref.mounted) {

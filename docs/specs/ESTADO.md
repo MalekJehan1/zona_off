@@ -5,7 +5,7 @@ Uma linha por evento, mais recente em cima.
 ## Ativo
 
 - **v4** — roteiro em `docs/specs/2026-12-21-plano-v4/plano.md` (ordem "base primeiro").
-- **Próxima ação:** implementar **Fase 2** de `docs/specs/2026-12-21-retomar-partida/spec.md` (integrar `PartidaRepositorio` nos 5 notifiers).
+- **Próxima ação:** implementar **Fase 3** de `docs/specs/2026-12-21-retomar-partida/spec.md` (selo `CONTINUAR` no Hub e atualização ao voltar).
 - Em paralelo (dono): validação manual no aparelho de `tubos-de-cor`, `blocos`, `liga-cores`, `cobrinha` e `quebra-tijolos` (+ smoke rápido pós-R2 em 2–3 jogos).
 - Dívidas pequenas anotadas para tarefa P:
   - pontos cegos do regex R2 no `checar_padrao.py` (genéricos `<T>`, parênteses aninhados, construtores privados `_Nome`, métodos em minúscula como `copyWith` e atribuição/retorno) — 35 ocorrências na amostra `desliza_numeros` + `blocos`; confirmar se `withValues(alpha: ...)` entra ou não;
@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | G | retomar-partida | Fase 2 implementada (persistência nos 5 notifiers: Desliza, 2048, Sudoku, Blocos, Liga Cores); 65 testes passando |
 | 2026-12-21 | G | retomar-partida | Fase 1 implementada (`PartidaRepositorio`, `apagar`, helpers `LeitorJson`, 5 chaves); 65 testes passando |
 | 2026-12-21 | G | retomar-partida | pesquisa + spec aprovadas (5 jogos, gravação por jogada, selo `CONTINUAR`); iniciando Fase 1 |
 | 2026-12-21 | M | ajustes-padrao | implementada: checador corrigido no Windows + `r13_isentos` para `ColorScheme`, `trailing_commas: preserve`, 362 R2 aplicadas em 67 arquivos (`lib/` e `test/`), `padrao.md` e specs do Blocos/v1 atualizadas; analyze limpo, 56 testes passando |

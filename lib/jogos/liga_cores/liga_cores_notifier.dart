@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_estado.dart';
@@ -20,6 +21,58 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
       qtTotalPar: nivel.qtCor,
       vlPercentualPreenchido: 0,
       todosLigados: false,
+      resolvido: false,
+    );
+  }
+
+  LigaCoresEstado? _restaurarPartidaSalva() {
+    final PartidaLigaCores? partida = ref.read(partidaRepositorioProvider).lerPartidaLigaCores();
+
+    if (partida == null) {
+      return null;
+    }
+
+    final NivelLigaCores nivel = LigaCoresRegras.gerarNivel(partida.nrNivel);
+
+    if (nivel.qtLado != partida.qtLado) {
+      return null;
+    }
+
+    final int qtTotalCelula = nivel.qtLado * nivel.qtLado;
+    final Map<int, List<int>> mapaCaminho = LigaCoresRegras.criarMapaCaminhoVazio(nivel.qtCor);
+
+    for (final MapEntry<int, List<int>> entrada in partida.mapaCaminho.entries) {
+      if (entrada.key < 0 || entrada.key >= nivel.qtCor) {
+        return null;
+      }
+
+      for (final int indiceCelula in entrada.value) {
+        if (indiceCelula < 0 || indiceCelula >= qtTotalCelula) {
+          return null;
+        }
+      }
+
+      mapaCaminho[entrada.key] = List<int>.from(entrada.value);
+    }
+
+    if (LigaCoresRegras.verificarResolvido(nivel.mapaPonta, mapaCaminho, nivel.qtLado)) {
+      return null;
+    }
+
+    final int qtParLigado = LigaCoresRegras.contarParesLigados(nivel.mapaPonta, mapaCaminho);
+    final int vlPercentualPreenchido = LigaCoresRegras.calcularPercentualPreenchido(mapaCaminho, nivel.qtLado);
+    final bool todosLigados = LigaCoresRegras.verificarTodosLigados(nivel.mapaPonta, mapaCaminho);
+
+    return LigaCoresEstado(
+      nrNivel: nivel.nrNivel,
+      qtLado: nivel.qtLado,
+      mapaPonta: nivel.mapaPonta,
+      mapaCaminho: mapaCaminho,
+      cdCorDesenhando: null,
+      qtParLigado: qtParLigado,
+      qtTotalPar: nivel.qtCor,
+      vlPercentualPreenchido: vlPercentualPreenchido,
+      todosLigados: todosLigados,
       resolvido: false,
     );
   }
@@ -89,13 +142,31 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
 
     final bool resolvido = LigaCoresRegras.verificarResolvido(state.mapaPonta, state.mapaCaminho, state.qtLado);
 
-    state = state.copyWith(limparDesenho: true, resolvido: resolvido);
+    state = state.copyWith(
+      limparDesenho: true,
+      resolvido: resolvido,
+    );
 
     if (!resolvido) {
+      if (LigaCoresRegras.calcularCelulasPreenchidas(state.mapaCaminho) > 0) {
+        await ref
+            .read(partidaRepositorioProvider)
+            .salvarPartidaLigaCores(
+              PartidaLigaCores(
+                nrNivel: state.nrNivel,
+                qtLado: state.qtLado,
+                mapaCaminho: state.mapaCaminho,
+              ),
+            );
+      } else {
+        await ref.read(partidaRepositorioProvider).apagarPartidaLigaCores();
+      }
+
       return;
     }
 
     ref.read(vibracaoProvider).vibrarSucesso();
+    await ref.read(partidaRepositorioProvider).apagarPartidaLigaCores();
     await ref
         .read(recordeRepositorioProvider)
         .salvarRecordeLigaCores(
@@ -109,15 +180,30 @@ class LigaCoresNotifier extends Notifier<LigaCoresEstado> {
   void reiniciarNivel() {
     final Map<int, List<int>> mapaVazio = LigaCoresRegras.criarMapaCaminhoVazio(state.qtTotalPar);
 
-    state = state.copyWith(mapaCaminho: mapaVazio, limparDesenho: true, qtParLigado: 0, vlPercentualPreenchido: 0, todosLigados: false, resolvido: false);
+    ref.read(partidaRepositorioProvider).apagarPartidaLigaCores();
+    state = state.copyWith(
+      mapaCaminho: mapaVazio,
+      limparDesenho: true,
+      qtParLigado: 0,
+      vlPercentualPreenchido: 0,
+      todosLigados: false,
+      resolvido: false,
+    );
   }
 
   void avancarNivel() {
+    ref.read(partidaRepositorioProvider).apagarPartidaLigaCores();
     state = _criarEstadoNivel(state.nrNivel + 1);
   }
 
   @override
   LigaCoresEstado build() {
+    final LigaCoresEstado? restaurada = _restaurarPartidaSalva();
+
+    if (restaurada != null) {
+      return restaurada;
+    }
+
     final RecordeLigaCores recorde = ref.read(recordeRepositorioProvider).lerRecordeLigaCores();
 
     return _criarEstadoNivel(recorde.qtNivelConcluido + 1);

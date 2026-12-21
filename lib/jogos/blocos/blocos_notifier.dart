@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zona_off/core/feedback/vibracao.dart';
+import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/core/persistencia/recorde_repositorio.dart';
 import 'package:zona_off/hub/hub_notifier.dart';
 import 'package:zona_off/jogos/blocos/blocos_estado.dart';
@@ -30,6 +31,68 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
       fimDeJogo: false,
       novoRecorde: false,
     );
+  }
+
+  BlocosEstado? _restaurarPartidaSalva() {
+    final PartidaBlocos? partida = ref.read(partidaRepositorioProvider).lerPartidaBlocos();
+
+    if (partida == null) {
+      return null;
+    }
+
+    for (final int cdCelula in partida.listaCelula) {
+      if (cdCelula < -1 || cdCelula >= BlocosRegras.qtCor) {
+        return null;
+      }
+    }
+
+    if (BlocosRegras.verificarBandejaVazia(partida.listaPeca)) {
+      return null;
+    }
+
+    if (BlocosRegras.verificarFimDeJogo(partida.listaCelula, partida.listaPeca)) {
+      return null;
+    }
+
+    final RecordeBlocos recorde = ref.read(recordeRepositorioProvider).lerRecordeBlocos();
+    final int vlRecorde = partida.vlPontuacao > recorde.vlPontuacao ? partida.vlPontuacao : recorde.vlPontuacao;
+
+    return BlocosEstado(
+      listaCelula: partida.listaCelula,
+      listaPeca: partida.listaPeca,
+      listaIndiceLimpando: const <int>{},
+      indiceSelecionado: null,
+      vlPontuacao: partida.vlPontuacao,
+      vlRecorde: vlRecorde,
+      dsMensagem: _dsMensagemSelecionar,
+      animandoSaida: false,
+      fimDeJogo: false,
+      novoRecorde: partida.novoRecorde,
+    );
+  }
+
+  Future<void> _persistirPartida({
+    required bool fimDeJogo,
+    required List<int> listaCelula,
+    required List<PecaBloco?> listaPeca,
+    required int vlPontuacao,
+    required bool novoRecorde,
+  }) async {
+    if (fimDeJogo) {
+      await ref.read(partidaRepositorioProvider).apagarPartidaBlocos();
+      return;
+    }
+
+    await ref
+        .read(partidaRepositorioProvider)
+        .salvarPartidaBlocos(
+          PartidaBlocos(
+            listaCelula: listaCelula,
+            listaPeca: listaPeca,
+            vlPontuacao: vlPontuacao,
+            novoRecorde: novoRecorde,
+          ),
+        );
   }
 
   String _montarMensagem(ResultadoEncaixeBlocos resultado, bool fimDeJogo) {
@@ -121,6 +184,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     final bool bateuRecorde = vlPontuacao > state.vlRecorde;
     final int vlRecorde = bateuRecorde ? vlPontuacao : state.vlRecorde;
     final bool fimDeJogo = BlocosRegras.verificarFimDeJogo(resultado.listaCelula, listaPecaNova);
+    final bool novoRecorde = state.novoRecorde || bateuRecorde;
 
     ref.read(vibracaoProvider).vibrarLeve();
 
@@ -137,7 +201,15 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
         vlRecorde: vlRecorde,
         dsMensagem: dsMensagemLimpeza,
         animandoSaida: false,
-        novoRecorde: state.novoRecorde || bateuRecorde,
+        novoRecorde: novoRecorde,
+      );
+
+      await _persistirPartida(
+        fimDeJogo: fimDeJogo,
+        listaCelula: resultado.listaCelula,
+        listaPeca: listaPecaNova,
+        vlPontuacao: vlPontuacao,
+        novoRecorde: novoRecorde,
       );
 
       await Future<void>.delayed(_tempoDestaqueLimpeza);
@@ -172,7 +244,15 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
         vlRecorde: vlRecorde,
         dsMensagem: dsMensagem,
         fimDeJogo: fimDeJogo,
-        novoRecorde: state.novoRecorde || bateuRecorde,
+        novoRecorde: novoRecorde,
+      );
+
+      await _persistirPartida(
+        fimDeJogo: fimDeJogo,
+        listaCelula: resultado.listaCelula,
+        listaPeca: listaPecaNova,
+        vlPontuacao: vlPontuacao,
+        novoRecorde: novoRecorde,
       );
     }
 
@@ -195,11 +275,18 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
   }
 
   void reiniciarPartida() {
+    ref.read(partidaRepositorioProvider).apagarPartidaBlocos();
     state = _criarPartida();
   }
 
   @override
   BlocosEstado build() {
+    final BlocosEstado? restaurada = _restaurarPartidaSalva();
+
+    if (restaurada != null) {
+      return restaurada;
+    }
+
     return _criarPartida();
   }
 }
