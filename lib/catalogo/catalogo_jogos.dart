@@ -8,6 +8,7 @@ import 'package:zona_off/hub/miniaturas/miniatura_blocos_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_cobrinha_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_desliza_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_em_breve_widget.dart';
+import 'package:zona_off/hub/miniaturas/miniatura_estacionamento_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_liga_cores_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_memoria_widget.dart';
 import 'package:zona_off/hub/miniaturas/miniatura_quebra_tijolos_widget.dart';
@@ -18,6 +19,7 @@ import 'package:zona_off/jogos/blocos/blocos_page.dart';
 import 'package:zona_off/jogos/cobrinha/cobrinha_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_page.dart';
 import 'package:zona_off/jogos/desliza_numeros/desliza_numeros_regras.dart';
+import 'package:zona_off/jogos/estacionamento/estacionamento_page.dart';
 import 'package:zona_off/jogos/jogo_2048/jogo_2048_page.dart';
 import 'package:zona_off/jogos/jogo_da_velha/jogo_da_velha_page.dart';
 import 'package:zona_off/jogos/liga_cores/liga_cores_page.dart';
@@ -95,6 +97,13 @@ String _formatarRecordeQuebraTijolos(RecordeRepositorio repositorio) {
   final RecordeQuebraTijolos recorde = repositorio.lerRecordeQuebraTijolos();
 
   return 'Recorde: ${recorde.vlPontuacao} pts';
+}
+
+String _formatarRecordeEstacionamento(RecordeRepositorio repositorio) {
+  final RecordeEstacionamento recorde = repositorio.lerRecordeEstacionamento();
+  final int nrNivelAtual = recorde.qtNivelConcluido + 1;
+
+  return 'Nível $nrNivelAtual';
 }
 
 String _formatarEmBreve(RecordeRepositorio repositorio) {
@@ -225,12 +234,12 @@ final List<JogoInfo> listaJogo = <JogoInfo>[
     dsResumo: 'Libere a saída no trânsito',
     dsEmoji: '🚗',
     categoria: CategoriaJogo.logica,
-    disponivel: false,
-    construtorMiniatura: (BuildContext context) => const MiniaturaEmBreveWidget(
-      dsEmoji: '🚗',
-    ),
-    buscarCoresCartao: (CoresJogo cores) => _buscarCoresEmBreve(cores),
-    formatarRecorde: (RecordeRepositorio repositorio) => _formatarEmBreve(repositorio),
+    disponivel: true,
+    construtorPagina: (BuildContext context) => const EstacionamentoPage(),
+    construtorMiniatura: (BuildContext context) => const MiniaturaEstacionamentoWidget(),
+    buscarCoresCartao: (CoresJogo cores) => <Color>[cores.corCartaoEstacionamentoInicio, cores.corCartaoEstacionamentoFim],
+    formatarRecorde: (RecordeRepositorio repositorio) => _formatarRecordeEstacionamento(repositorio),
+    dsChavePartida: Chaves.partidaEstacionamento,
   ),
   JogoInfo(
     idJogo: 'parafusos',

@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-21
 branch: main
 commit_base: 009926e
@@ -115,10 +115,10 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
 - Entrega: Estacionamento jogável de ponta a ponta com arraste suave no eixo, animação de saída, `Desfazer`, sons, retomada automática com selo `CONTINUAR` no Hub, miniatura e recorde.
 - Arquivos: `estacionamento_estado.dart`, `estacionamento_notifier.dart`, `widgets/tabuleiro_estacionamento_widget.dart`, `estacionamento_page.dart`, `miniatura_estacionamento_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado
+  - [x] revisão de padrão sem achado pendente
+  - [x] `flutter test`
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Lógica) e conferir miniatura nos modos claro e escuro — R-10
   - [ ] arrastar veículos horizontais e verticais sem atravessar outros nem sair da grade; conferir contagem de movimentos e `Desfazer`/`Reiniciar` — R-03, R-05
