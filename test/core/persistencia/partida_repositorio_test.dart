@@ -4,6 +4,7 @@ import 'package:zona_off/core/persistencia/chaves.dart';
 import 'package:zona_off/core/persistencia/partida_repositorio.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 import 'package:zona_off/jogos/estacionamento/estacionamento_regras.dart';
+import 'package:zona_off/jogos/hexagonos/hexagonos_regras.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_regras.dart';
 
 void main() {
@@ -249,6 +250,58 @@ void main() {
       expect(repositorio.verificarPartidaSalva(Chaves.partidaParafusos), isFalse);
     });
 
+    test('salva, recupera e remove partida do Hexágonos com coordenadas negativas', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final PartidaRepositorio repositorio = PartidaRepositorio(armazenamento);
+      final List<int> listaCelula = List<int>.filled(HexagonosRegras.qtTotalCelula, -1);
+      listaCelula[10] = 4;
+      const PecaHexagono peca = PecaHexagono(
+        listaCoordenada: <CoordenadaHexagono>[
+          CoordenadaHexagono(
+            nrQ: -1,
+            nrR: 0,
+          ),
+          CoordenadaHexagono(
+            nrQ: 0,
+            nrR: 0,
+          ),
+        ],
+        cdCor: 2,
+      );
+
+      await repositorio.salvarPartidaHexagonos(
+        PartidaHexagonos(
+          listaCelula: listaCelula,
+          listaPeca: const <PecaHexagono?>[peca, null, null],
+          vlPontuacao: 75,
+          novoRecorde: true,
+        ),
+      );
+
+      final PartidaHexagonos? lida = repositorio.lerPartidaHexagonos();
+
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaHexagonos), isTrue);
+      expect(lida, isNotNull);
+      expect(lida?.listaCelula[10], 4);
+      expect(lida?.listaPeca.length, 3);
+      expect(lida?.listaPeca[0]?.cdCor, 2);
+      expect(
+        lida?.listaPeca[0]?.listaCoordenada.first,
+        const CoordenadaHexagono(
+          nrQ: -1,
+          nrR: 0,
+        ),
+      );
+      expect(lida?.listaPeca[1], isNull);
+      expect(lida?.vlPontuacao, 75);
+      expect(lida?.novoRecorde, isTrue);
+
+      await repositorio.apagarPartidaHexagonos();
+
+      expect(repositorio.lerPartidaHexagonos(), isNull);
+      expect(repositorio.verificarPartidaSalva(Chaves.partidaHexagonos), isFalse);
+    });
+
     test('descarta JSON corrompido, versão antiga ou dimensões inválidas', () async {
       final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria(
         <String, String>{
@@ -259,6 +312,7 @@ void main() {
           Chaves.partidaLigaCores: '{"versao": 1, "nr_nivel": 0, "qt_lado": 5, "mapa_caminho": {}}',
           Chaves.partidaEstacionamento: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "qt_meta": 4, "lista_veiculo": []}',
           Chaves.partidaParafusos: '{"versao": 1, "nr_nivel": 1, "qt_movimento": 0, "lista_parafuso": [], "lista_id_placa_ativa": []}',
+          Chaves.partidaHexagonos: '{"versao": 1, "lista_celula": [-1], "lista_peca": [], "vl_pontuacao": 0}',
         },
       );
 
@@ -271,6 +325,7 @@ void main() {
       expect(repositorio.lerPartidaLigaCores(), isNull);
       expect(repositorio.lerPartidaEstacionamento(), isNull);
       expect(repositorio.lerPartidaParafusos(), isNull);
+      expect(repositorio.lerPartidaHexagonos(), isNull);
     });
   });
 }

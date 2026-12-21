@@ -94,6 +94,14 @@ class RecordeParafusos {
   });
 }
 
+class RecordeHexagonos {
+  final int vlPontuacao;
+
+  const RecordeHexagonos({
+    required this.vlPontuacao,
+  });
+}
+
 class RecordeRepositorio {
   final ArmazenamentoLocal _armazenamento;
 
@@ -350,6 +358,30 @@ class RecordeRepositorio {
       Chaves.recordeParafusos,
       <String, dynamic>{
         'qt_nivel_concluido': recorde.qtNivelConcluido,
+      },
+    );
+  }
+
+  RecordeHexagonos lerRecordeHexagonos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.recordeHexagonos);
+    final int vlPontuacao = LeitorJson.lerInt(mapa, 'vl_pontuacao');
+
+    return RecordeHexagonos(
+      vlPontuacao: vlPontuacao < 0 ? 0 : vlPontuacao,
+    );
+  }
+
+  Future<void> salvarRecordeHexagonos(RecordeHexagonos recorde) async {
+    final RecordeHexagonos atual = lerRecordeHexagonos();
+
+    if (recorde.vlPontuacao <= atual.vlPontuacao) {
+      return;
+    }
+
+    await _armazenamento.salvarJson(
+      Chaves.recordeHexagonos,
+      <String, dynamic>{
+        'vl_pontuacao': recorde.vlPontuacao,
       },
     );
   }

@@ -4,6 +4,7 @@ import 'package:zona_off/core/persistencia/chaves.dart';
 import 'package:zona_off/core/persistencia/leitor_json.dart';
 import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 import 'package:zona_off/jogos/estacionamento/estacionamento_regras.dart';
+import 'package:zona_off/jogos/hexagonos/hexagonos_regras.dart';
 import 'package:zona_off/jogos/sudoku/sudoku_regras.dart';
 
 class PartidaDesliza {
@@ -97,6 +98,20 @@ class PartidaParafusos {
     required this.qtMovimento,
     required this.listaParafuso,
     required this.listaIdPlacaAtiva,
+  });
+}
+
+class PartidaHexagonos {
+  final List<int> listaCelula;
+  final List<PecaHexagono?> listaPeca;
+  final int vlPontuacao;
+  final bool novoRecorde;
+
+  const PartidaHexagonos({
+    required this.listaCelula,
+    required this.listaPeca,
+    required this.vlPontuacao,
+    required this.novoRecorde,
   });
 }
 
@@ -258,6 +273,74 @@ class PartidaRepositorio {
       nrColuna: nrColuna,
       qtTamanho: qtTamanho,
       horizontal: horizontal,
+      cdCor: cdCor,
+    );
+  }
+
+  Map<String, dynamic> _montarMapaPecaHexagono(PecaHexagono peca) {
+    final List<Map<String, dynamic>> listaCoordenadaMapa = <Map<String, dynamic>>[];
+
+    for (final CoordenadaHexagono coordenada in peca.listaCoordenada) {
+      listaCoordenadaMapa.add(
+        <String, dynamic>{
+          'nr_q': coordenada.nrQ,
+          'nr_r': coordenada.nrR,
+        },
+      );
+    }
+
+    return <String, dynamic>{
+      'cd_cor': peca.cdCor,
+      'lista_coordenada': listaCoordenadaMapa,
+    };
+  }
+
+  PecaHexagono? _montarPecaHexagono(Map<String, dynamic> mapa) {
+    final int cdCor = LeitorJson.lerInt(
+      mapa,
+      'cd_cor',
+      vlPadrao: -1,
+    );
+
+    final List<Map<String, dynamic>?> listaCoordenadaMapa = LeitorJson.lerListaMapaOuNulo(mapa, 'lista_coordenada');
+
+    if (cdCor < 0 || cdCor >= HexagonosRegras.qtCor || listaCoordenadaMapa.isEmpty) {
+      return null;
+    }
+
+    final List<CoordenadaHexagono> listaCoordenada = <CoordenadaHexagono>[];
+
+    for (final Map<String, dynamic>? mapaCoordenada in listaCoordenadaMapa) {
+      if (mapaCoordenada == null) {
+        return null;
+      }
+
+      final int nrQ = LeitorJson.lerInt(
+        mapaCoordenada,
+        'nr_q',
+        vlPadrao: 99,
+      );
+
+      final int nrR = LeitorJson.lerInt(
+        mapaCoordenada,
+        'nr_r',
+        vlPadrao: 99,
+      );
+
+      if (nrQ.abs() > HexagonosRegras.nrRaioTabuleiro || nrR.abs() > HexagonosRegras.nrRaioTabuleiro) {
+        return null;
+      }
+
+      listaCoordenada.add(
+        CoordenadaHexagono(
+          nrQ: nrQ,
+          nrR: nrR,
+        ),
+      );
+    }
+
+    return PecaHexagono(
+      listaCoordenada: listaCoordenada,
       cdCor: cdCor,
     );
   }
@@ -615,6 +698,75 @@ class PartidaRepositorio {
 
   Future<void> apagarPartidaParafusos() async {
     await _armazenamento.apagar(Chaves.partidaParafusos);
+  }
+
+  PartidaHexagonos? lerPartidaHexagonos() {
+    final Map<String, dynamic> mapa = _armazenamento.lerJson(Chaves.partidaHexagonos);
+
+    if (!_validarVersao(mapa)) {
+      return null;
+    }
+
+    final List<int> listaCelula = LeitorJson.lerListaInt(mapa, 'lista_celula');
+    final List<Map<String, dynamic>?> listaPecaMapa = LeitorJson.lerListaMapaOuNulo(mapa, 'lista_peca');
+    final int vlPontuacao = LeitorJson.lerInt(
+      mapa,
+      'vl_pontuacao',
+      vlPadrao: -1,
+    );
+
+    final bool novoRecorde = LeitorJson.lerBool(mapa, 'novo_recorde');
+
+    if (listaCelula.length != HexagonosRegras.qtTotalCelula || listaPecaMapa.length != HexagonosRegras.qtPecaBandeja || vlPontuacao < 0) {
+      return null;
+    }
+
+    final List<PecaHexagono?> listaPeca = <PecaHexagono?>[];
+
+    for (final Map<String, dynamic>? mapaPeca in listaPecaMapa) {
+      if (mapaPeca == null) {
+        listaPeca.add(null);
+        continue;
+      }
+
+      final PecaHexagono? peca = _montarPecaHexagono(mapaPeca);
+
+      if (peca == null) {
+        return null;
+      }
+
+      listaPeca.add(peca);
+    }
+
+    return PartidaHexagonos(
+      listaCelula: listaCelula,
+      listaPeca: listaPeca,
+      vlPontuacao: vlPontuacao,
+      novoRecorde: novoRecorde,
+    );
+  }
+
+  Future<void> salvarPartidaHexagonos(PartidaHexagonos partida) async {
+    final List<Map<String, dynamic>?> listaPecaMapa = <Map<String, dynamic>?>[];
+
+    for (final PecaHexagono? peca in partida.listaPeca) {
+      listaPecaMapa.add(peca == null ? null : _montarMapaPecaHexagono(peca));
+    }
+
+    await _armazenamento.salvarJson(
+      Chaves.partidaHexagonos,
+      <String, dynamic>{
+        'versao': _nrVersaoEsquema,
+        'lista_celula': partida.listaCelula,
+        'lista_peca': listaPecaMapa,
+        'vl_pontuacao': partida.vlPontuacao,
+        'novo_recorde': partida.novoRecorde,
+      },
+    );
+  }
+
+  Future<void> apagarPartidaHexagonos() async {
+    await _armazenamento.apagar(Chaves.partidaHexagonos);
   }
 }
 

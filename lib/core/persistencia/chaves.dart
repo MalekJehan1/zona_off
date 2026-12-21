@@ -16,6 +16,7 @@ class Chaves {
   static const String recordeQuebraTijolos = 'recorde.quebra_tijolos';
   static const String recordeEstacionamento = 'recorde.estacionamento';
   static const String recordeParafusos = 'recorde.parafusos';
+  static const String recordeHexagonos = 'recorde.hexagonos';
   static const String partidaDesliza = 'partida.desliza_numeros';
   static const String partida2048 = 'partida.2048';
   static const String partidaSudoku = 'partida.sudoku';
@@ -23,6 +24,7 @@ class Chaves {
   static const String partidaLigaCores = 'partida.liga_cores';
   static const String partidaEstacionamento = 'partida.estacionamento';
   static const String partidaParafusos = 'partida.parafusos';
+  static const String partidaHexagonos = 'partida.hexagonos';
 
   static const int versaoAtual = 1;
 
@@ -46,6 +48,7 @@ class Chaves {
       recordeQuebraTijolos,
       recordeEstacionamento,
       recordeParafusos,
+      recordeHexagonos,
       partidaDesliza,
       partida2048,
       partidaSudoku,
@@ -53,6 +56,7 @@ class Chaves {
       partidaLigaCores,
       partidaEstacionamento,
       partidaParafusos,
+      partidaHexagonos,
     };
 
     for (int qtLado = 3; qtLado <= 8; qtLado++) {

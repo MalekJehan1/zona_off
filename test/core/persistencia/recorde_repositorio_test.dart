@@ -274,5 +274,31 @@ void main() {
       );
       expect(repositorio.lerRecordeParafusos().qtNivelConcluido, 7);
     });
+
+    test('salva apenas a maior pontuação no Hexágonos', () async {
+      final ArmazenamentoLocal armazenamento = await ArmazenamentoLocal.criarEmMemoria();
+      final RecordeRepositorio repositorio = RecordeRepositorio(armazenamento);
+
+      expect(repositorio.lerRecordeHexagonos().vlPontuacao, 0);
+
+      await repositorio.salvarRecordeHexagonos(
+        const RecordeHexagonos(
+          vlPontuacao: 210,
+        ),
+      );
+      await repositorio.salvarRecordeHexagonos(
+        const RecordeHexagonos(
+          vlPontuacao: 150,
+        ),
+      );
+      expect(repositorio.lerRecordeHexagonos().vlPontuacao, 210);
+
+      await repositorio.salvarRecordeHexagonos(
+        const RecordeHexagonos(
+          vlPontuacao: 340,
+        ),
+      );
+      expect(repositorio.lerRecordeHexagonos().vlPontuacao, 340);
+    });
   });
 }

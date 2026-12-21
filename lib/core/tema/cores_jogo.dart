@@ -62,6 +62,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
   final Color corCartaoEstacionamentoFim;
   final Color corCartaoParafusosInicio;
   final Color corCartaoParafusosFim;
+  final Color corCartaoHexagonosInicio;
+  final Color corCartaoHexagonosFim;
   final Color corFundoCobrinha;
   final Color corGradeCobrinha;
   final Color corSombraCobrinha;
@@ -139,6 +141,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     required this.corCartaoEstacionamentoFim,
     required this.corCartaoParafusosInicio,
     required this.corCartaoParafusosFim,
+    required this.corCartaoHexagonosInicio,
+    required this.corCartaoHexagonosFim,
     required this.corFundoCobrinha,
     required this.corGradeCobrinha,
     required this.corSombraCobrinha,
@@ -217,6 +221,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoEstacionamentoFim: Color(0xFFFFB76B),
     corCartaoParafusosInicio: Color(0xFFE1DCEF),
     corCartaoParafusosFim: Color(0xFFC3B5E8),
+    corCartaoHexagonosInicio: Color(0xFF9FDCFF),
+    corCartaoHexagonosFim: Color(0xFF5BC2FF),
     corFundoCobrinha: Color(0xFFEAFAF3),
     corGradeCobrinha: Color(0xFFDCF5EA),
     corSombraCobrinha: Color(0xFF12A477),
@@ -295,6 +301,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoEstacionamentoFim: Color(0xFF100D26),
     corCartaoParafusosInicio: Color(0x8CA855FF),
     corCartaoParafusosFim: Color(0xFF100D26),
+    corCartaoHexagonosInicio: Color(0x8C22E6FF),
+    corCartaoHexagonosFim: Color(0xFF100D26),
     corFundoCobrinha: Color(0xFF0B0920),
     corGradeCobrinha: Color(0xFF110E2C),
     corSombraCobrinha: Color(0x00000000),
@@ -374,6 +382,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     Color? corCartaoEstacionamentoFim,
     Color? corCartaoParafusosInicio,
     Color? corCartaoParafusosFim,
+    Color? corCartaoHexagonosInicio,
+    Color? corCartaoHexagonosFim,
     Color? corFundoCobrinha,
     Color? corGradeCobrinha,
     Color? corSombraCobrinha,
@@ -451,6 +461,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoEstacionamentoFim: corCartaoEstacionamentoFim ?? this.corCartaoEstacionamentoFim,
       corCartaoParafusosInicio: corCartaoParafusosInicio ?? this.corCartaoParafusosInicio,
       corCartaoParafusosFim: corCartaoParafusosFim ?? this.corCartaoParafusosFim,
+      corCartaoHexagonosInicio: corCartaoHexagonosInicio ?? this.corCartaoHexagonosInicio,
+      corCartaoHexagonosFim: corCartaoHexagonosFim ?? this.corCartaoHexagonosFim,
       corFundoCobrinha: corFundoCobrinha ?? this.corFundoCobrinha,
       corGradeCobrinha: corGradeCobrinha ?? this.corGradeCobrinha,
       corSombraCobrinha: corSombraCobrinha ?? this.corSombraCobrinha,
@@ -536,6 +548,8 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoEstacionamentoFim: Color.lerp(corCartaoEstacionamentoFim, other.corCartaoEstacionamentoFim, t) ?? corCartaoEstacionamentoFim,
       corCartaoParafusosInicio: Color.lerp(corCartaoParafusosInicio, other.corCartaoParafusosInicio, t) ?? corCartaoParafusosInicio,
       corCartaoParafusosFim: Color.lerp(corCartaoParafusosFim, other.corCartaoParafusosFim, t) ?? corCartaoParafusosFim,
+      corCartaoHexagonosInicio: Color.lerp(corCartaoHexagonosInicio, other.corCartaoHexagonosInicio, t) ?? corCartaoHexagonosInicio,
+      corCartaoHexagonosFim: Color.lerp(corCartaoHexagonosFim, other.corCartaoHexagonosFim, t) ?? corCartaoHexagonosFim,
       corFundoCobrinha: Color.lerp(corFundoCobrinha, other.corFundoCobrinha, t) ?? corFundoCobrinha,
       corGradeCobrinha: Color.lerp(corGradeCobrinha, other.corGradeCobrinha, t) ?? corGradeCobrinha,
       corSombraCobrinha: Color.lerp(corSombraCobrinha, other.corSombraCobrinha, t) ?? corSombraCobrinha,
@@ -730,6 +744,21 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     const List<Color> listaCor = <Color>[
       Color(0xFFFF8F6B),
       Color(0xFF5CD3FF),
+      Color(0xFF3DDC97),
+      Color(0xFFFFD24D),
+      Color(0xFFB45CFF),
+      Color(0xFFFF6BD6),
+    ];
+
+    final int indice = cdCor.clamp(0, listaCor.length - 1);
+
+    return listaCor[indice];
+  }
+
+  Color buscarCorPecaHexagonos(int cdCor) {
+    const List<Color> listaCor = <Color>[
+      Color(0xFF5CD3FF),
+      Color(0xFFFF7A59),
       Color(0xFF3DDC97),
       Color(0xFFFFD24D),
       Color(0xFFB45CFF),
