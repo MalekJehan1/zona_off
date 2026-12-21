@@ -8,17 +8,25 @@ import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 class BlocosNotifier extends Notifier<BlocosEstado> {
   static const String _dsMensagemSelecionar = 'Selecione uma peça abaixo';
   static const String _dsMensagemEncaixar = 'Toque ou arraste no tabuleiro para encaixar';
+  static const Duration _tempoDestaqueLimpeza = Duration(milliseconds: 280);
+  static const Duration _tempoSaidaLimpeza = Duration(milliseconds: 240);
+
+  int _nrPartida = 0;
 
   BlocosEstado _criarPartida() {
+    _nrPartida++;
+
     final RecordeBlocos recorde = ref.read(recordeRepositorioProvider).lerRecordeBlocos();
 
     return BlocosEstado(
       listaCelula: BlocosRegras.criarTabuleiroVazio(),
       listaPeca: BlocosRegras.sortearBandeja(),
+      listaIndiceLimpando: const <int>{},
       indiceSelecionado: null,
       vlPontuacao: 0,
       vlRecorde: recorde.vlPontuacao,
       dsMensagem: _dsMensagemSelecionar,
+      animandoSaida: false,
       fimDeJogo: false,
       novoRecorde: false,
     );
@@ -41,7 +49,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
   }
 
   void selecionarPeca(int indice) {
-    if (state.fimDeJogo) {
+    if (state.fimDeJogo || state.listaIndiceLimpando.isNotEmpty) {
       return;
     }
 
@@ -63,7 +71,7 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
   }
 
   Future<void> encaixarPeca(PosicaoBloco origem) async {
-    if (state.fimDeJogo) {
+    if (state.fimDeJogo || state.listaIndiceLimpando.isNotEmpty) {
       return;
     }
 
@@ -100,20 +108,60 @@ class BlocosNotifier extends Notifier<BlocosEstado> {
     final bool bateuRecorde = vlPontuacao > state.vlRecorde;
     final int vlRecorde = bateuRecorde ? vlPontuacao : state.vlRecorde;
     final bool fimDeJogo = BlocosRegras.verificarFimDeJogo(resultado.listaCelula, listaPecaNova);
-    final String dsMensagem = _montarMensagem(resultado, fimDeJogo);
 
     ref.read(vibracaoProvider).vibrarLeve();
 
-    state = state.copyWith(
-      listaCelula: resultado.listaCelula,
-      listaPeca: listaPecaNova,
-      limparSelecao: true,
-      vlPontuacao: vlPontuacao,
-      vlRecorde: vlRecorde,
-      dsMensagem: dsMensagem,
-      fimDeJogo: fimDeJogo,
-      novoRecorde: state.novoRecorde || bateuRecorde,
-    );
+    if (resultado.qtLinhaLimpa > 0) {
+      final int nrPartidaAtual = _nrPartida;
+      final String dsMensagemLimpeza = _montarMensagem(resultado, false);
+
+      state = state.copyWith(
+        listaCelula: resultado.listaCelulaComPeca,
+        listaPeca: listaPecaNova,
+        listaIndiceLimpando: resultado.listaIndiceLimpo,
+        limparSelecao: true,
+        vlPontuacao: vlPontuacao,
+        vlRecorde: vlRecorde,
+        dsMensagem: dsMensagemLimpeza,
+        animandoSaida: false,
+        novoRecorde: state.novoRecorde || bateuRecorde,
+      );
+
+      await Future<void>.delayed(_tempoDestaqueLimpeza);
+
+      if (!ref.mounted || _nrPartida != nrPartidaAtual) {
+        return;
+      }
+
+      state = state.copyWith(animandoSaida: true);
+
+      await Future<void>.delayed(_tempoSaidaLimpeza);
+
+      if (!ref.mounted || _nrPartida != nrPartidaAtual) {
+        return;
+      }
+
+      state = state.copyWith(
+        listaCelula: resultado.listaCelula,
+        listaIndiceLimpando: const <int>{},
+        animandoSaida: false,
+        dsMensagem: fimDeJogo ? _montarMensagem(resultado, true) : dsMensagemLimpeza,
+        fimDeJogo: fimDeJogo,
+      );
+    } else {
+      final String dsMensagem = _montarMensagem(resultado, fimDeJogo);
+
+      state = state.copyWith(
+        listaCelula: resultado.listaCelula,
+        listaPeca: listaPecaNova,
+        limparSelecao: true,
+        vlPontuacao: vlPontuacao,
+        vlRecorde: vlRecorde,
+        dsMensagem: dsMensagem,
+        fimDeJogo: fimDeJogo,
+        novoRecorde: state.novoRecorde || bateuRecorde,
+      );
+    }
 
     if (bateuRecorde || fimDeJogo) {
       await ref.read(recordeRepositorioProvider).salvarRecordeBlocos(RecordeBlocos(vlPontuacao: vlPontuacao));

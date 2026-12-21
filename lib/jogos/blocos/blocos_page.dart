@@ -116,6 +116,8 @@ class BlocosPage extends ConsumerWidget {
                   child: TabuleiroBlocosWidget(
                     onEncaixar: (PosicaoBloco origem) => _encaixarPeca(ref, origem),
                     listaCelula: estado.listaCelula,
+                    listaIndiceLimpando: estado.listaIndiceLimpando,
+                    animandoSaida: estado.animandoSaida,
                     pecaSelecionada: pecaSelecionada,
                   ),
                 ),

@@ -5,9 +5,18 @@ import 'package:zona_off/jogos/blocos/blocos_regras.dart';
 class TabuleiroBlocosWidget extends StatefulWidget {
   final ValueChanged<PosicaoBloco> onEncaixar;
   final List<int> listaCelula;
+  final Set<int> listaIndiceLimpando;
+  final bool animandoSaida;
   final PecaBloco? pecaSelecionada;
 
-  const TabuleiroBlocosWidget({super.key, required this.onEncaixar, required this.listaCelula, required this.pecaSelecionada});
+  const TabuleiroBlocosWidget({
+    super.key,
+    required this.onEncaixar,
+    required this.listaCelula,
+    required this.listaIndiceLimpando,
+    required this.animandoSaida,
+    required this.pecaSelecionada,
+  });
 
   @override
   State<TabuleiroBlocosWidget> createState() => _TabuleiroBlocosWidgetState();
@@ -90,28 +99,61 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
     _limparPrevia();
   }
 
-  Widget _montarCelula(BuildContext context, int cdCor, bool emPrevia) {
+  Widget _montarCelula(BuildContext context, int cdCor, bool emPrevia, bool emLimpeza) {
     final CoresJogo cores = Theme.of(context).extension<CoresJogo>()!;
     final bool preenchida = cdCor >= 0;
     final PecaBloco? pecaSelecionada = widget.pecaSelecionada;
+    final Color corBase = preenchida ? cores.buscarCorPecaBlocos(cdCor) : cores.buscarCorCelulaVazia();
     final Color corFundo = preenchida
-        ? cores.buscarCorPecaBlocos(cdCor)
-        : (emPrevia && pecaSelecionada != null ? cores.buscarCorPecaBlocos(pecaSelecionada.cdCor).withValues(alpha: 0.42) : cores.buscarCorCelulaVazia());
+        ? (emLimpeza ? (Color.lerp(corBase, cores.corTextoSobreDestaque, 0.35) ?? corBase) : corBase)
+        : (emPrevia && pecaSelecionada != null ? cores.buscarCorPecaBlocos(pecaSelecionada.cdCor).withValues(alpha: 0.42) : corBase);
 
-    final Border? borda = emPrevia && pecaSelecionada != null
-        ? Border.all(color: cores.buscarCorPecaBlocos(pecaSelecionada.cdCor), width: 1.5)
-        : (cores.usaNeon && !preenchida ? Border.all(color: cores.corLinha.withValues(alpha: 0.55), width: 0.8) : null);
+    final Border? borda = emLimpeza
+        ? Border.all(color: cores.usaNeon ? cores.corLima : cores.corTextoSobreDestaque, width: 2.0)
+        : (emPrevia && pecaSelecionada != null
+              ? Border.all(color: cores.buscarCorPecaBlocos(pecaSelecionada.cdCor), width: 1.5)
+              : (cores.usaNeon && !preenchida ? Border.all(color: cores.corLinha.withValues(alpha: 0.55), width: 0.8) : null));
 
     final List<BoxShadow>? listaSombra = preenchida
-        ? (cores.usaNeon
-              ? <BoxShadow>[BoxShadow(color: corFundo.withValues(alpha: 0.32), blurRadius: 6.0)]
-              : <BoxShadow>[BoxShadow(color: cores.corTinta.withValues(alpha: 0.16), offset: const Offset(0.0, 2.0))])
+        ? (emLimpeza
+              ? <BoxShadow>[BoxShadow(color: corBase.withValues(alpha: 0.65), blurRadius: 10.0)]
+              : (cores.usaNeon
+                    ? <BoxShadow>[BoxShadow(color: corFundo.withValues(alpha: 0.32), blurRadius: 6.0)]
+                    : <BoxShadow>[BoxShadow(color: cores.corTinta.withValues(alpha: 0.16), offset: const Offset(0.0, 2.0))]))
         : null;
 
-    return AnimatedContainer(
+    final Widget celula = AnimatedContainer(
       duration: const Duration(milliseconds: 90),
       curve: Curves.easeOut,
       decoration: BoxDecoration(color: corFundo, borderRadius: BorderRadius.circular(6.0), border: borda, boxShadow: listaSombra),
+    );
+
+    if (!emLimpeza) {
+      return celula;
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        Container(
+          decoration: BoxDecoration(
+            color: cores.buscarCorCelulaVazia(),
+            borderRadius: BorderRadius.circular(6.0),
+            border: cores.usaNeon ? Border.all(color: cores.corLinha.withValues(alpha: 0.55), width: 0.8) : null,
+          ),
+        ),
+        AnimatedOpacity(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeIn,
+          opacity: widget.animandoSaida ? 0.0 : 1.0,
+          child: AnimatedScale(
+            duration: const Duration(milliseconds: 220),
+            curve: widget.animandoSaida ? Curves.easeInBack : Curves.easeOutBack,
+            scale: widget.animandoSaida ? 0.25 : 1.04,
+            child: celula,
+          ),
+        ),
+      ],
     );
   }
 
@@ -144,8 +186,9 @@ class _TabuleiroBlocosWidgetState extends State<TabuleiroBlocosWidget> {
         itemBuilder: (BuildContext context, int indice) {
           final int cdCor = widget.listaCelula[indice];
           final bool emPrevia = listaIndicePrevia.contains(indice);
+          final bool emLimpeza = widget.listaIndiceLimpando.contains(indice);
 
-          return _montarCelula(context, cdCor, emPrevia);
+          return _montarCelula(context, cdCor, emPrevia, emLimpeza);
         },
       ),
     );

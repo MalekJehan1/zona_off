@@ -85,6 +85,11 @@ void main() {
 
       expect(resultado.qtLinhaLimpa, 2);
       expect(resultado.vlPontuacaoGanha, 1 + 2 * 2 * 10);
+      expect(resultado.listaCelulaComPeca[0], 3);
+      expect(resultado.listaIndiceLimpo.contains(0), isTrue);
+      expect(resultado.listaIndiceLimpo.contains(7), isTrue);
+      expect(resultado.listaIndiceLimpo.contains(56), isTrue);
+      expect(resultado.listaIndiceLimpo.length, 15);
       expect(resultado.listaCelula.every((int vlCelula) => vlCelula == -1), isTrue);
     });
 
