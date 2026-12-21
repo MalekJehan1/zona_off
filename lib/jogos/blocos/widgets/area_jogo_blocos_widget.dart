@@ -34,9 +34,9 @@ class AreaJogoBlocosWidget extends StatefulWidget {
 }
 
 class _AreaJogoBlocosWidgetState extends State<AreaJogoBlocosWidget> {
-  static const double _vlDeslocamentoVertical = 76.0;
-  static const double _vlSensibilidadeX = 1.25;
-  static const double _vlSensibilidadeY = 1.38;
+  static const double _vlDeslocamentoVertical = 96.0;
+  static const double _vlSensibilidadeX = 1.4;
+  static const double _vlSensibilidadeY = 1.58;
   static const double _vlEspacoCelula = 4.0;
 
   final GlobalKey _chaveArea = GlobalKey();
