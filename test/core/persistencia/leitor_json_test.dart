@@ -108,5 +108,57 @@ void main() {
         'sistema',
       );
     });
+
+    test('lerListaInt converte inteiros e retorna vazio para lista inválida', () {
+      final Map<String, dynamic> mapaValido = <String, dynamic>{
+        'lista': <Object?>[1, 2.0, 3],
+        'invalida': <Object?>[1, 'dois'],
+        'naoLista': 123,
+      };
+
+      expect(LeitorJson.lerListaInt(mapaValido, 'lista'), <int>[1, 2, 3]);
+      expect(LeitorJson.lerListaInt(mapaValido, 'invalida'), isEmpty);
+      expect(LeitorJson.lerListaInt(mapaValido, 'naoLista'), isEmpty);
+      expect(LeitorJson.lerListaInt(mapaValido, 'ausente'), isEmpty);
+    });
+
+    test('lerListaMapaOuNulo preserva nulos e rejeita tipos inválidos', () {
+      final Map<String, dynamic> mapa = <String, dynamic>{
+        'lista': <Object?>[
+          <String, dynamic>{'cd_cor': 1},
+          null,
+        ],
+        'invalida': <Object?>['texto'],
+      };
+
+      final List<Map<String, dynamic>?> lida = LeitorJson.lerListaMapaOuNulo(mapa, 'lista');
+
+      expect(lida.length, 2);
+      expect(lida[0]?['cd_cor'], 1);
+      expect(lida[1], isNull);
+      expect(LeitorJson.lerListaMapaOuNulo(mapa, 'invalida'), isEmpty);
+    });
+
+    test('lerMapaListaInt converte chaves numéricas e rejeita mapa inválido', () {
+      final Map<String, dynamic> mapa = <String, dynamic>{
+        'caminhos': <String, dynamic>{
+          '0': <int>[0, 1, 2],
+          '2': <int>[5, 6],
+        },
+        'chaveInvalida': <String, dynamic>{
+          'abc': <int>[0],
+        },
+        'valorInvalido': <String, dynamic>{
+          '0': <Object?>[0, 'x'],
+        },
+      };
+
+      final Map<int, List<int>> lido = LeitorJson.lerMapaListaInt(mapa, 'caminhos');
+
+      expect(lido[0], <int>[0, 1, 2]);
+      expect(lido[2], <int>[5, 6]);
+      expect(LeitorJson.lerMapaListaInt(mapa, 'chaveInvalida'), isEmpty);
+      expect(LeitorJson.lerMapaListaInt(mapa, 'valorInvalido'), isEmpty);
+    });
   });
 }

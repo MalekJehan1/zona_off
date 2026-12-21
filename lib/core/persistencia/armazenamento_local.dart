@@ -72,6 +72,17 @@ class ArmazenamentoLocal {
 
     await _preferencias?.setString(dsChave, dsValor);
   }
+
+  Future<void> apagar(String dsChave) async {
+    final Map<String, String>? emMemoria = _emMemoria;
+
+    if (emMemoria != null) {
+      emMemoria.remove(dsChave);
+      return;
+    }
+
+    await _preferencias?.remove(dsChave);
+  }
 }
 
 final Provider<ArmazenamentoLocal> armazenamentoLocalProvider = Provider<ArmazenamentoLocal>((Ref ref) {

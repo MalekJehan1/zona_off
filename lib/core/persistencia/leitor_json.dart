@@ -86,4 +86,121 @@ class LeitorJson {
 
     return <String, dynamic>{};
   }
+
+  static List<int> lerListaInt(Map<String, dynamic> mapa, String dsChave) {
+    final Object? valor = mapa[dsChave];
+
+    if (valor is! List) {
+      return <int>[];
+    }
+
+    final List<int> listaConvertida = <int>[];
+
+    for (final Object? item in valor) {
+      if (item is int) {
+        listaConvertida.add(item);
+        continue;
+      }
+
+      if (item is num) {
+        listaConvertida.add(item.toInt());
+        continue;
+      }
+
+      return <int>[];
+    }
+
+    return listaConvertida;
+  }
+
+  static List<Map<String, dynamic>?> lerListaMapaOuNulo(Map<String, dynamic> mapa, String dsChave) {
+    final Object? valor = mapa[dsChave];
+
+    if (valor is! List) {
+      return <Map<String, dynamic>?>[];
+    }
+
+    final List<Map<String, dynamic>?> listaConvertida = <Map<String, dynamic>?>[];
+
+    for (final Object? item in valor) {
+      if (item == null) {
+        listaConvertida.add(null);
+        continue;
+      }
+
+      if (item is Map<String, dynamic>) {
+        listaConvertida.add(item);
+        continue;
+      }
+
+      if (item is Map) {
+        final Map<String, dynamic> mapaItem = <String, dynamic>{};
+
+        for (final MapEntry<Object?, Object?> entrada in item.entries) {
+          final Object? chave = entrada.key;
+
+          if (chave is String) {
+            mapaItem[chave] = entrada.value;
+          }
+        }
+
+        listaConvertida.add(mapaItem);
+        continue;
+      }
+
+      return <Map<String, dynamic>?>[];
+    }
+
+    return listaConvertida;
+  }
+
+  static Map<int, List<int>> lerMapaListaInt(Map<String, dynamic> mapa, String dsChave) {
+    final Object? valor = mapa[dsChave];
+
+    if (valor is! Map) {
+      return <int, List<int>>{};
+    }
+
+    final Map<int, List<int>> mapaConvertido = <int, List<int>>{};
+
+    for (final MapEntry<Object?, Object?> entrada in valor.entries) {
+      final Object? chaveBruta = entrada.key;
+
+      if (chaveBruta is! String) {
+        return <int, List<int>>{};
+      }
+
+      final int? cdChave = int.tryParse(chaveBruta);
+
+      if (cdChave == null) {
+        return <int, List<int>>{};
+      }
+
+      final Object? valorLista = entrada.value;
+
+      if (valorLista is! List) {
+        return <int, List<int>>{};
+      }
+
+      final List<int> listaItem = <int>[];
+
+      for (final Object? numero in valorLista) {
+        if (numero is int) {
+          listaItem.add(numero);
+          continue;
+        }
+
+        if (numero is num) {
+          listaItem.add(numero.toInt());
+          continue;
+        }
+
+        return <int, List<int>>{};
+      }
+
+      mapaConvertido[cdChave] = listaItem;
+    }
+
+    return mapaConvertido;
+  }
 }
