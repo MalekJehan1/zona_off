@@ -11,6 +11,8 @@ class Chaves {
   static const String recordeMemoria = 'recorde.memoria';
   static const String recordeTubosDeCor = 'recorde.tubos_de_cor';
   static const String recordeBlocos = 'recorde.blocos';
+  static const String recordeLigaCores = 'recorde.liga_cores';
+  static const String recordeCobrinha = 'recorde.cobrinha';
 
   static const int versaoAtual = 1;
 
@@ -29,6 +31,8 @@ class Chaves {
       recordeMemoria,
       recordeTubosDeCor,
       recordeBlocos,
+      recordeLigaCores,
+      recordeCobrinha,
     };
 
     for (int qtLado = 3; qtLado <= 8; qtLado++) {

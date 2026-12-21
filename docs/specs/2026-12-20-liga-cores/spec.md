@@ -1,7 +1,7 @@
 ---
 tipo: spec
 tamanho: G
-status: aprovada   # rascunho → aprovada → implementada
+status: implementada   # rascunho → aprovada → implementada
 data: 2026-12-20
 branch: main
 commit_base: dfae285
@@ -81,20 +81,20 @@ Regras invioláveis tocadas: Z1, Z2, Z3, Z5, Z6, Z7, Z8.
 - Entrega: gerador determinístico de níveis com solução garantida (5×5, 6×6, 7×7), regras puras de desenho/corte/vitória, chave/repositório de recorde e tokens em `CoresJogo`.
 - Arquivos: `cores_jogo.dart`, `chaves.dart`, `recorde_repositorio.dart`, `liga_cores_regras.dart`, `liga_cores_regras_test.dart`, `recorde_repositorio_test.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado real novo
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test` (R-01, R-02, R-03, R-04, R-05, R-06, R-08)
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado real novo (restam somente 4 R2 do conflito conhecido tall style do Dart 3.11)
+  - [x] revisão de padrão sem achado pendente (14 achados corrigidos: R8, R3, R6 e `gerador` do exemplar)
+  - [x] `flutter test` (44/44 — R-01, R-02, R-03, R-04, R-05, R-06, R-08)
 - Teste manual: nenhum (camada sem tela ainda).
 
 ### Fase 2 — Estado, Notifier, tela, miniatura e catálogo
 - Entrega: Liga Cores jogável de ponta a ponta com caminhos contínuos, miniatura, recorde no Hub/Recordes, claro e escuro.
 - Arquivos: `liga_cores_estado.dart`, `liga_cores_notifier.dart`, `widgets/tabuleiro_liga_cores_widget.dart`, `liga_cores_page.dart`, `miniatura_liga_cores_widget.dart`, `catalogo_jogos.dart`.
 - Verificação automática:
-  - [ ] `flutter analyze` — No issues found!
-  - [ ] checador sem achado real novo
-  - [ ] revisão de padrão sem achado pendente
-  - [ ] `flutter test`
+  - [x] `flutter analyze` — No issues found!
+  - [x] checador sem achado real novo (1 R3 corrigido; restam somente 13 R2 do conflito conhecido tall style do Dart 3.11)
+  - [x] revisão de padrão sem achado pendente (7 achados corrigidos: reuso de `LigaCoresRegras.verificarTodosLigados` no notifier e linhas vazias R3 no tabuleiro e na miniatura)
+  - [x] `flutter test` (44/44 passando)
 - Teste manual (o dono marca):
   - [ ] abrir pelo Hub (categoria Lógica) e conferir miniatura nos modos claro e escuro — R-09
   - [ ] arrastar ligando pontos, voltar atrás no caminho e cortar o caminho de outra cor — R-03, R-04, R-05

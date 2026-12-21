@@ -54,6 +54,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
   final Color corCartaoTubosFim;
   final Color corCartaoBlocosInicio;
   final Color corCartaoBlocosFim;
+  final Color corCartaoLigaCoresInicio;
+  final Color corCartaoLigaCoresFim;
+  final Color corCartaoCobrinhaInicio;
+  final Color corCartaoCobrinhaFim;
+  final Color corFundoCobrinha;
+  final Color corGradeCobrinha;
+  final Color corSombraCobrinha;
+  final Color corCabecaCobrinha;
+  final Color corOlhoCobrinha;
   final Color corCartaoEmBreve;
   final double vlDegrau;
   final double vlBordaNeon;
@@ -116,6 +125,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     required this.corCartaoTubosFim,
     required this.corCartaoBlocosInicio,
     required this.corCartaoBlocosFim,
+    required this.corCartaoLigaCoresInicio,
+    required this.corCartaoLigaCoresFim,
+    required this.corCartaoCobrinhaInicio,
+    required this.corCartaoCobrinhaFim,
+    required this.corFundoCobrinha,
+    required this.corGradeCobrinha,
+    required this.corSombraCobrinha,
+    required this.corCabecaCobrinha,
+    required this.corOlhoCobrinha,
     required this.corCartaoEmBreve,
     required this.vlDegrau,
     required this.vlBordaNeon,
@@ -179,6 +197,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoTubosFim: Color(0xFF5FBFFF),
     corCartaoBlocosInicio: Color(0xFFC7B8FF),
     corCartaoBlocosFim: Color(0xFF9D85FF),
+    corCartaoLigaCoresInicio: Color(0xFFFFC2DD),
+    corCartaoLigaCoresFim: Color(0xFFFF8FC0),
+    corCartaoCobrinhaInicio: Color(0xFF7EE8C4),
+    corCartaoCobrinhaFim: Color(0xFF22C993),
+    corFundoCobrinha: Color(0xFFEAFAF3),
+    corGradeCobrinha: Color(0xFFDCF5EA),
+    corSombraCobrinha: Color(0xFF12A477),
+    corCabecaCobrinha: Color(0xFF22C993),
+    corOlhoCobrinha: Color(0xFF2B2140),
     corCartaoEmBreve: Color(0xFFEAE3F5),
     vlDegrau: 5.0,
     vlBordaNeon: 0.0,
@@ -242,6 +269,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     corCartaoTubosFim: Color(0xFF100D26),
     corCartaoBlocosInicio: Color(0x8CA855FF),
     corCartaoBlocosFim: Color(0xFF100D26),
+    corCartaoLigaCoresInicio: Color(0x8CA855FF),
+    corCartaoLigaCoresFim: Color(0xFF100D26),
+    corCartaoCobrinhaInicio: Color(0x8CA855FF),
+    corCartaoCobrinhaFim: Color(0xFF100D26),
+    corFundoCobrinha: Color(0xFF0B0920),
+    corGradeCobrinha: Color(0xFF110E2C),
+    corSombraCobrinha: Color(0x00000000),
+    corCabecaCobrinha: Color(0xFFB6FF3C),
+    corOlhoCobrinha: Color(0xFF0B0920),
     corCartaoEmBreve: Color(0xFF15122F),
     vlDegrau: 0.0,
     vlBordaNeon: 1.5,
@@ -306,6 +342,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
     Color? corCartaoTubosFim,
     Color? corCartaoBlocosInicio,
     Color? corCartaoBlocosFim,
+    Color? corCartaoLigaCoresInicio,
+    Color? corCartaoLigaCoresFim,
+    Color? corCartaoCobrinhaInicio,
+    Color? corCartaoCobrinhaFim,
+    Color? corFundoCobrinha,
+    Color? corGradeCobrinha,
+    Color? corSombraCobrinha,
+    Color? corCabecaCobrinha,
+    Color? corOlhoCobrinha,
     Color? corCartaoEmBreve,
     double? vlDegrau,
     double? vlBordaNeon,
@@ -368,6 +413,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoTubosFim: corCartaoTubosFim ?? this.corCartaoTubosFim,
       corCartaoBlocosInicio: corCartaoBlocosInicio ?? this.corCartaoBlocosInicio,
       corCartaoBlocosFim: corCartaoBlocosFim ?? this.corCartaoBlocosFim,
+      corCartaoLigaCoresInicio: corCartaoLigaCoresInicio ?? this.corCartaoLigaCoresInicio,
+      corCartaoLigaCoresFim: corCartaoLigaCoresFim ?? this.corCartaoLigaCoresFim,
+      corCartaoCobrinhaInicio: corCartaoCobrinhaInicio ?? this.corCartaoCobrinhaInicio,
+      corCartaoCobrinhaFim: corCartaoCobrinhaFim ?? this.corCartaoCobrinhaFim,
+      corFundoCobrinha: corFundoCobrinha ?? this.corFundoCobrinha,
+      corGradeCobrinha: corGradeCobrinha ?? this.corGradeCobrinha,
+      corSombraCobrinha: corSombraCobrinha ?? this.corSombraCobrinha,
+      corCabecaCobrinha: corCabecaCobrinha ?? this.corCabecaCobrinha,
+      corOlhoCobrinha: corOlhoCobrinha ?? this.corOlhoCobrinha,
       corCartaoEmBreve: corCartaoEmBreve ?? this.corCartaoEmBreve,
       vlDegrau: vlDegrau ?? this.vlDegrau,
       vlBordaNeon: vlBordaNeon ?? this.vlBordaNeon,
@@ -438,6 +492,15 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
       corCartaoTubosFim: Color.lerp(corCartaoTubosFim, other.corCartaoTubosFim, t) ?? corCartaoTubosFim,
       corCartaoBlocosInicio: Color.lerp(corCartaoBlocosInicio, other.corCartaoBlocosInicio, t) ?? corCartaoBlocosInicio,
       corCartaoBlocosFim: Color.lerp(corCartaoBlocosFim, other.corCartaoBlocosFim, t) ?? corCartaoBlocosFim,
+      corCartaoLigaCoresInicio: Color.lerp(corCartaoLigaCoresInicio, other.corCartaoLigaCoresInicio, t) ?? corCartaoLigaCoresInicio,
+      corCartaoLigaCoresFim: Color.lerp(corCartaoLigaCoresFim, other.corCartaoLigaCoresFim, t) ?? corCartaoLigaCoresFim,
+      corCartaoCobrinhaInicio: Color.lerp(corCartaoCobrinhaInicio, other.corCartaoCobrinhaInicio, t) ?? corCartaoCobrinhaInicio,
+      corCartaoCobrinhaFim: Color.lerp(corCartaoCobrinhaFim, other.corCartaoCobrinhaFim, t) ?? corCartaoCobrinhaFim,
+      corFundoCobrinha: Color.lerp(corFundoCobrinha, other.corFundoCobrinha, t) ?? corFundoCobrinha,
+      corGradeCobrinha: Color.lerp(corGradeCobrinha, other.corGradeCobrinha, t) ?? corGradeCobrinha,
+      corSombraCobrinha: Color.lerp(corSombraCobrinha, other.corSombraCobrinha, t) ?? corSombraCobrinha,
+      corCabecaCobrinha: Color.lerp(corCabecaCobrinha, other.corCabecaCobrinha, t) ?? corCabecaCobrinha,
+      corOlhoCobrinha: Color.lerp(corOlhoCobrinha, other.corOlhoCobrinha, t) ?? corOlhoCobrinha,
       corCartaoEmBreve: Color.lerp(corCartaoEmBreve, other.corCartaoEmBreve, t) ?? corCartaoEmBreve,
       vlDegrau: vlDegrau + (other.vlDegrau - vlDegrau) * t,
       vlBordaNeon: vlBordaNeon + (other.vlBordaNeon - vlBordaNeon) * t,
@@ -572,6 +635,22 @@ class CoresJogo extends ThemeExtension<CoresJogo> {
 
   Color buscarCorPecaBlocos(int cdCor) {
     const List<Color> listaCor = <Color>[Color(0xFFFFB36B), Color(0xFFFF7A59), Color(0xFF5CD3FF), Color(0xFF3DDC97), Color(0xFFB45CFF), Color(0xFFFFD24D)];
+
+    final int indice = cdCor.clamp(0, listaCor.length - 1);
+
+    return listaCor[indice];
+  }
+
+  Color buscarCorLigaCores(int cdCor) {
+    const List<Color> listaCor = <Color>[
+      Color(0xFFFF5F6B),
+      Color(0xFF5CD3FF),
+      Color(0xFFFFD24D),
+      Color(0xFF3DDC97),
+      Color(0xFFB45CFF),
+      Color(0xFFFF9A4D),
+      Color(0xFFFF6BD6),
+    ];
 
     final int indice = cdCor.clamp(0, listaCor.length - 1);
 
