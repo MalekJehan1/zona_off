@@ -68,4 +68,7 @@ Build de release, assinatura, ficha da loja, política de privacidade (app offli
 
 ## Depois
 
+- **Monetização (AdMob) e publicação na Play Store** — anotado em 2026-12-21 para retomar depois (não iniciar agora):
+  - **Anúncios (AdMob / `google_mobile_ads`):** requer spec própria revisando Z4/Z7 (os 15 jogos continuam 100% offline; anúncio carrega só com internet), permissão `INTERNET` e `APPLICATION_ID`, serviço único `core/anuncios/anuncio_servico.dart`, consentimento UMP (GDPR/LGPD), `app-ads.txt` em URL pública e *Test IDs* durante desenvolvimento (nunca clicar em anúncio real). Formatos sugeridos: banner discreto no Hub, intersticial com limite de tempo em pausas naturais e vídeo premiado (*rewarded*) para dica/reviver/pular nível (+ futura opção "Remover anúncios").
+  - **Google Play Store:** conta Play Console (US$ 25), regra **12 testadores × 14 dias** para contas pessoais, `targetSdk` **API 36** (Android 16), confirmar `applicationId` definitivo (`com.zonaoff.app`), gerar keystore própria e configurar assinatura de release (hoje usa `debug` em `android/app/build.gradle.kts`), gerar `.aab` (`flutter build appbundle --release`), Política de Privacidade pública (GitHub Pages), formulário *Data Safety*, IARC, marcar "Contém anúncios" (evitar público < 13 se não quiser regras *Families*), ícone 512×512, *Feature Graphic* 1024×500 e 2–8 capturas de tela.
 - Online: só depois da publicação, com spec própria.

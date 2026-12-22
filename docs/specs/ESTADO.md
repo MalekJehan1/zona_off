@@ -15,6 +15,7 @@ Uma linha por evento, mais recente em cima.
 
 | Data | Tam. | Spec / tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-21 | — | anotação | requisitos de anúncios (AdMob) e publicação na Play Store registrados em `plano.md` ("Depois"); sem iniciar por enquanto |
 | 2026-12-21 | M | icone-e-splash | implementada: arte original 2×2 (`#7C5DFF`), `flutter_launcher_icons 0.14.4` + `flutter_native_splash 2.4.4` gerando ícones Android/iOS (adaptativo + sem alpha no iOS) e splash claro (`#FFF8F1`) / escuro (`#0B0920`) + Android 12; analyze limpo e 103 testes passando (pendente validação manual no aparelho) |
 | 2026-12-21 | M | icone-e-splash | spec aprovada via diálogo (grade 2×2 estilo Brinquedo `#7B5CFF`, splash claro `#FFF8F1` / escuro `#0B0920`, dev deps `flutter_launcher_icons` + `flutter_native_splash`) |
 | 2026-12-21 | G | pula-degraus | Fase 2 implementada (`PulaDegrausJogo` em `flame` com raposinha, 4 tipos de degrau, partículas de quebra, *wrap-around*, estado/notifier com `SomServico`, tela, miniatura e catálogo — 15/15 jogos ativos!) — spec concluída; 103 testes passando (pendente validação manual no aparelho) |
